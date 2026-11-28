@@ -509,7 +509,7 @@ const rondes=[
  poort:p=>{const a=.3*p.r,b=.005*p.m;return[g('Bereken hoeveel kg vet er in de room zit.',a,{u:'kg',abs:.05}),g('Bereken hoeveel kg vet er in de magere melk zit.',b,{u:'kg',abs:.05}),
   g('Bereken het vetpercentage van het mengsel.',(a+b)/(p.r+p.m)*100,{u:'%',abs:.05,fout:[[30.5,'Je mag de percentages niet optellen. Reken met kilogrammen vet.'],[(a+b)/p.m*100,'Het geheel is room plus melk.']]})]},
  keuzes:[{id:'j',t:'kies',label:'Lever je dit mengsel aan de klant?',opties:['Ja, het voldoet','Nee, het voldoet niet']}],
- run:(p,K)=>{const P=(.3*p.r+.005*p.m)/(p.r+p.m)*100,ok=(P>=3.5&&P<=5)===(K.j===0);return{html:meet([['vetgehalte',pc(P,2)]]),ok,msg:ok?'Goede beslissing.':'Kijk nog eens naar je berekening en de eis van de klant.',regels:[[ok?'Tevreden klant':'Verkeerde levering',ok?300:-150]]}}}
+ run:(p,K)=>{const P=(.3*p.r+.005*p.m)/(p.r+p.m)*100,ok=(P>=3.5&&P<=5)===(K.j===0);return{html:meet([['vetgehalte',pc(P,2)]]),ok,msg:ok?(K.j===0?'Goede beslissing: het mengsel voldoet, dus de klant krijgt wat hij bestelde.':'Goede beslissing: het mengsel voldoet niet aan de eis, dus je levert het niet. Je verwerkt het tot een ander product.'):(K.j===0?'Verkeerde beslissing: het mengsel voldoet niet aan de eis, en de klant stuurt de levering terug.':'Verkeerde beslissing: het mengsel voldeed wel aan de eis, maar je hebt het niet geleverd.')+' Kijk nog eens naar je berekening en de eis van de klant.',regels:[ok?(K.j===0?['Levering aan de klant',300]:['Verwerkt tot ander product',120]):(K.j===0?['Klant stuurt de levering terug',-150]:['Bestelling niet geleverd',-150])]}}}
 ];
 
 FAB.start({key:'fabriek-zuivel-v1',code:'ZU',titel:'Zuivelfabriek',kort:'Zuivel · klas 2',sub:'Fabrieksspel · science klas 2',start:500,
