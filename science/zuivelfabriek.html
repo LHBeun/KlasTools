@@ -472,7 +472,8 @@ const rondes=[
  <ul><li><b>Licht</b> laat vitamines in melk afbreken en geeft een vieze bijsmaak. Een goede melkverpakking houdt licht tegen.</li>
  <li><b>Breekbaar</b> materiaal, zoals glas, kan kapotgaan bij vervoer.</li><li>Een <b>zware</b> verpakking kost meer brandstof bij vervoer.</li>
  <li>Kun je het materiaal <b>hergebruiken</b> (recyclen)? Glas en blik kun je goed hergebruiken.</li><li>En natuurlijk: wat kost het?</li></ul>
- <p>Er is bijna nooit één perfecte verpakking. Je kijkt welke eigenschappen het belangrijkst zijn.</p>`,
+ <p>Er is bijna nooit één perfecte verpakking. Je kijkt welke eigenschappen het belangrijkst zijn.</p>
+ <table class="regels"><tr><th>verpakking</th><th>houdt licht tegen</th><th>breekbaar</th><th>gewicht</th><th>hergebruiken</th><th>prijs</th></tr>${VERP.map(v=>`<tr><td>${v.t}</td><td>${v.licht?'ja':'nee'}</td><td>${v.breek?'ja':'nee'}</td><td>${v.kg>2?'zwaar':v.kg>1?'gemiddeld':'licht'}</td><td>${v.rec>1?'goed':'redelijk'}</td><td>${eur(v.pr)}</td></tr>`).join('')}</table>`,
  vb:{v:'Waarom zit zonnebrandcrème meestal in een plastic tube en niet in een glazen pot?',s:['Je neemt zonnebrandcrème mee naar het strand: glas kan breken en is zwaar.','Een tube kun je knijpen, zodat je er makkelijk iets uit krijgt.','De eigenschappen van plastic passen dus beter bij hoe je het product gebruikt.']},
  gen:R=>({}),
  keuzes:[{id:'v',t:'kies',label:'Welke verpakking kies je?',opties:VERP.map(x=>`${x.t} (${eur(x.pr)} per stuk)`)}],

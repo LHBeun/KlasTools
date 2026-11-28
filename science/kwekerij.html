@@ -431,8 +431,8 @@ const rondes=[
  <p>Belangrijk: de groei wordt bepaald door de factor die het <b>laagst</b> staat. Meer licht helpt niet als het te koud is. Dat heet de <b>beperkende factor</b>.</p>`,
  vb:{v:'Een emmer heeft planken (duigen) van verschillende hoogte. Tot hoe hoog kun je hem vullen?',s:['Het water loopt eruit bij de laagste plank.','Een hogere plank toevoegen helpt niets zolang de laagste niet hoger wordt.','Zo werkt het ook bij planten: de laagste factor bepaalt de groei.']},
  gen:()=>({}),
- keuzes:[{id:'u',t:'schuif',label:'Hoeveel uur extra lamplicht per dag?',min:0,max:8,step:1,def:0,u:'uur',info:'Het is winter: zonder lampen krijgen de planten maar 30% van het licht dat ze nodig hebben. Elk uur lamplicht kost € 40,00.'},
-  {id:'T',t:'schuif',label:'Temperatuur in de kas',min:8,max:30,step:1,def:12,u:'°C',info:'Buiten is het 8 °C. Elke graad verwarmen kost € 15,00.'}],
+ keuzes:[{id:'u',t:'schuif',label:'Hoeveel uur extra lamplicht per dag?',min:0,max:8,step:1,def:0,u:'uur',info:'Het is winter: zonder lampen krijgen de planten maar 30% van het licht dat ze nodig hebben. Elk uur lamplicht geeft 10% licht extra en kost € 40,00.'},
+  {id:'T',t:'schuif',label:'Temperatuur in de kas',min:8,max:30,step:1,def:12,u:'°C',info:'Buiten is het 8 °C. Tomaten groeien het best tussen 20 en 24 °C. Elke graad verwarmen kost € 15,00.'}],
  bestelling:()=>`Je kweekt tomaten in de winter. Hoe harder de planten groeien, hoe meer je oogst (maximaal ${eur(1000)}). Stel de lampen en de verwarming in. Er wordt (nog) geen extra CO₂ in de kas gebracht.`,
  run:(p,K)=>{const G=GEWAS[0],F=factoren(K.u,K.T,400,G),gr=Math.min(...F.map(x=>x[1])),bep=F.find(x=>x[1]===gr)[0];
   return{groei:gr,bep,html:balk(F)+meet([['groei',pc(gr,0)]]),ok:gr>=65,msg:(gr>=65?'Goede groei. ':'De planten groeien langzaam. ')+'Kijk in de balken welke factor de groei beperkt.'+(bep==='CO₂'?' Aan CO₂ kun je in deze ronde nog niets doen; daarover gaat ronde 4.':''),
@@ -484,8 +484,8 @@ const rondes=[
 
 /* 6 */{k:'Eigen gewas',t:'Kies je eigen gewas',ld:[1,4],ster:true,
  uitleg:`<p>Elk gewas heeft andere eisen. Je kiest zelf wat je kweekt en stelt de kas daarop in.</p>
- <table class="regels"><tr><th>gewas</th><th>beste temperatuur</th><th>licht nodig</th><th>opbrengst bij 100% groei</th></tr>
- <tr><td>tomaat</td><td>20–24 °C</td><td>veel</td><td>€ 1.200,00</td></tr><tr><td>aardbei</td><td>16–20 °C</td><td>gemiddeld</td><td>€ 1.100,00</td></tr><tr><td>tulp</td><td>14–18 °C</td><td>weinig</td><td>€ 900,00</td></tr></table>
+ <table class="regels"><tr><th>gewas</th><th>beste temperatuur</th><th>lamplicht nodig in de winter</th><th>opbrengst bij 100% groei</th></tr>
+ <tr><td>tomaat</td><td>20–24 °C</td><td>7 uur</td><td>€ 1.200,00</td></tr><tr><td>aardbei</td><td>16–20 °C</td><td>5 uur</td><td>€ 1.100,00</td></tr><tr><td>tulp</td><td>14–18 °C</td><td>2 uur</td><td>€ 900,00</td></tr></table>
  <p>De kosten blijven gelijk: lamplicht € 40,00 per uur, verwarmen € 15,00 per graad boven 8 °C, CO₂ € 0,50 per ppm boven 400. Zoek de instelling met de meeste winst.</p>`,
  keuzes:[{id:'g',t:'kies',chips:1,label:'Welk gewas kweek je?',opties:GEWAS.map(x=>x.t)},
   {id:'u',t:'schuif',label:'Uren extra lamplicht per dag',min:0,max:8,step:1,def:0,u:'uur'},
