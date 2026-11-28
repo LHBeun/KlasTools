@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breaking News – Engels</title>
+<style>
+/* VOICE: snel en helder, zoals een eindredacteur vlak voor de uitzending
+   IDEA: een nieuwsredactie; elk bericht moet foutloos de lucht in
+   PICTURE: nieuwsscherm met lopende balk, tijdlijnen met nu-markering
+   COLOUR and TYPE: diep rood-zwart studio, helder rood accent; systeemlettertypes (offline)
+   LAYOUT: kopband, één kaart per stap; in het spel één bericht per kaart */
+:root{color-scheme:light dark;--fh:ui-rounded,"SF Pro Rounded","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--fb:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+--bg:light-dark(#f6f4ef,#12161d);--card:light-dark(#fff,#1b212b);--ink:light-dark(#18202b,#eef1f4);--soft:light-dark(#5a6372,#a7b0bc);--line:light-dark(#e2ddd3,#2f3845);
+--ok:light-dark(#1f8a5b,#4fcf93);--ok2:light-dark(#dff4ea,#1c3329);--bad:#d9483b;--bad2:light-dark(#fbe3e0,#3b2220);--blue:#2b1d24;--or:#d33a2c;--or2:light-dark(#fbe0dd,#3a201e);--sky:light-dark(#f2e8ea,#2a2024)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);line-height:1.1;text-wrap:balance;margin:0 0 .4em}h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+header{background:var(--blue);color:#fff;padding:10px max(4vw,14px);border-bottom:5px solid var(--or)}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1240px;margin:auto}
+.logo{font:700 23px var(--fh);color:#fff;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:9px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover{background:#ffffff22}nav a.on{background:#fff;color:var(--blue)}
+nav .lv{width:40px;justify-content:center;padding:0;background:#ffffff1a}nav .lv.done{background:var(--or);color:#fff}nav .lv.lock{opacity:.45}nav .lv.v6{outline:2px dashed #ffffff55;outline-offset:-2px}
+main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(4vw,14px) 80px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.btn{font:700 16px var(--fb);border:0;border-radius:12px;padding:12px 20px;min-height:46px;cursor:pointer;background:var(--blue);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.btn.o{background:var(--or);color:#fff}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.opt:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.muted{color:var(--soft)}.small{font-size:14px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:20px}
+.lvcard{display:block;text-decoration:none;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+.lvcard:hover{border-color:var(--or)}.lvcard b{font:700 19px var(--fh);display:block}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;font:700 17px var(--fh);margin-bottom:6px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--ok)}
+.steps{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0 18px}
+.steps button{width:30px;height:30px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--soft);font:700 12px var(--fb);cursor:pointer;padding:0}
+.steps button.cur{border-color:var(--ink);color:var(--ink)}.steps button.g{background:var(--ok2);border-color:var(--ok);color:var(--ok)}.steps button.f{background:var(--bad2);border-color:var(--bad);color:var(--bad)}
+.tag{display:inline-block;font-weight:700;font-size:13px;padding:3px 11px;border-radius:999px;background:var(--sky);margin-bottom:10px}.tag.ex{background:var(--or2)}
+.calc{background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:12px 16px;margin:12px 0;font-variant-numeric:tabular-nums}.calc div{padding:3px 0}
+.formula{font-weight:700;background:var(--sky);border-radius:10px;padding:9px 14px;margin:8px 0;display:inline-block}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.92em;line-height:1.25}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px 1px}.frac>span:last-child{padding:1px 4px 0}
+.bron{border-collapse:collapse;margin:10px 0;min-width:240px}.bron caption{text-align:left;font-weight:700;padding-bottom:6px}
+.bron td,.bron th{border:1px solid var(--line);padding:6px 12px;text-align:left}.bron .r{text-align:right;white-space:nowrap}.bron tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+.opts{display:grid;gap:8px;margin:14px 0}
+.opt{text-align:left;font:600 16px var(--fb);padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:46px}
+.opt:hover:not(:disabled){border-color:var(--or)}.opt.g{border-color:var(--ok);background:var(--ok2)}.opt.f{border-color:var(--bad);background:var(--bad2)}.opt:disabled{cursor:default}
+input[type=text],select,textarea{font:600 16px var(--fb);padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+textarea{width:100%;min-height:90px;resize:vertical}
+.fb{margin-top:14px;padding:12px 16px;border-radius:12px;border-left:6px solid var(--ok);background:var(--ok2)}.fb.f{border-color:var(--bad);background:var(--bad2)}.fb.n{border-color:var(--or);background:var(--or2)}
+.cv{font-size:15px;border-left:3px solid var(--soft);padding-left:12px;margin:8px 0}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.sl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 96px;gap:12px;align-items:center;margin:8px 0}.sl output{font-weight:700;text-align:right;white-space:nowrap}
+@media(max-width:560px){.sl{grid-template-columns:minmax(0,1fr) 86px}.sl input{grid-column:1/-1;grid-row:2}}
+input[type=range]{width:100%;accent-color:var(--or);height:30px}
+.gr{width:100%;height:auto;display:block;max-width:560px}.gr text{font:12px var(--fb);fill:currentColor}
+.big{font:700 clamp(30px,4vw,44px) var(--fh);white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0 18px}
+.kpi{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px}.kpi small{display:block;color:var(--soft);font-weight:700}.kpi b{font:700 22px var(--fh);white-space:nowrap}
+.kpi.bad b{color:var(--bad)}.kpi.ok b{color:var(--ok)}
+.event{background:var(--blue);color:#fff;border-radius:20px;padding:clamp(18px,3vw,30px)}
+.event .tag{background:var(--or);color:#fff}.event .opt{background:#ffffff12;color:#fff;border-color:#ffffff30}.event .opt.g{background:#1f8a5b66;border-color:#4fcf93}.event .opt.f{background:#d9483b66;border-color:#ff8a7d}.event .fb{color:var(--ink)}
+.choice{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}.choice label{font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{font:700 15px var(--fb);padding:9px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:42px}.seg button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.hint{background:var(--or2);border-radius:12px;padding:10px 14px;margin:8px 0;font-weight:600}
+.stars{color:var(--or);letter-spacing:2px;white-space:nowrap}.lock{font-size:13px;font-weight:700;color:var(--bad)}
+.raming{background:var(--sky);border-radius:14px;padding:12px 16px;margin-top:12px}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .3s ease}@keyframes pop{from{transform:translateY(6px);opacity:0}}}
+@media(max-width:600px){table{font-size:13px}}
+.event .btn:not(.o){background:#fff;color:var(--blue);border:2px solid #fff}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.sorts{display:grid;gap:8px;margin:12px 0}.sortrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:8px 12px}
+@media(max-width:620px){.sortrow{grid-template-columns:minmax(0,1fr)}}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;margin:10px 0}.chk{background:var(--bg);border-radius:10px;padding:8px 12px;font-weight:600;cursor:pointer}
+.seg button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.big2{font:500 clamp(18px,2vw,22px)/1.5 var(--fb);margin:8px 0 12px}
+</style>
+</head>
+<body>
+<header><div class="top"><a class="logo" href="#start">Breaking News</a><nav id="nav"></nav></div></header>
+<main id="app"></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const nf=(n,d)=>new Intl.NumberFormat('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
+const r2=n=>Math.round(n*100)/100;
+const p1=n=>(n<0?'−':'')+nf(Math.abs(n),1);
+const F=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parseNum(s){s=String(s).replace(/[€%\s]/g,'').replace('−','-');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return Number(s)}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const MC3=['stijgt','daalt','blijft gelijk'],MC3m=['stijgen','dalen','blijven gelijk'];
+const tbl=(cap,rows)=>`<div class="scroll"><table class="bron"><caption>${cap}</caption>${rows.map(r=>`<tr${r[2]?' class="sum"':''}><td>${r[0]}</td><td class="r">${r[1]}</td></tr>`).join('')}</table></div>`;
+const cv=items=>`<div class="cv"><b>Een juiste uitleg bevat:</b><br>${items.map(i=>'• '+i+' (1)').join('<br>')}</div>`;
+function graph(o){const W=340,H=240,L=46,R=14,T=14,B=38;const X=x=>L+(W-L-R)*(x-o.x[0])/(o.x[1]-o.x[0]),Y=y=>H-B-(H-T-B)*(y-o.y[0])/(o.y[1]-o.y[0]);
+ let s=`<svg class="gr" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria||'grafiek'}"><path d="M${L} ${T}V${H-B}H${W-R}" stroke="currentColor" opacity=".5" fill="none"/>`;
+ s+=`<text x="${W-R}" y="${H-8}" text-anchor="end">${o.xl}</text><text x="8" y="${T+4}">${o.yl}</text>`;
+ (o.ticks||[]).forEach(t=>{if(t.ax==='x')s+=`<text x="${X(t.v)}" y="${H-B+15}" text-anchor="middle" opacity=".75">${t.l}</text><path d="M${X(t.v)} ${H-B}v4" stroke="currentColor" opacity=".5"/>`;else s+=`<text x="${L-6}" y="${Y(t.v)+4}" text-anchor="end" opacity=".75">${t.l}</text><path d="M${L} ${Y(t.v)}h-4" stroke="currentColor" opacity=".5"/>`});
+ (o.lines||[]).forEach(l=>{const d=l.p.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('');s+=`<path d="${d}" stroke="${l.c}" stroke-width="${l.w||3}" fill="none" ${l.dash?'stroke-dasharray="5 5"':''} opacity="${l.op||1}"/>`;if(l.lab){const q=l.p[l.p.length-1];s+=`<text x="${Math.min(X(q[0])+4,W-30)}" y="${Math.max(Y(q[1])-6,T+10)}" fill="${l.c}" style="fill:${l.c};font-weight:700">${l.lab}</text>`}});
+ (o.pts||[]).forEach(q=>{s+=`<path d="M${X(q[0])} ${Y(q[1])}V${H-B}M${X(q[0])} ${Y(q[1])}H${L}" stroke="currentColor" stroke-dasharray="3 4" opacity=".45"/><circle cx="${X(q[0])}" cy="${Y(q[1])}" r="6" fill="#e8762c" stroke="#fff" stroke-width="2"/>`;if(q[2])s+=`<text x="${X(q[0])+9}" y="${Y(q[1])+16}" style="font-weight:700">${q[2]}</text>`});
+ return s+(o.extra?o.extra(X,Y):'')+'</svg>'}
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+
+/* ================= Breaking News – tijden (Engels) ================= */
+const CFG={pre:'bn',games:[{h:'spel',lab:'Newsroom'}],vStart:()=>vStart(),bindStart:()=>bindStart(),game:h=>({html:vGame(),bind:bindGame})};
+let S=Object.assign({code:'',drempel:false},store.get('bn-set',{}));
+function parseCode(c){const m=String(c).trim().toUpperCase().match(/^([A-Z0-9]{1,10})-B(D?)$/);if(!m)return null;return{code:m[0],drempel:!!m[2]}}
+const box=(t,b)=>`<div class="calc"><div><b>${t}</b></div>${b}</div>`;
+const tab=(kop,rows)=>`<div class="scroll"><table class="bron"><tr>${kop.map(k=>`<th>${k}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join('')}</tr>`).join('')}</table></div>`;
+const en=t=>`<i lang="en">${t}</i>`;
+const L=[
+{n:1,titel:'Past simple',doel:'Je kunt de past simple maken, ook van onregelmatige werkwoorden, en in ontkenningen en vragen.',steps:[
+ {t:'uitleg',h:'Wat gebeurde er?',b:`<p>Met de <b>past simple</b> vertel je wat er op een <b>afgelopen moment</b> gebeurde: ${en('yesterday, last week, in 2020, two days ago')}.</p><ul><li>Regelmatig: werkwoord + <b>-ed</b>: ${en('play → played, stop → stopped, study → studied')}.</li><li>Onregelmatig: leren! ${en('go → went, see → saw, buy → bought, take → took, write → wrote, be → was/were')}.</li><li>Ontkenning en vraag met <b>did</b> + hele werkwoord: ${en('I didn\'t go. Did you see it?')}</li></ul>`},
+ {t:'voorbeeld',h:'Voorbeeld: drie zinnen',b:`${box('',`<div>${en('Last night the police stopped a car.')} (regelmatig: stop → stopped)</div><div>${en('The driver ran away.')} (onregelmatig: run → ran)</div><div>${en('They didn\'t find him.')} (ontkenning: didn\'t + find, niet found)</div>`)}`},
+ {t:'q',k:'r',q:{type:'mc',p:`${en('Did you ___ the news yesterday?')}`,o:['see','saw','seen'],a:0,fb:'Na did komt het hele werkwoord.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'Wat is de past simple van <i>catch</i>?',o:['caught','catched','catch'],a:0,fb:'catch is onregelmatig: caught.'}},
+ {t:'q',k:'o',q:{type:'gap',txt:`${en('Two days ago a storm {0} the coast. Trees {1} on cars and the wind {2} the roof off a school. Nobody {3} hurt.')}`,g:[{o:['hit','hitted','hits'],a:0},{o:['fell','falled','fallen'],a:0},{o:['blew','blowed','blown'],a:0},{o:['was','were','is'],a:0}],fb:'hit → hit · fall → fell · blow → blew · nobody → was.'}},
+ {t:'q',k:'o',q:{type:'sort',p:'Regelmatig of onregelmatig?',cats:['regelmatig (-ed)','onregelmatig'],items:[['visit',0],['think',1],['try',0],['bring',1],['plan',0],['leave',1],['arrive',0],['teach',1]],fb:'think → thought · bring → brought · leave → left · teach → taught.'}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. Vertaal: <i>"Gisteren ging ik niet naar school. Heb jij de wedstrijd gezien?"</i> (het gaat om gisteren)',m:`${en('Yesterday I didn\'t go to school. Did you see the match?')} ${cv(['didn\'t go (niet went)','Did you see (gisteren = past simple, geen present perfect)'])}`}}]},
+
+{n:2,titel:'Present perfect',doel:'Je kunt de present perfect maken en gebruiken met ever, never, just, already, yet, since en for.',steps:[
+ {t:'uitleg',h:'Verleden met een link naar nu',b:`<p>De <b>present perfect</b> = <b>have/has</b> + <b>voltooid deelwoord</b> (${en('played, gone, seen, written')}).</p><p>Je gebruikt hem als het <b>tijdstip niet genoemd</b> wordt en het nu nog belangrijk is:</p><ul><li>ervaring: ${en('Have you ever been to London? I have never seen snow.')}</li><li>net gebeurd, resultaat nu: ${en('The train has just left.')} (hij is nu weg)</li><li>tot nu toe: ${en('She has lived here since 2019 / for five years.')}</li></ul><p>Signaalwoorden: ${en('ever, never, just, already, yet, so far, since, for')}.</p>`},
+ {t:'uitleg',h:'Since of for?',b:`<ul><li><b>since</b> + beginpunt: ${en('since Monday, since 2019, since I was ten')}</li><li><b>for</b> + tijdsduur: ${en('for two hours, for three years, for a long time')}</li></ul><p>Let op: in het Nederlands zeg je "ik woon hier al vijf jaar" (tegenwoordige tijd), in het Engels ${en('I have lived here for five years')}.</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: een nieuwsflits',b:`<p>${en('The police have arrested a man. He has already confessed. The museum has been closed since Monday.')}</p>${box('Analyse',`<div>have arrested: geen tijdstip, nieuws dat nu belangrijk is</div><div>has already confessed: already → present perfect</div><div>since Monday: vanaf maandag tot nu</div>`)}`},
+ {t:'q',k:'r',q:{type:'mc',p:`${en('I have known her ___ ten years.')}`,o:['for','since','ago'],a:0,fb:'ten years is een tijdsduur → for.'}},
+ {t:'q',k:'r',q:{type:'mc',p:`${en('Has the bus arrived ___?')}`,o:['yet','already','since'],a:0,fb:'yet in vragen en ontkenningen aan het eind van de zin.'}},
+ {t:'q',k:'o',q:{type:'gap',txt:`${en('Scientists {0} a new kind of frog. They {1} never seen this species before. The frog {2} lived on the island {3} thousands of years.')}`,g:[{o:['have discovered','has discovered','have discover'],a:0},{o:['have','has','had been'],a:0},{o:['has','have','is'],a:0},{o:['for','since','ago'],a:0}],fb:'scientists → have · they have never seen · the frog → has lived · thousands of years is een duur → for.'}},
+ {t:'q',k:'o',q:{type:'sort',p:'Since of for?',cats:['since','for'],items:[['2015',0],['two weeks',1],['last summer',0],['a few minutes',1],['my birthday',0],['ages',1],['nine o\'clock',0]],fb:'Beginpunt → since · duur → for.'}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. Vertaal: <i>"Ik zit al drie jaar op deze school en ik heb nog nooit een les gemist."</i>',m:`${en('I have been at this school for three years and I have never missed a lesson.')} ${cv(['have been … for three years (geen I am … since)','have never missed'])}`}}]},
+
+{n:3,titel:'Past simple of present perfect?',doel:'Je kunt kiezen tussen past simple en present perfect op basis van het tijdstip.',steps:[
+ {t:'uitleg',h:'De vuistregel',b:`${tab(['past simple','present perfect'],[['afgelopen, genoemd tijdstip','geen tijdstip, of tot nu toe'],[en('yesterday, last week, in 2019, ago, when …'),en('ever, never, just, already, yet, since, for, so far')],[en('I lost my phone yesterday.'),en('I have lost my phone.') + ' (ik heb hem nu niet)']])}<p>Een nieuwsbericht begint vaak met een present perfect (het nieuws) en gaat verder in de past simple (de details met tijdstip): ${en('A plane has landed on the motorway. It landed at 9 a.m.')}</p>`},
+ {t:'verken',w:'e3',h:'De tijdlijn',x:'Kies een zin en bekijk waar de handeling op de tijdlijn staat.'},
+ {t:'voorbeeld',h:'Voorbeeld: kiezen',b:`<p>${en('I ___ (see) that film last week.')} → last week is een afgelopen tijdstip → <b>${en('saw')}</b>.</p><p>${en('I ___ (see) that film three times.')} → geen tijdstip, tot nu toe → <b>${en('have seen')}</b>.</p>`},
+ {t:'q',k:'r',q:{type:'mc',p:`${en('When ___ you start learning English?')}`,o:['did','have','has'],a:0,fb:'when vraagt naar een tijdstip → past simple.'}},
+ {t:'q',k:'r',q:{type:'mc',p:`${en('I ___ my homework. Can I go out now?')}`,o:['have finished','finished yesterday','finish'],a:0,fb:'Resultaat nu (ik ben klaar) → present perfect.'}},
+ {t:'q',k:'o',q:{type:'sort',p:'Welke tijd hoort bij het werkwoord tussen haakjes?',cats:['past simple','present perfect'],items:[[en('Shakespeare (write) 37 plays.'),0],[en('I (never / be) to Spain.'),1],[en('We (move) here in 2018.'),0],[en('She (just / leave).'),1],[en('Two years ago they (build) a bridge.'),0],[en('Prices (rise) since January.'),1]],fb:'Shakespeare leeft niet meer: zijn periode is afgelopen → past simple.'}},
+ {t:'q',k:'o',q:{type:'gap',txt:`${en('A dog {0} a gold medal at a pet show. The show {1} place last Saturday in Leeds. The dog\'s owner, Jane Hill, {2} with dogs for twenty years. "I {3} so happy," she said.')}`,g:[{o:['has won','won','have won'],a:0},{o:['took','has taken','takes'],a:0},{o:['has worked','worked','works'],a:0},{o:['was','have been','am been'],a:0}],fb:'nieuws (has won) · last Saturday (took) · for twenty years tot nu (has worked) · zei toen: was.'}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:`Extra. <b>Leg uit</b> waarom het ${en('I have lost my keys')} is als je ze nog zoekt, maar ${en('I lost my keys yesterday')}.`,m:`Zonder tijdstip en met resultaat nu (ik heb ze niet): present perfect. Met een afgelopen tijdstip (yesterday): past simple. ${cv(['present perfect: geen tijdstip, resultaat nu','past simple: genoemd afgelopen tijdstip'])}`}}]},
+
+{n:4,titel:'Simple of continuous?',doel:'Je kunt kiezen tussen de simple en de continuous vorm in de present en de past.',steps:[
+ {t:'uitleg',h:'Bezig of altijd?',b:`${tab(['','simple','continuous (be + -ing)'],[['present','gewoonte, feit: '+en('She plays tennis every week.'),'nu bezig: '+en('She is playing tennis now.')],['past','afgeronde gebeurtenis: '+en('He fell.'),'was bezig: '+en('He was running when he fell.')]])}<p>Werkwoorden die een toestand uitdrukken krijgen meestal <b>geen</b> continuous: ${en('know, like, want, believe, need, own, understand')}. Dus ${en('I know the answer')}, niet ${en('I am knowing')}.</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: past continuous en past simple',b:`<p>${en('The reporter was talking to the camera when a seagull stole her sandwich.')}</p>${box('Analyse',`<div>was talking: was bezig (achtergrond) → past continuous</div><div>stole: gebeurtenis die ertussen komt → past simple</div>`)}`},
+ {t:'q',k:'r',q:{type:'mc',p:`${en('Look! It ___ .')}`,o:['is snowing','snows','snowed'],a:0,fb:'Look! → nu bezig.'}},
+ {t:'q',k:'r',q:{type:'mc',p:`${en('I ___ what you mean.')}`,o:['understand','am understanding','understanding'],a:0,fb:'understand is een toestandswerkwoord: geen continuous.'}},
+ {t:'q',k:'o',q:{type:'gap',txt:`${en('Every morning, Tom {0} to work. This morning, he {1} along the river when he {2} a swan on the path. He {3} what to do.')}`,g:[{o:['cycles','is cycling','cycled'],a:0},{o:['was cycling','cycled','is cycling'],a:0},{o:['saw','was seeing','sees'],a:0},{o:['didn\'t know','wasn\'t knowing','doesn\'t know'],a:0}],fb:'every morning: gewoonte · was bezig, onderbroken · gebeurtenis · know: toestand, geen continuous.'}},
+ {t:'q',k:'o',q:{type:'sort',p:'Welke vorm past?',cats:['present simple','present continuous','past simple','past continuous'],items:[[en('The sun (rise) in the east.'),0],[en('Be quiet, the baby (sleep)!'),1],[en('We (watch) TV when the lights went out.'),3],[en('Columbus (reach) America in 1492.'),2],[en('My brother (work) in a shop every Saturday.'),0],[en('At 8 p.m. yesterday I (have) dinner.'),3],[en('Right now we (wait) for the bus.'),1]],fb:'Feit/gewoonte · nu bezig · afgeronde gebeurtenis · was bezig op een moment.'}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. Schrijf een kort nieuwsbericht (drie zinnen) waarin een present perfect, een past simple en een past continuous voorkomen.',m:`Bijvoorbeeld: ${en('A cat has saved a family from a fire. The fire started at 3 a.m. The family was sleeping when the cat woke them up.')} ${cv(['present perfect voor het nieuws','past simple met tijdstip','past continuous voor wat bezig was'])}`}}]}
+];
+
+/* ---------- verken-widget: tijdlijn ---------- */
+const TE=[{z:'I lost my phone yesterday.',t:'past simple',k:'punt',x:120},{z:'I have lost my phone.',t:'present perfect',k:'lijn',x:120},{z:'She has lived here since 2019.',t:'present perfect',k:'balk',x:90},{z:'He was cooking when the phone rang.',t:'past continuous + past simple',k:'balkpunt',x:110}];
+const W={e3(el){el.innerHTML=`<div class="seg" role="group" aria-label="Kies een zin">${TE.map((t,i)=>`<button data-t="${i}">zin ${i+1}</button>`).join('')}</div><div id="out" class="card" style="margin-top:12px"></div>`;
+ const show=i=>{el.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',+b.dataset.t===i));const t=TE[i];let g='';
+  if(t.k==='punt')g=`<circle cx="120" cy="50" r="11" fill="var(--or)"/><text x="120" y="82" text-anchor="middle" style="font:700 12px var(--fb)">yesterday: afgelopen</text>`;
+  if(t.k==='lijn')g=`<circle cx="120" cy="50" r="11" fill="var(--or)"/><path d="M131 50H300" stroke="var(--or)" stroke-width="3" stroke-dasharray="6 5"/><text x="210" y="82" text-anchor="middle" style="font:700 12px var(--fb)">tijdstip onbekend, resultaat nu</text>`;
+  if(t.k==='balk')g=`<rect x="90" y="40" width="210" height="20" rx="10" fill="#2471a3" opacity=".8"/><text x="90" y="82" style="font:700 12px var(--fb)">2019 → tot nu</text>`;
+  if(t.k==='balkpunt')g=`<rect x="60" y="40" width="160" height="20" rx="10" fill="#2471a3" opacity=".8"/><circle cx="150" cy="50" r="11" fill="var(--or)" stroke="#fff" stroke-width="3"/><text x="140" y="82" text-anchor="middle" style="font:700 12px var(--fb)">was cooking (bezig) · rang (gebeurtenis)</text>`;
+  $('#out').innerHTML=`<p class="big2">${en(t.z)}</p><p><b>${t.t}</b></p><svg viewBox="0 0 340 90" role="img" aria-label="tijdlijn" style="width:100%;max-width:480px"><path d="M10 50H330" stroke="currentColor" opacity=".35" stroke-width="2"/><path d="M300 36v28" stroke="currentColor" stroke-width="3"/><text x="300" y="28" text-anchor="middle" style="font:700 12px var(--fb)">nu</text>${g}</svg>`};
+ el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>show(+b.dataset.t));show(0)}};
+
+/* ---------- startpagina ---------- */
+function vStart(){return startStd({tag:'Engels · havo en vwo · klas 2–4 · tijden',titel:'Breaking News',p:'Je loopt stage bij de nieuwsredactie van een Engelse zender. Over tien minuten gaat het nieuws de lucht in, maar in de berichten staan nog fouten in de werkwoorden. In vier levels leer je de past simple, de present perfect, het verschil daartussen, en simple tegenover continuous. Daarna redigeer je de uitzending.',spelKnop:'Naar de redactie',vb:'2HA-B',slug:'breaking-news',terug:'Alle tools voor Engels',svg:`<svg viewBox="0 0 360 200" role="img" aria-label="nieuwsscherm met een lopende balk" style="width:100%;max-width:420px"><rect x="10" y="10" width="340" height="180" rx="16" fill="var(--blue)"/><rect x="34" y="34" width="292" height="104" rx="10" fill="#ffffff18"/><circle cx="72" cy="78" r="20" fill="#fff" opacity=".85"/><rect x="56" y="100" width="32" height="30" rx="10" fill="#fff" opacity=".85"/><rect x="110" y="62" width="180" height="10" rx="5" fill="#fff" opacity=".5"/><rect x="110" y="82" width="140" height="10" rx="5" fill="#fff" opacity=".35"/><rect x="10" y="146" width="340" height="30" fill="var(--or)"/><text x="22" y="166" style="font:800 15px var(--fh);fill:#fff">BREAKING NEWS · has just happened · was happening…</text></svg>`})}
+
+/* ---------- het spel ---------- */
+const VS={pre:'bn',naam:'Breaking News',lang:'en',introKop:'Tien minuten tot de uitzending',eindKop:'Je bent on air!',rondeKop:'Bericht',volgende:'Volgend bericht',kpiLab:['Werkwoorden goed','Vragen goed'],startKnop:'Begin met redigeren',
+ intro:`<p>De presentator leest zo zes berichten voor. Bij elk bericht:</p><ol><li>Kies de juiste vorm van elk werkwoord (1 punt per werkwoord).</li><li>Beantwoord een vraag over het bericht (2 punten).</li></ol><p>Let op signaalwoorden: een tijdstip, since/for, just/already, en wat er bezig was.</p>`,
+ terug:'Kies een werkwoord dat je fout had. <b>Leg uit</b> welke tijd nodig was en welk signaal in de zin dat liet zien.',
+ ron:[
+ {tag:'Breaking',kop:'Seal in the supermarket',txt:`A young seal {0} into a supermarket in Cornwall. It {1} through the open door at 7 a.m. this morning. When staff found it, it {2} in the fish section. "We {3} anything like this before," said the manager.`,g:[['has wandered','wandered','wanders'],['came','has come','comes'],['was sleeping','slept','has slept'],['have never seen','never saw','haven\'t never seen']],uitleg:'het nieuws zonder tijdstip: present perfect · at 7 a.m.: past simple · was bezig toen ze hem vonden: past continuous · never before (tot nu): present perfect.',v:{p:'Wat deed de zeehond toen het personeel hem vond?',o:['hij lag te slapen bij de vis','hij at vis','hij liep naar de deur'],a:0}},
+ {tag:'Sport',kop:'Local team wins cup',txt:`Leeds Ladies {0} the national cup. They {1} the final 2–1 last night. Their captain {2} for the club since 2016. She {3} to play for another three years.`,g:[['have won','won','has won'],['won','have won','were winning'],['has played','played','is playing'],['wants','is wanting','wanted to want']],uitleg:'nieuws: have won · last night: past simple · since 2016 tot nu: present perfect · want is een toestandswerkwoord: geen continuous.',v:{p:'Hoe lang speelt de aanvoerder al bij de club?',o:['sinds 2016','drie jaar','sinds gisteravond'],a:0}},
+ {tag:'Weather',kop:'Record heat',txt:`Britain {0} its hottest June day ever. Temperatures {1} 38 °C in London yesterday afternoon. Right now, people {2} in parks and fountains. Experts say: "The climate {3}."`,g:[['has had','had been','is having'],['reached','have reached','were reaching'],['are cooling down','cool down','cooled down'],['is changing','changes','has change']],uitleg:'nieuws zonder tijdstip, ever: present perfect · yesterday afternoon: past simple · right now: present continuous · nu bezig te veranderen: present continuous.',v:{p:'Wanneer werd het 38 °C?',o:['gisteren in de middag','vanochtend','vorige week'],a:0}},
+ {tag:'Science',kop:'Lost ring found',txt:`A farmer {0} a gold ring that a woman lost 40 years ago. He {1} his field when his metal detector {2}. The woman, now 82, {3} very happy to get it back.`,g:[['has found','found','finds'],['was checking','checked','has checked'],['beeped','was beeping','has beeped'],['was','has been being','were']],uitleg:'nieuws: has found · was bezig, onderbroken: was checking … beeped · reactie toen: was.',v:{p:'Wanneer verloor de vrouw de ring?',o:['40 jaar geleden','toen ze 82 was','vorig jaar'],a:0}},
+ {tag:'School',kop:'School without phones',txt:`A school in Bristol {0} a phone ban for a year now. Before the ban, students {1} on their phones during every break. "I {2} the change at first," says Amy (15). "But now I {3} it: we talk more."`,g:[['has had','had','is having'],['were always looking','have always looked','are always looking'],['didn\'t like','haven\'t liked','wasn\'t liking'],['love','am loving','loved']],uitleg:'for a year now (tot nu): present perfect · vroeger steeds bezig: past continuous · at first (toen): past simple · like/love: toestand, nu: present simple.',v:{p:'Wat vindt Amy nu van het verbod?',o:['ze vindt het fijn, want er wordt meer gepraat','ze vindt het nog steeds niets','ze weet het niet'],a:0}},
+ {tag:'Last item',kop:'Parrot calls police',txt:`A parrot in Manchester {0} the police! Its owner {1} at work when the parrot {2} "Help, burglar!" again and again. Neighbours {3} the police, who found only a very proud bird.`,g:[['has called','called','calls'],['was','has been','is'],['shouted','was shouted','has shouted'],['phoned','have phoned','were phoning']],uitleg:'nieuws: present perfect · achtergrond: was at work · gebeurtenissen: past simple.',v:{p:'Wat vond de politie in het huis?',o:['alleen een trotse papegaai','een inbreker','de eigenaar'],a:0}}],
+ finale:null};
+
+/* ---------- gedeeld verhaalspel: rondes met gaten + een vraag (Duits, Frans, Engels) ---------- */
+/* VS = {pre,naam,kop(g),intro,ron:[{kop,tag,txt,g:[[goed,fout,...]],v:{p,o,a,fb}}],finale:{p,o,a,uit}|null,kpiLab:[a,b],terug,lang} */
+let G=null;
+function shufV(a,R){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newGame(){const R=rng(hash((S.code||'')+VS.pre+(S.code?'':Date.now())));
+ G={i:0,phase:'intro',pt:0,gat:0,gatTot:0,vr:0,ron:VS.ron.map(r=>({r,ord:r.g.map(o=>shufV(o.map((_,j)=>j),R)),vord:shufV(r.v.o.map((_,j)=>j),R)})),fin:VS.finale?shufV(VS.finale.o.map((_,j)=>j),R):null,st:{sel:[]},log:[],max:VS.ron.reduce((s,r)=>s+r.g.length+2,0)+(VS.finale?5:0)}}
+function vGame(){if(!G)newGame();const g=G,N=g.ron.length;
+ const head=`<span class="tag">${VS.naam}</span><h2>${g.phase==='intro'?VS.introKop:g.phase==='eind'?VS.eindKop:g.phase==='fin'?VS.finale.kop:VS.rondeKop+' '+(g.i+1)+' van '+N}</h2><div class="kpis"><div class="kpi"><small>Punten</small><b>${g.pt}</b></div><div class="kpi"><small>${VS.kpiLab[0]}</small><b>${g.gat} van ${g.gatTot}</b></div><div class="kpi"><small>${VS.kpiLab[1]}</small><b>${g.vr}</b></div></div>`;
+ if(g.phase==='intro')return head+`<div class="card pop">${VS.intro}<button class="btn o" id="go">${VS.startKnop}</button></div>`;
+ if(g.phase==='fin'){const f=VS.finale,st=g.st;let h=`<div class="event pop"><p class="big2">${f.p}</p>`;
+  if(st.f==null)h+=`<div class="opts">${g.fin.map(j=>`<button class="opt" data-f="${j}">${f.o[j]}</button>`).join('')}</div>`;
+  else h+=`<div class="fb ${st.f===f.a?'':'f'}"><b>${st.f===f.a?f.goed:f.fout}</b> ${f.uit}</div><div style="margin-top:12px"><button class="btn o" id="nx">Naar de uitslag</button></div>`;
+  return head+h+'</div>'}
+ if(g.phase==='eind')return head+`<div class="card pop"><p class="big">${g.pt} van ${g.max} punten</p><div class="scroll"><table class="bron"><tr><th>${VS.rondeKop}</th><th class="r">Gaten goed</th><th>Vraag</th></tr>${g.log.map(l=>`<tr><td>${l.k}</td><td class="r">${l.g}</td><td>${l.v?'✔':'✘'}</td></tr>`).join('')}</table></div>
+ <h3>Terugblik</h3><p>${VS.terug}</p><textarea id="refl" aria-label="Terugblik"></textarea><div class="row" style="margin-top:12px"><button class="btn o" id="copy">Kopieer mijn resultaat</button><button class="btn ghost" id="again">Opnieuw</button><span id="cmsg" class="small"></span></div></div>`;
+ const x=g.ron[g.i],r=x.r,st=g.st;
+ const tx=r.txt.replace(/\{(\d+)\}/g,(m,d)=>{d=+d;if(st.chk){const ok=st.sel[d]===0;return`<b style="color:${ok?'var(--ok)':'var(--bad)'}">${r.g[d][st.sel[d]]}</b>${ok?'':` <span class="small">(${r.g[d][0]})</span>`}`}return`<select data-g="${d}" aria-label="Gat ${d+1}"><option value="">…</option>${x.ord[d].map(j=>`<option value="${j}" ${st.sel[d]===j?'selected':''}>${r.g[d][j]}</option>`).join('')}</select>`});
+ let h=`<div class="card pop" lang="${VS.lang}"><span class="tag">${r.tag}</span><h3 style="margin:.3em 0">${r.kop}</h3><p style="line-height:2.4;font-size:17px">${tx}</p>${st.chk&&r.uitleg?`<p class="small muted" lang="nl">${r.uitleg}</p>`:''}</div>`;
+ if(!st.chk)h+=`<div class="row" style="margin-top:12px"><button class="btn o" id="chk">Controleer</button><span id="msg" class="small"></span></div>`;
+ else{h+=`<div class="card" style="margin-top:12px"><p><b>${r.v.p}</b></p>`;
+  if(st.v==null)h+=`<div class="opts">${x.vord.map(j=>`<button class="opt" data-v="${j}">${r.v.o[j]}</button>`).join('')}</div>`;
+  else h+=`<div class="fb ${st.v===r.v.a?'':'f'}"><b>${st.v===r.v.a?'Goed!':'Niet goed.'}</b> ${r.v.fb||''}</div><div style="margin-top:12px"><button class="btn o" id="nx">${g.i<N-1?VS.volgende:(VS.finale?VS.finale.knop:'Naar de uitslag')}</button></div>`;
+  h+='</div>'}
+ return head+h}
+function bindGame(){const g=G;
+ if(g.phase==='intro'){$('#go').onclick=()=>{g.phase='ronde';g.st={sel:[]};route()};return}
+ if(g.phase==='eind'){$('#again').onclick=()=>{newGame();route()};$('#copy').onclick=()=>copyTxt(`${VS.naam}${S.code?' · klascode '+S.code:''}\nPunten: ${g.pt} van ${g.max}\n${VS.kpiLab[0]}: ${g.gat} van ${g.gatTot}\nTerugblik: ${$('#refl').value}`);return}
+ if(g.phase==='fin'){document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{g.st.f=+b.dataset.f;if(g.st.f===VS.finale.a){g.pt+=5;g.vr++}route()});if($('#nx'))$('#nx').onclick=()=>{g.phase='eind';route()};return}
+ const x=g.ron[g.i],r=x.r,st=g.st;
+ document.querySelectorAll('[data-g]').forEach(s=>s.onchange=()=>{st.sel[+s.dataset.g]=s.value===''?undefined:+s.value});
+ if($('#chk'))$('#chk').onclick=()=>{if(r.g.some((_,d)=>st.sel[d]==null)){$('#msg').textContent='Vul eerst alle gaten in.';return}st.chk=true;st.goed=r.g.filter((_,d)=>st.sel[d]===0).length;g.pt+=st.goed;g.gat+=st.goed;g.gatTot+=r.g.length;route()};
+ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{st.v=+b.dataset.v;const ok=st.v===r.v.a;if(ok){g.pt+=2;g.vr++}g.log.push({k:r.kop,g:st.goed+' van '+r.g.length,v:ok});route()});
+ if($('#nx'))$('#nx').onclick=()=>{g.i++;g.st={sel:[]};if(g.i>=g.ron.length)g.phase=VS.finale?'fin':'eind';route();window.scrollTo({top:0})}}
+function startStd(o){return`<div class="grid2 pop"><div><span class="tag">${o.tag}</span><h1>${o.titel}</h1><p>${o.p}</p>
+ <div class="row"><a class="btn o" href="#level-1">Begin bij level 1</a><a class="btn ghost" href="#spel">${o.spelKnop}</a></div><p class="small muted" style="margin-top:12px">${progTxt()}</p></div><div>${o.svg}</div></div>${levelCards()}
+ <div class="card" style="margin-top:20px"><h3>Klascode</h3><p class="small muted">Met een klascode krijgt de hele klas dezelfde volgorde van de antwoordopties${o.codeExtra||''}.</p><div class="row"><input id="code" type="text" placeholder="bijvoorbeeld ${o.vb}" value="${esc(S.code)}" aria-label="Klascode" style="max-width:220px"><button class="btn" id="codeBtn">Gebruiken</button><span id="codeMsg" class="small"></span></div>
+ <p class="small muted">${S.code?`Actief: <b>${esc(S.code)}</b>`:'Geen klascode.'}</p></div>
+ <p class="small muted" style="margin-top:18px">Alle verhalen zijn voor deze tool geschreven. Docent? De <a href="${o.slug}-docent.html">docentenhandleiding en de klascodemaker</a> staan op een aparte pagina (met wachtwoord). <a href="./">← ${o.terug}</a></p>`}
+function bindStart(){$('#codeBtn').onclick=()=>{const v=$('#code').value;if(!v.trim()){S={code:'',drempel:false};store.set(VS.pre+'-set',S);G=null;route();return}const c=parseCode(v);if(!c){$('#codeMsg').textContent='Deze code klopt niet. Vraag je docent.';return}S=c;store.set(VS.pre+'-set',S);G=null;route()}}
+
+
+/* ---------- level-engine (gedeeld door alle KlasTools) ---------- */
+const slider=(id,l,min,max,st,v)=>`<div class="sl"><label for="${id}">${l}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${st}" value="${v}"><output id="${id}o"></output></div>`;
+const val=id=>+document.getElementById(id).value;const setO=(id,t)=>{document.getElementById(id+'o').textContent=t};
+let P=store.get(CFG.pre+'-prog',{});const saveP=()=>store.set(CFG.pre+'-prog',P);
+function lvScore(n){const lv=L[n-1],p=P[n]||{};let t=0,s=0,done=0,tot=0;lv.steps.forEach((st,i)=>{if(st.t==='q'){tot++;if(p[i]!=null)done++;if(st.k==='o'){t++;s+=(p[i]?.s||0)}}});return{t,s,done,tot}}
+const locked=n=>S.drempel&&n>1&&(()=>{const x=lvScore(n-1);return x.s<x.t*2/3})();
+function renderNav(route){$('#nav').innerHTML=[`<a href="#start" class="${route==='start'?'on':''}">Start</a>`,...L.map(l=>{const x=lvScore(l.n);return`<a href="#level-${l.n}" class="lv ${route==='level-'+l.n?'on':''} ${x.done===x.tot?'done':''} ${locked(l.n)?'lock':''}" aria-label="Level ${l.n}" title="${l.titel}">${l.n}</a>`}),...CFG.games.map(g=>`<a href="#${g.h}" class="${route===g.h?'on':''}">${g.lab}</a>`)].join('')}
+let cur={lv:1,i:0};
+const levelCards=()=>`<div class="levels">${L.map(l=>{const x=lvScore(l.n);return`<a class="lvcard" href="#level-${l.n}"><span class="num">${l.n}</span><b>${l.titel}</b><span class="small muted">${l.doel}</span>${locked(l.n)?'<div class="lock">Eerst level '+(l.n-1)+' afronden</div>':''}<div class="bar"><i style="width:${x.tot?100*x.done/x.tot:0}%"></i></div></a>`}).join('')}</div>`;
+const progTxt=()=>{const tot=L.reduce((a,l)=>a+lvScore(l.n).done,0),all=L.reduce((a,l)=>a+lvScore(l.n).tot,0);return`Je hebt ${tot} van de ${all} vragen gemaakt. Je voortgang blijft alleen op deze laptop bewaard.`};
+function vLevel(n){const lv=L[n-1];if(locked(n))return`<div class="card"><h2>Level ${n} is nog op slot</h2><p>Je docent heeft een drempel ingesteld: maak eerst minstens twee derde van de oefenvragen van level ${n-1} goed.</p><a class="btn o" href="#level-${n-1}">Naar level ${n-1}</a></div>`;
+ if(cur.lv!==n)cur={lv:n,i:0};const p=P[n]||{},N=lv.steps.length;
+ const dots=lv.steps.map((st,i)=>{const r=p[i];const c=st.t==='q'&&r?(r.s>=1?'g':r.s>0?'':'f'):'';return`<button data-go="${i}" class="${i===cur.i?'cur':''} ${c}" aria-label="Stap ${i+1}">${i+1}</button>`}).join('')+`<button data-go="${N}" class="${cur.i===N?'cur':''}" aria-label="Afronding">✓</button>`;
+ return`<div class="pop"><span class="tag">Level ${n}</span><h2>${lv.titel}</h2><p class="muted" style="margin:0"><b>Leerdoel:</b> ${lv.doel}</p><div class="steps">${dots}</div><div class="card">${cur.i<N?vStep(lv,cur.i):vDone(n)}</div>
+ <div class="nav2"><button class="btn ghost" id="prev" ${cur.i===0?'disabled':''}>Vorige</button>${cur.i<N?'<button class="btn o" id="next">Volgende</button>':(n<L.length?`<a class="btn o" href="#level-${n+1}">Naar level ${n+1}</a>`:`<a class="btn o" href="#${CFG.games[0].h}">Naar het spel</a>`)}</div></div>`}
+const lab={uitleg:'Uitleg',voorbeeld:'Voorbeeld',verken:'Verkennen',r:'Redeneervraag',o:'Oefenvraag'};
+function vStep(lv,i){const st=lv.steps[i];if(st.t==='uitleg'||st.t==='voorbeeld')return`<span class="tag">${lab[st.t]}</span><h3>${st.h}</h3>${st.b}`;
+ if(st.t==='verken')return`<span class="tag">Verkennen</span><h3>${st.h||'Probeer het uit'}</h3><p class="muted">${st.x||'Verander de instellingen en controleer je antwoorden op de redeneervragen.'}</p><div id="widget"></div>`;
+ const q=st.q;return`<span class="tag ${st.ex?'ex':''}">${lab[st.k]}${st.ex?' · extra':''}</span><div>${q.p}</div><div>${vQ(q)}</div><div id="fb"></div>`}
+function vQ(q){if(q.type==='mc')return`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-o="${j}">${o}</button>`).join('')}</div>`;
+ if(q.type==='num')return`<div class="row" style="margin-top:12px">${q.pre?`<b>${q.pre}</b>`:''}<input id="ans" type="text" inputmode="decimal" style="max-width:160px" aria-label="Antwoord">${q.post?`<span class="muted">${q.post}</span>`:''}<button class="btn" id="chk">Controleer</button></div>`;
+ if(q.type==='gap')return`<p style="line-height:2.6">${q.txt.replace(/\{(\d)\}/g,(m,d)=>`<b>(${+d+1})</b> <select data-g="${d}" aria-label="Keuze ${+d+1}"><option value="">kies…</option>${q.g[d].o.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select>`)}</p><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='sort')return`<div class="sorts">${q.items.map((it,j)=>`<div class="sortrow"><span>${it[0]}</span><select data-s="${j}" aria-label="Indeling ${j+1}"><option value="">kies…</option>${q.cats.map((c,k)=>`<option value="${k}">${c}</option>`).join('')}</select></div>`).join('')}</div><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='order')return`<div style="display:grid;gap:8px;margin:12px 0"><div class="row"><span class="formula" style="margin:0">${q.start}</span></div>${q.a.map((_,j)=>`<div class="row"><b>→</b><select data-r="${j}" aria-label="Plek ${j+1}"><option value="">kies…</option>${q.i.map((it,k)=>`<option value="${k}">${it}</option>`).join('')}</select></div>`).join('')}<div class="row"><b>→</b><span class="formula" style="margin:0">${q.end}</span></div></div><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='self')return`<textarea id="ans" placeholder="Schrijf hier je antwoord" aria-label="Jouw antwoord"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="show">Bekijk het nakijkmodel</button></div>`}
+function vDone(n){const x=lvScore(n),ok=x.s>=x.t*2/3;return`<span class="tag">Afronding</span><h3>Level ${n} klaar?</h3><p class="big">${nf(x.s,x.s%1?1:0)} van ${x.t}</p><p>oefenvragen goed.</p><div class="fb ${ok?'':'n'}">${ok?'Goed gedaan! Ga door naar het volgende level.':`Advies: maak eerst minstens ${Math.ceil(x.t*2/3)} van de ${x.t} oefenvragen goed. Kijk nog eens naar de uitleg en de voorbeelden.`}</div><p class="small muted" style="margin-top:14px">Je kunt elke vraag opnieuw maken door op het nummer te klikken.</p>`}
+function rec(n,i,s){(P[n]=P[n]||{})[i]={s};saveP();renderNav('level-'+n);const b=document.querySelector(`.steps [data-go="${i}"]`);if(b){b.classList.remove('g','f');if(s>=1)b.classList.add('g');else if(s<=0)b.classList.add('f')}}
+function fb(ok,html,cls){$('#fb').innerHTML=`<div class="fb ${cls||(ok?'':'f')} pop"><b>${ok?'Goed!':'Niet goed.'}</b> ${html||''}</div>`}
+function bindLevel(n){const lv=L[n-1];if(!lv||locked(n))return;document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{cur.i=+b.dataset.go;route()});
+ const pv=$('#prev');if(pv)pv.onclick=()=>{cur.i--;route()};const nx=$('#next');if(nx)nx.onclick=()=>{cur.i++;route();window.scrollTo({top:0})};
+ if(cur.i>=lv.steps.length)return;const st=lv.steps[cur.i];if(st.t==='verken'){W[st.w]($('#widget'));return}if(st.t!=='q')return;const q=st.q,i=cur.i;
+ if(q.type==='mc')document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.o===q.a;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.o===q.a)x.classList.add('g')});if(!ok)b.classList.add('f');fb(ok,q.fb);rec(n,i,ok?1:0)});
+ if(q.type==='num'){const go=()=>{const v=parseNum($('#ans').value);if(isNaN(v)){$('#fb').innerHTML='<div class="fb n">Vul een getal in.</div>';return}const ok=Math.abs(v-q.a)<=(q.tol??.005);$('#chk').disabled=true;$('#ans').disabled=true;fb(ok,(ok?'':`Het juiste antwoord is <b>${q.pre||''}${nf(q.a,Number.isInteger(q.a)?0:String(q.a).split('.')[1].length)}</b>${q.post?' '+q.post:''}.`)+q.fb);rec(n,i,ok?1:0)};$('#chk').onclick=go;$('#ans').onkeydown=e=>{if(e.key==='Enter')go()}}
+ if(q.type==='gap')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-g]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Kies bij elk vakje een woord.</div>';return}let g=0;sel.forEach(s=>{const ok=+s.value===q.g[+s.dataset.g].a;if(ok)g++;s.style.borderColor=ok?'var(--ok)':'var(--bad)';s.disabled=true});const ok=g===sel.length;$('#chk').disabled=true;fb(ok,q.fb);rec(n,i,ok?1:0)};
+ if(q.type==='sort')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-s]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Deel elk onderdeel in.</div>';return}let g=0;sel.forEach(s=>{const ok=+s.value===q.items[+s.dataset.s][1];if(ok)g++;s.style.borderColor=ok?'var(--ok)':'var(--bad)';s.disabled=true});const ok=g===sel.length,sc=ok?1:g>=sel.length-1&&sel.length>3?.5:0;$('#chk').disabled=true;fb(ok,(ok?'':`${g} van de ${sel.length} goed. `)+q.fb,ok?'':sc?'n':'f');rec(n,i,sc)};
+ if(q.type==='order')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-r]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Kies voor elke plek een schakel.</div>';return}const ok=sel.every((s,j)=>+s.value===q.a[j]);sel.forEach((s,j)=>{s.disabled=true;s.style.borderColor=+s.value===q.a[j]?'var(--ok)':'var(--bad)'});$('#chk').disabled=true;fb(ok,q.fb);rec(n,i,ok?1:0)};
+ if(q.type==='self')$('#show').onclick=()=>{$('#show').disabled=true;$('#fb').innerHTML=`<div class="fb n pop"><b>Nakijkmodel</b><div>${q.m}</div><p style="margin:10px 0 6px"><b>Vergelijk met jouw antwoord. Hoeveel punten zou je jezelf geven?</b></p><div class="row"><button class="btn" data-sc="1">Alles goed</button><button class="btn ghost" data-sc=".5">Deels goed</button><button class="btn ghost" data-sc="0">Niet goed</button></div></div>`;
+  document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{rec(n,i,+b.dataset.sc);document.querySelectorAll('[data-sc]').forEach(x=>x.disabled=true);b.classList.remove('ghost');b.classList.add('o')})}}
+/* gebeurtenisvraag (spel) */
+function evQ(q){return`<p><b>${q.p}</b></p>${q.type==='num'?`<div class="row"><input id="eans" type="text" inputmode="decimal" style="max-width:150px" aria-label="Antwoord"><span>${q.post||''}</span><button class="btn o" id="echk">Controleer</button></div>`:`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-e="${j}">${o}</button>`).join('')}</div>`}`}
+function bindEvQ(q,done){document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>done(+b.dataset.e===q.a));if($('#echk'))$('#echk').onclick=()=>{const v=parseNum($('#eans').value);if(isNaN(v))return;done(Math.abs(v-q.a)<=(q.tol||.005))}}
+async function copyTxt(t){try{await navigator.clipboard.writeText(t);$('#cmsg').textContent='Gekopieerd!'}catch(e){$('#cmsg').textContent='Kopiëren lukt hier niet; maak een screenshot.'}}
+/* ---------- router ---------- */
+function route(){const h=(location.hash||'#start').slice(1),app=$('#app');let r=h;const m=h.match(/^level-(\d)$/);
+ if(m&&+m[1]>=1&&+m[1]<=L.length){const n=+m[1];app.innerHTML=vLevel(n);bindLevel(n)}
+ else if(CFG.games.some(g=>g.h===h)){const o=CFG.game(h);app.innerHTML=o.html;o.bind&&o.bind()}
+ else{r='start';app.innerHTML=CFG.vStart();CFG.bindStart()}renderNav(r)}
+window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0})});
+
+route();
+}
+</script>
+</body>
+</html>

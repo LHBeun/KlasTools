@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Het Waterschap – aardrijkskunde</title>
+<style>
+/* VOICE: nuchter en praktisch, zoals een dijkgraaf die op de vergadering uitlegt waarom het gemaal draait
+   IDEA: een veenpolder door het jaar heen; het weerbericht stuurt je keuzes
+   PICTURE: doorsnede van polder, dijk en gemaal; staafjes voor overschot en tekort
+   COLOUR and TYPE: diep slootwater-blauw, weidegroen; systeemlettertypes (offline)
+   LAYOUT: kopband, één kaart per stap; in het spel één periode per kaart */
+:root{color-scheme:light dark;--fh:ui-rounded,"SF Pro Rounded","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--fb:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+--bg:light-dark(#f6f4ef,#12161d);--card:light-dark(#fff,#1b212b);--ink:light-dark(#18202b,#eef1f4);--soft:light-dark(#5a6372,#a7b0bc);--line:light-dark(#e2ddd3,#2f3845);
+--ok:light-dark(#1f8a5b,#4fcf93);--ok2:light-dark(#dff4ea,#1c3329);--bad:#d9483b;--bad2:light-dark(#fbe3e0,#3b2220);--blue:#1c4a63;--or:#4f9a4a;--or2:light-dark(#dff0dc,#1f3320);--sky:light-dark(#e2eef3,#1a2a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);line-height:1.1;text-wrap:balance;margin:0 0 .4em}h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+header{background:var(--blue);color:#fff;padding:10px max(4vw,14px);border-bottom:5px solid var(--or)}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1240px;margin:auto}
+.logo{font:700 23px var(--fh);color:#fff;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:9px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover{background:#ffffff22}nav a.on{background:#fff;color:var(--blue)}
+nav .lv{width:40px;justify-content:center;padding:0;background:#ffffff1a}nav .lv.done{background:var(--or);color:#fff}nav .lv.lock{opacity:.45}nav .lv.v6{outline:2px dashed #ffffff55;outline-offset:-2px}
+main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(4vw,14px) 80px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.btn{font:700 16px var(--fb);border:0;border-radius:12px;padding:12px 20px;min-height:46px;cursor:pointer;background:var(--blue);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.btn.o{background:var(--or);color:#fff}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.opt:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.muted{color:var(--soft)}.small{font-size:14px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:20px}
+.lvcard{display:block;text-decoration:none;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+.lvcard:hover{border-color:var(--or)}.lvcard b{font:700 19px var(--fh);display:block}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;font:700 17px var(--fh);margin-bottom:6px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--ok)}
+.steps{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0 18px}
+.steps button{width:30px;height:30px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--soft);font:700 12px var(--fb);cursor:pointer;padding:0}
+.steps button.cur{border-color:var(--ink);color:var(--ink)}.steps button.g{background:var(--ok2);border-color:var(--ok);color:var(--ok)}.steps button.f{background:var(--bad2);border-color:var(--bad);color:var(--bad)}
+.tag{display:inline-block;font-weight:700;font-size:13px;padding:3px 11px;border-radius:999px;background:var(--sky);margin-bottom:10px}.tag.ex{background:var(--or2)}
+.calc{background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:12px 16px;margin:12px 0;font-variant-numeric:tabular-nums}.calc div{padding:3px 0}
+.formula{font-weight:700;background:var(--sky);border-radius:10px;padding:9px 14px;margin:8px 0;display:inline-block}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.92em;line-height:1.25}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px 1px}.frac>span:last-child{padding:1px 4px 0}
+.bron{border-collapse:collapse;margin:10px 0;min-width:240px}.bron caption{text-align:left;font-weight:700;padding-bottom:6px}
+.bron td,.bron th{border:1px solid var(--line);padding:6px 12px;text-align:left}.bron .r{text-align:right;white-space:nowrap}.bron tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+.opts{display:grid;gap:8px;margin:14px 0}
+.opt{text-align:left;font:600 16px var(--fb);padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:46px}
+.opt:hover:not(:disabled){border-color:var(--or)}.opt.g{border-color:var(--ok);background:var(--ok2)}.opt.f{border-color:var(--bad);background:var(--bad2)}.opt:disabled{cursor:default}
+input[type=text],select,textarea{font:600 16px var(--fb);padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+textarea{width:100%;min-height:90px;resize:vertical}
+.fb{margin-top:14px;padding:12px 16px;border-radius:12px;border-left:6px solid var(--ok);background:var(--ok2)}.fb.f{border-color:var(--bad);background:var(--bad2)}.fb.n{border-color:var(--or);background:var(--or2)}
+.cv{font-size:15px;border-left:3px solid var(--soft);padding-left:12px;margin:8px 0}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.sl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 96px;gap:12px;align-items:center;margin:8px 0}.sl output{font-weight:700;text-align:right;white-space:nowrap}
+@media(max-width:560px){.sl{grid-template-columns:minmax(0,1fr) 86px}.sl input{grid-column:1/-1;grid-row:2}}
+input[type=range]{width:100%;accent-color:var(--or);height:30px}
+.gr{width:100%;height:auto;display:block;max-width:560px}.gr text{font:12px var(--fb);fill:currentColor}
+.big{font:700 clamp(30px,4vw,44px) var(--fh);white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0 18px}
+.kpi{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px}.kpi small{display:block;color:var(--soft);font-weight:700}.kpi b{font:700 22px var(--fh);white-space:nowrap}
+.kpi.bad b{color:var(--bad)}.kpi.ok b{color:var(--ok)}
+.event{background:var(--blue);color:#fff;border-radius:20px;padding:clamp(18px,3vw,30px)}
+.event .tag{background:var(--or);color:#fff}.event .opt{background:#ffffff12;color:#fff;border-color:#ffffff30}.event .opt.g{background:#1f8a5b66;border-color:#4fcf93}.event .opt.f{background:#d9483b66;border-color:#ff8a7d}.event .fb{color:var(--ink)}
+.choice{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}.choice label{font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{font:700 15px var(--fb);padding:9px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:42px}.seg button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.hint{background:var(--or2);border-radius:12px;padding:10px 14px;margin:8px 0;font-weight:600}
+.stars{color:var(--or);letter-spacing:2px;white-space:nowrap}.lock{font-size:13px;font-weight:700;color:var(--bad)}
+.raming{background:var(--sky);border-radius:14px;padding:12px 16px;margin-top:12px}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .3s ease}@keyframes pop{from{transform:translateY(6px);opacity:0}}}
+@media(max-width:600px){table{font-size:13px}}
+.event .btn:not(.o){background:#fff;color:var(--blue);border:2px solid #fff}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.sorts{display:grid;gap:8px;margin:12px 0}.sortrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:8px 12px}
+@media(max-width:620px){.sortrow{grid-template-columns:minmax(0,1fr)}}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;margin:10px 0}.chk{background:var(--bg);border-radius:10px;padding:8px 12px;font-weight:600;cursor:pointer}
+.seg button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.big2{font:500 clamp(18px,2vw,22px)/1.5 var(--fb);margin:8px 0 12px}
+</style>
+</head>
+<body>
+<header><div class="top"><a class="logo" href="#start">Het Waterschap</a><nav id="nav"></nav></div></header>
+<main id="app"></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const nf=(n,d)=>new Intl.NumberFormat('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
+const r2=n=>Math.round(n*100)/100;
+const p1=n=>(n<0?'−':'')+nf(Math.abs(n),1);
+const F=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parseNum(s){s=String(s).replace(/[€%\s]/g,'').replace('−','-');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return Number(s)}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const MC3=['stijgt','daalt','blijft gelijk'],MC3m=['stijgen','dalen','blijven gelijk'];
+const tbl=(cap,rows)=>`<div class="scroll"><table class="bron"><caption>${cap}</caption>${rows.map(r=>`<tr${r[2]?' class="sum"':''}><td>${r[0]}</td><td class="r">${r[1]}</td></tr>`).join('')}</table></div>`;
+const cv=items=>`<div class="cv"><b>Een juiste uitleg bevat:</b><br>${items.map(i=>'• '+i+' (1)').join('<br>')}</div>`;
+function graph(o){const W=340,H=240,L=46,R=14,T=14,B=38;const X=x=>L+(W-L-R)*(x-o.x[0])/(o.x[1]-o.x[0]),Y=y=>H-B-(H-T-B)*(y-o.y[0])/(o.y[1]-o.y[0]);
+ let s=`<svg class="gr" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria||'grafiek'}"><path d="M${L} ${T}V${H-B}H${W-R}" stroke="currentColor" opacity=".5" fill="none"/>`;
+ s+=`<text x="${W-R}" y="${H-8}" text-anchor="end">${o.xl}</text><text x="8" y="${T+4}">${o.yl}</text>`;
+ (o.ticks||[]).forEach(t=>{if(t.ax==='x')s+=`<text x="${X(t.v)}" y="${H-B+15}" text-anchor="middle" opacity=".75">${t.l}</text><path d="M${X(t.v)} ${H-B}v4" stroke="currentColor" opacity=".5"/>`;else s+=`<text x="${L-6}" y="${Y(t.v)+4}" text-anchor="end" opacity=".75">${t.l}</text><path d="M${L} ${Y(t.v)}h-4" stroke="currentColor" opacity=".5"/>`});
+ (o.lines||[]).forEach(l=>{const d=l.p.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('');s+=`<path d="${d}" stroke="${l.c}" stroke-width="${l.w||3}" fill="none" ${l.dash?'stroke-dasharray="5 5"':''} opacity="${l.op||1}"/>`;if(l.lab){const q=l.p[l.p.length-1];s+=`<text x="${Math.min(X(q[0])+4,W-30)}" y="${Math.max(Y(q[1])-6,T+10)}" fill="${l.c}" style="fill:${l.c};font-weight:700">${l.lab}</text>`}});
+ (o.pts||[]).forEach(q=>{s+=`<path d="M${X(q[0])} ${Y(q[1])}V${H-B}M${X(q[0])} ${Y(q[1])}H${L}" stroke="currentColor" stroke-dasharray="3 4" opacity=".45"/><circle cx="${X(q[0])}" cy="${Y(q[1])}" r="6" fill="#e8762c" stroke="#fff" stroke-width="2"/>`;if(q[2])s+=`<text x="${X(q[0])+9}" y="${Y(q[1])+16}" style="font-weight:700">${q[2]}</text>`});
+ return s+(o.extra?o.extra(X,Y):'')+'</svg>'}
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+
+/* ================= Het Waterschap – waterhuishouding (aardrijkskunde) ================= */
+const CFG={pre:'ws',games:[{h:'spel',lab:'Het Waterschap'}],vStart:()=>vStart(),bindStart:()=>bindStart(),game:h=>({html:vGame(),bind:bindGame})};
+let S=Object.assign({code:'',drempel:false},store.get('ws-set',{}));
+function parseCode(c){const m=String(c).trim().toUpperCase().match(/^([A-Z0-9]{1,10})-P(D?)$/);if(!m)return null;return{code:m[0],drempel:!!m[2]}}
+const box=(t,b)=>`<div class="calc"><div><b>${t}</b></div>${b}</div>`;
+const tab=(kop,rows)=>`<div class="scroll"><table class="bron"><tr>${kop.map(k=>`<th>${k}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join('')}</tr>`).join('')}</table></div>`;
+const L=[
+{n:1,titel:'De waterbalans',doel:'Je kunt met neerslag en verdamping een neerslagoverschot of -tekort berekenen en uitleggen wat dat betekent voor een gebied.',steps:[
+ {t:'uitleg',h:'Water erin, water eruit',b:`<p>In een gebied komt water binnen en gaat water weg. Dat heet de <b>waterbalans</b>.</p><ul><li>Erin: <b>neerslag</b> (N), en soms water uit een rivier of kwel.</li><li>Eruit: <b>verdamping</b> (V) door de bodem en de planten, en <b>afvoer</b> via sloten, rivieren of een gemaal.</li></ul><div class="formula">neerslagoverschot = N − V</div><p>Is de uitkomst positief, dan is er een <b>neerslagoverschot</b>: er moet water weg. Is ze negatief, dan is er een <b>neerslagtekort</b>: het gebied droogt uit.</p><p>In Nederland valt gemiddeld ongeveer 850 mm per jaar. In de winter verdampt er weinig (overschot), in de zomer veel (vaak een tekort).</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: twee maanden in een polder',b:`${tab(['periode','neerslag','verdamping'],[['januari–februari','130 mm','15 mm'],['juli–augustus','140 mm','190 mm']])}${box('Berekening',`<div>januari–februari: 130 mm − 15 mm = +115 mm → overschot: er moet 115 mm water weg</div><div>juli–augustus: 140 mm − 190 mm = −50 mm → tekort: het gebied verliest 50 mm water</div>`)}`},
+ {t:'verken',w:'w1',h:'De waterbalans van een jaar',x:'Verander de neerslag en kijk wanneer er een overschot of een tekort is.'},
+ {t:'q',k:'r',q:{type:'mc',p:'In de zomer valt er in Nederland ongeveer evenveel regen als in de winter. Leg uit of er in de zomer meer of minder water afgevoerd hoeft te worden.',o:['minder, want er verdampt veel meer','meer, want het regent harder','evenveel, want de neerslag is gelijk'],a:0,fb:'De verdamping is in de zomer veel groter, dus het overschot is kleiner of er is een tekort.'}},
+ {t:'q',k:'o',q:{type:'num',p:'In maart en april valt 95 mm neerslag en verdampt 80 mm. <b>Bereken</b> het neerslagoverschot.',a:15,post:'mm',fb:`<div class="calc"><div>95 mm − 80 mm = 15 mm</div></div>`}},
+ {t:'q',k:'o',q:{type:'num',p:'In mei en juni valt 105 mm neerslag en verdampt 170 mm. <b>Bereken</b> het neerslagoverschot. (Een tekort noteer je als negatief getal.)',a:-65,post:'mm',fb:`<div class="calc"><div>105 mm − 170 mm = −65 mm: een neerslagtekort van 65 mm</div></div>`}},
+ {t:'q',k:'o',q:{type:'mc',p:'In welk seizoen moet een gemaal in Nederland meestal het hardst werken?',o:['winter','zomer','lente','dat verschilt niet'],a:0,fb:'In de winter is het neerslagoverschot het grootst.'}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. Een stad wordt verder bebouwd: tuinen worden bestraat. <b>Leg uit</b> wat er gebeurt met de verdamping en met de hoeveelheid water die na een bui via het riool afgevoerd moet worden.',m:`Op stenen verdampt minder en zakt geen water in de bodem. Het regenwater stroomt snel af naar het riool, dus na een bui moet er in korte tijd meer water afgevoerd worden (kans op wateroverlast). ${cv(['minder verdamping en infiltratie door verharding','meer en snellere afvoer, kans op wateroverlast'])}`}}]},
+
+{n:2,titel:'Polders, peil en bodemdaling',doel:'Je kunt uitleggen hoe een polder droog gehouden wordt en waarom een laag waterpeil leidt tot bodemdaling.',steps:[
+ {t:'uitleg',h:'Leven onder zeeniveau',b:`<p>Een <b>polder</b> is een laaggelegen gebied met een vaste waterstand, het <b>peil</b>. Het waterschap bepaalt dat peil. Een <b>gemaal</b> pompt het overtollige water uit de sloten naar een hoger gelegen <b>boezem</b> of rivier.</p><ul><li><b>Kwel</b>: grondwater dat in een lage polder omhoog komt, vanuit hoger gelegen water (zee, rivier, meer). In West-Nederland is kwelwater vaak brak.</li><li><b>Verzilting</b>: zout water in de bodem of de sloten. Slecht voor de landbouw.</li></ul>`},
+ {t:'uitleg',h:'Bodemdaling',b:`<p>Boeren willen een <b>laag peil</b>: dan is de grond droog genoeg voor zware machines en koeien. Maar in een <b>veengebied</b> heeft dat een gevolg: het veen boven het grondwater komt in contact met zuurstof en <b>oxideert</b> (het "verbrandt" langzaam). Daarbij ontstaat CO₂ en de bodem <b>daalt</b>. Kleigrond <b>klinkt in</b> als hij uitdroogt.</p><p>Een lagere bodem → het peil moet weer omlaag → nog meer bodemdaling. Zo'n vicieuze cirkel speelt in het westen van Nederland.</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: een redeneerketen',b:`${box('Waarom daalt de bodem in een veenpolder?',`<div>laag peil → veen boven het grondwater → zuurstof komt bij het veen → het veen oxideert → de bodem daalt (en er komt CO₂ vrij) → het peil moet nog lager</div>`)}`},
+ {t:'q',k:'r',q:{type:'mc',p:'Het waterschap verhoogt in een veenpolder het peil met 20 cm. Wat gebeurt er met de snelheid van de bodemdaling?',o:['die wordt kleiner','die wordt groter','die blijft gelijk'],a:0,fb:'Minder veen boven het grondwater, dus minder oxidatie.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'De bodem van een polder daalt verder. Wat gebeurt er met de hoeveelheid kwel?',o:['die wordt groter','die wordt kleiner','die blijft gelijk'],a:0,fb:'Het verschil met het water buiten de polder wordt groter, dus er drukt meer grondwater omhoog.'}},
+ {t:'q',k:'o',q:{type:'order',p:'Zet de stappen van bodemdaling in een veenpolder in de goede volgorde.',start:'het waterschap verlaagt het peil',end:'het peil moet opnieuw omlaag',i:['zuurstof komt bij het veen','het veen oxideert','de bodem daalt','er valt meer regen','de kwel neemt af'],a:[0,1,2],fb:'peil omlaag → zuurstof bij veen → oxidatie → bodemdaling → peil weer omlaag.'}},
+ {t:'q',k:'o',q:{type:'sort',p:'Is dit vooral een voordeel van een laag peil of van een hoog peil?',cats:['laag peil','hoog peil'],items:[['de grond is stevig genoeg voor landbouwmachines',0],['minder bodemdaling',1],['minder CO₂-uitstoot uit veen',1],['minder natte voeten in een natte periode',0],['minder kwel van zout water',1],['koeien kunnen eerder in het voorjaar het land op',0]],fb:'Een hoog peil remt oxidatie en kwel; een laag peil is gunstig voor de landbouw.'}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. Boeren in een veenpolder willen het peil verlagen, natuurorganisaties willen het verhogen. <b>Geef</b> van beide groepen een argument en <b>geef aan</b> welk belang op de lange termijn zwaarder weegt volgens jou, met een reden.',m:`Boeren: laag peil, want de grond is draagkrachtig en het gras groeit goed. Natuur: hoog peil, want minder bodemdaling en CO₂-uitstoot en meer weidevogels. Lange termijn: bijvoorbeeld een hoger peil, omdat bodemdaling niet terug te draaien is en de polder anders steeds lager komt te liggen. ${cv(['argument boeren','argument natuur','onderbouwde eigen afweging'])}`}}]},
+
+{n:3,titel:'Rivieren en ruimte voor water',doel:'Je kunt uitleggen waardoor de rivierafvoer wisselt en welke maatregelen het risico op overstromingen verkleinen.',steps:[
+ {t:'uitleg',h:'Regenrivier en gemengde rivier',b:`<ul><li>De <b>Maas</b> is een <b>regenrivier</b>: de afvoer hangt af van de regen in het stroomgebied. Na veel regen stijgt het water snel.</li><li>De <b>Rijn</b> is een <b>gemengde rivier</b>: regen én smeltwater uit de Alpen. In het voorjaar en de vroege zomer levert smeltwater extra water.</li></ul><p>Hoogwater ontstaat als er in korte tijd veel water in het <b>stroomgebied</b> valt, zeker als de bodem al verzadigd of bevroren is.</p>`},
+ {t:'uitleg',h:'Vasthouden, bergen, afvoeren',b:`<p>Nederland gebruikt de <b>drietrapsstrategie</b>:</p><ol><li><b>vasthouden</b>: water vasthouden waar het valt (groene daken, wadi's, minder verharding);</li><li><b>bergen</b>: tijdelijk opslaan in bergingsgebieden of waterpleinen;</li><li><b>afvoeren</b>: pas als laatste stap afvoeren naar rivier of zee.</li></ol><p>Bij het programma <b>Ruimte voor de Rivier</b> werden dijken niet alleen verhoogd, maar kreeg de rivier meer ruimte: uiterwaarden verlagen, nevengeulen graven, dijken landinwaarts verleggen.</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: een maatregel beoordelen',b:`${box('Een nevengeul in de uiterwaard',`<div>effect: bij hoogwater stroomt een deel van het water door de geul → de rivier kan meer water afvoeren → de waterstand bij hoogwater daalt</div><div>voordeel: ook ruimte voor natuur en recreatie; nadeel: kost grond (landbouw, soms huizen)</div>`)}`},
+ {t:'q',k:'r',q:{type:'mc',p:'In de Alpen valt een zeer sneeuwrijke winter. Voor welke rivier vergroot dat de kans op een hoge afvoer in het voorjaar?',o:['de Rijn','de Maas','allebei evenveel'],a:0,fb:'De Rijn krijgt smeltwater uit de Alpen; de Maas niet.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'Een gemeente legt groene daken aan. Bij welke stap van de drietrapsstrategie hoort dat?',o:['vasthouden','bergen','afvoeren'],a:0}},
+ {t:'q',k:'o',q:{type:'sort',p:'Bij welke stap hoort de maatregel?',cats:['vasthouden','bergen','afvoeren'],items:[['een waterplein dat bij een stortbui volloopt',1],['tegels uit de tuin vervangen door planten',0],['een extra pomp in het gemaal',2],['een polder die bij hoogwater mag onderlopen',1],['een wadi (greppel waar regenwater in de grond zakt)',0],['een bredere afvoersloot naar de rivier',2]],fb:'Vasthouden waar het valt, bergen tijdelijk, afvoeren als laatste.'}},
+ {t:'q',k:'o',q:{type:'mc',p:'Welke maatregel hoort <b>niet</b> bij Ruimte voor de Rivier?',o:['een dijk verhogen en verder niets','een uiterwaard verlagen','een nevengeul graven','een dijk landinwaarts verleggen'],a:0,fb:'Alleen dijkverhoging geeft de rivier geen extra ruimte.'}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. <b>Leg uit</b> waarom dijkverhoging op de lange termijn het risico (kans × gevolg) niet altijd kleiner maakt.',m:`Hogere dijken verkleinen de kans op een overstroming, maar achter de dijk wordt vaak meer gebouwd en de bodem daalt. Als het dan toch misgaat, is het water dieper en is de schade groter: het gevolg neemt toe. ${cv(['kans wordt kleiner','gevolg wordt groter door bebouwing en bodemdaling'])}`}}]},
+
+{n:4,titel:'Droogte, zout en klimaatverandering',doel:'Je kunt uitleggen hoe klimaatverandering de waterhuishouding van Nederland verandert en welke keuzes daarbij spelen.',steps:[
+ {t:'uitleg',h:'Te nat én te droog',b:`<p>Door klimaatverandering verwachten klimaatonderzoekers voor Nederland:</p><ul><li><b>nattere winters</b> en vaker <b>hevige buien</b> → meer water af te voeren;</li><li><b>drogere zomers</b> met meer verdamping → grotere neerslagtekorten;</li><li>een <b>stijgende zeespiegel</b> → meer kwel en zout water dat verder de rivieren op dringt.</li></ul><p>In een droge zomer laat het waterschap rivierwater de polder <b>in</b> (inlaten). Maar als de rivier weinig water afvoert, dringt zout zeewater verder landinwaarts: dan is inlaten riskant.</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: een droge zomer',b:`${box('Redeneerketen',`<div>weinig neerslag en veel verdamping → groot neerslagtekort → sloten zakken uit → het waterschap wil rivierwater inlaten</div><div>maar: lage rivierafvoer → zeewater dringt verder de rivier op → het inlaatwater is te zout → schade aan gewassen</div>`)}`},
+ {t:'q',k:'r',q:{type:'mc',p:'De zeespiegel stijgt. Wat gebeurt er met de kwel in de laaggelegen polders van West-Nederland?',o:['die neemt toe en wordt zouter','die neemt af','die verandert niet'],a:0}},
+ {t:'q',k:'r',q:{type:'mc',p:'In een droge zomer is de afvoer van de Rijn laag. Waarom neemt dan de verzilting toe?',o:['zeewater dringt verder de rivier op omdat er minder zoet water tegenin stroomt','de rivier verdampt en het zout blijft over','boeren gebruiken meer kunstmest'],a:0}},
+ {t:'q',k:'o',q:{type:'sort',p:'Helpt de maatregel vooral tegen wateroverlast, tegen droogte, of tegen allebei?',cats:['wateroverlast','droogte','allebei'],items:[['een extra pomp in het gemaal',0],['regenwater in de winter opslaan voor de zomer',2],['een hoger slootpeil in het voorjaar',1],['een groter bergingsgebied',2],['een zoetwaterbuffer bij een kassengebied',1],['een bredere afvoersloot',0]],fb:'Opslag en berging helpen tegen allebei: water bewaren voor later.'}},
+ {t:'q',k:'o',q:{type:'num',p:'In juni en juli valt 90 mm neerslag en verdampt 190 mm. De sloten mogen niet meer dan 60 mm zakken. <b>Bereken</b> hoeveel mm water het waterschap minstens moet inlaten.',a:40,post:'mm',fb:`<div class="calc"><div>tekort: 90 mm − 190 mm = −100 mm</div><div>toegestaan: 60 mm → inlaten: 100 mm − 60 mm = 40 mm</div></div>`}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. Het waterschap kan in een droge zomer kiezen: rivierwater inlaten (met risico op zout) of niets doen (boeren krijgen droogteschade). <b>Geef</b> een derde oplossing die op de lange termijn beter werkt, en <b>leg uit</b> waarom.',m:`Bijvoorbeeld: in de winter neerslagoverschot opslaan (hoger winterpeil, bergingsgebied, ondergrondse opslag) zodat er in de zomer zoet water is. Zo hoef je minder rivierwater in te laten en verklein je droogte én verzilting. ${cv(['oplossing die water vasthoudt of bergt','uitleg over het effect op droogte of zout'])}`}}]}
+];
+
+/* ---------- verken-widget ---------- */
+const MA=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'],VD=[8,15,35,55,80,90,95,80,50,25,10,6];
+const W={w1(el){el.innerHTML=slider('nn','neerslag per maand (gemiddeld)',30,120,5,70)+'<div id="g"></div><div class="calc" id="out"></div>';
+ const up=()=>{const n=val('nn');setO('nn',n+' mm');const ov=VD.map(v=>n-v),W2=360,H=180,B=90,sc=1;
+  $('#g').innerHTML=`<svg class="gr" viewBox="0 0 ${W2} ${H}" role="img" aria-label="neerslagoverschot per maand"><path d="M30 ${B}H350" stroke="currentColor" opacity=".5"/>${ov.map((o,i)=>`<rect x="${34+i*26}" y="${o>0?B-o*0.8:B}" width="20" height="${Math.abs(o)*0.8}" fill="${o>0?'#2471a3':'#c0392b'}" opacity=".85"/><text x="${44+i*26}" y="${H-4}" text-anchor="middle" style="font-size:10px">${MA[i]}</text>`).join('')}<text x="34" y="14" style="font-size:11px">blauw: overschot · rood: tekort (mm)</text></svg>`;
+  const tot=ov.reduce((a,b)=>a+b,0);$('#out').innerHTML=`<div>jaarneerslag: ${n*12} mm · verdamping: ${VD.reduce((a,b)=>a+b,0)} mm</div><div>neerslagoverschot over het jaar: <b>${tot} mm</b></div><div class="small muted">Maanden met een tekort: ${ov.filter(o=>o<0).length}</div>`};el.oninput=up;up()}};
+
+/* ---------- startpagina ---------- */
+function vStart(){return`<div class="grid2 pop"><div><span class="tag">Aardrijkskunde · havo en vwo · water in Nederland</span><h1>Het Waterschap</h1><p>Jij bent dijkgraaf van de Polder Hollandse Weide: een veenpolder onder zeeniveau. Te veel water en de koeien staan in de modder, te weinig en het gras verdort. Pomp je te hard, dan daalt de bodem. In vier levels leer je de waterbalans, hoe een polder werkt, hoe rivieren hoogwater krijgen en wat klimaatverandering betekent. Daarna beheer je de polder een jaar lang.</p>
+ <div class="row"><a class="btn o" href="#level-1">Begin bij level 1</a><a class="btn ghost" href="#spel">Naar de polder</a></div><p class="small muted" style="margin-top:12px">${progTxt()}</p></div>
+ <div><svg viewBox="0 0 360 200" role="img" aria-label="doorsnede van een polder met dijk, gemaal en sloot" style="width:100%;max-width:420px"><rect x="10" y="10" width="340" height="180" rx="16" fill="var(--blue)"/><path d="M10 70H110L150 110H350V190H10Z" fill="#7fb3d5" opacity=".9"/><path d="M110 70L150 60L190 120H350V190H10V190Z" fill="#6b8e4e"/><path d="M150 60L120 70" stroke="#4a6b33" stroke-width="2"/><rect x="200" y="122" width="150" height="10" fill="#7fb3d5"/><rect x="160" y="40" width="26" height="30" fill="#fff"/><path d="M156 40l17-14 17 14" fill="var(--or)"/><text x="30" y="58" style="font:700 12px var(--fh);fill:#fff">rivier</text><text x="250" y="160" style="font:700 12px var(--fh);fill:#fff">polder</text><text x="146" y="34" style="font:700 11px var(--fh);fill:#fff">gemaal</text></svg></div></div>${levelCards()}
+ <div class="card" style="margin-top:20px"><h3>Klascode</h3><p class="small muted">Met een klascode krijgt de hele klas hetzelfde weer.</p><div class="row"><input id="code" type="text" placeholder="bijvoorbeeld 4HA-P" value="${esc(S.code)}" aria-label="Klascode" style="max-width:220px"><button class="btn" id="codeBtn">Gebruiken</button><span id="codeMsg" class="small"></span></div><p class="small muted">${S.code?`Actief: <b>${esc(S.code)}</b>`:'Geen klascode: elk jaar ander weer.'}</p></div>
+ <p class="small muted" style="margin-top:18px">De polder en de getallen zijn vereenvoudigd. Docent? De <a href="het-waterschap-docent.html">docentenhandleiding en de klascodemaker</a> staan op een aparte pagina (met wachtwoord). <a href="./">← Alle aardrijkskundetools</a></p>`}
+function bindStart(){$('#codeBtn').onclick=()=>{const v=$('#code').value;if(!v.trim()){S={code:'',drempel:false};store.set('ws-set',S);G=null;route();return}const c=parseCode(v);if(!c){$('#codeMsg').textContent='Deze code klopt niet. Vraag je docent.';return}S=c;store.set('ws-set',S);G=null;route()}}
+
+/* ---------- het spel ---------- */
+const PER=[['januari–februari',140,15],['maart–april',100,85],['mei–juni',115,175],['juli–augustus',150,185],['september–oktober',160,75],['november–december',165,15]];
+const POMP=[0,60,120],PK=[0,3,6];
+let G=null;
+function newGame(){const R=rng(hash((S.code||'')+'ws'+(S.code?'':Date.now())));const ext=Math.floor(R()*6),soort=R()<.5?'bui':'droog';
+ const per=PER.map(([t,n,v],i)=>{let N=Math.round(n*(0.85+R()*0.3)/5)*5,note='';if(i===ext&&soort==='bui'){N+=80;note='Het KNMI waarschuwt: er komt een periode met zware stortbuien.'}if(i===ext&&soort==='droog'){N=Math.max(10,N-70);note='Het KNMI verwacht een uitzonderlijk droge periode.'}return{t,N,V:v,note,zout:(i===3&&R()<.6)}});
+ G={phase:'intro',i:0,per,h:0,geld:40,daling:0,peil:null,berg:null,schade:0,goed:0,rek:0,log:[],st:{}}}
+const peilInfo={laag:'Laag peil: boeren hebben stevige grond; natte voeten pas vanaf +60 mm; bodemdaling 1,0 cm per periode.',hoog:'Hoog peil: minder bodemdaling (0,2 cm per periode) en goed voor weidevogels; natte voeten al vanaf +30 mm.'};
+function vGame(){if(!G)newGame();const g=G;
+ const head=`<span class="tag">Het Waterschap</span><h2>${g.phase==='intro'?'Een jaar als dijkgraaf':g.phase==='keuze'?'Voorbereiding':g.phase==='eind'?'Het jaar zit erop':g.per[g.i].t}</h2><div class="kpis"><div class="kpi"><small>Budget</small><b>${nf(g.geld,0)} k€</b></div><div class="kpi"><small>Water in de sloten</small><b>${g.h>0?'+':''}${g.h} mm</b></div><div class="kpi"><small>Bodemdaling</small><b>${nf(g.daling,1)} cm</b></div><div class="kpi"><small>Berekeningen goed</small><b>${g.rek}</b></div></div>`;
+ if(g.phase==='intro')return head+`<div class="card pop"><p>Je beheert de Polder Hollandse Weide zes periodes van twee maanden. Het water in de sloten moet tussen de grenzen blijven:</p><ul><li>te hoog: natte voeten (schade voor boeren), boven +100 mm een overstroming;</li><li>te laag (onder −60 mm): droogteschade.</li></ul><p>Elke periode krijg je het weerbericht. Je berekent eerst het neerslagoverschot, en kiest dan hoe hard het gemaal pompt en of je rivierwater inlaat. Pompen en inlaten kosten geld. Je begint met 40 k€.</p><p>Bodemdaling: hoe lager het peil, hoe sneller het veen oxideert. Staan de sloten onder het streefpeil (onder 0 mm), dan daalt de bodem anderhalf keer zo snel.</p><button class="btn o" id="go">Naar de voorbereiding</button></div>`;
+ if(g.phase==='keuze')return head+`<div class="card pop"><h3>1. Welk peil kies je voor dit jaar?</h3><div class="opts"><button class="opt ${g.peil==='laag'?'on':''}" data-p="laag">${peilInfo.laag}</button><button class="opt ${g.peil==='hoog'?'on':''}" data-p="hoog">${peilInfo.hoog}</button></div>
+ <h3>2. Leg je een waterbergingsgebied aan?</h3><div class="opts"><button class="opt ${g.berg===true?'on':''}" data-b="1">Ja (kost 8 k€): water boven de grens van natte voeten stroomt eerst in de berging, tot 60 mm per periode.</button><button class="opt ${g.berg===false?'on':''}" data-b="0">Nee</button></div>
+ <div style="margin-top:14px"><button class="btn o" id="start" ${g.peil&&g.berg!=null?'':'disabled'}>Begin het jaar</button></div></div>`;
+ if(g.phase==='eind'){const sc=Math.max(0,Math.round(60+g.geld-g.schade-g.daling*5+g.rek*3));return head+`<div class="card pop"><p class="big">${sc} punten</p><p>Budget over: ${nf(g.geld,0)} k€ · schade bij boeren: ${nf(g.schade,0)} k€ · bodemdaling: ${nf(g.daling,1)} cm · berekeningen goed: ${g.rek} van 6.</p><div class="scroll"><table class="bron"><tr><th>Periode</th><th class="r">N − V</th><th>Gemaal</th><th>Inlaat</th><th class="r">Sloten na afloop</th><th>Gevolg</th></tr>${g.log.map(l=>`<tr><td>${l.t}</td><td class="r">${l.ov} mm</td><td>${l.p} mm</td><td>${l.in} mm</td><td class="r">${l.h} mm</td><td>${l.m}</td></tr>`).join('')}</table></div>
+ <h3>Terugblik</h3><p><b>Leg uit</b> of je met een ander peil (laag of hoog) beter uit was gekomen. Betrek de bodemdaling in je antwoord.</p><textarea id="refl" aria-label="Terugblik"></textarea><div class="row" style="margin-top:12px"><button class="btn o" id="copy">Kopieer mijn resultaat</button><button class="btn ghost" id="again">Nieuw jaar</button><span id="cmsg" class="small"></span></div></div>`}
+ const p=g.per[g.i],st=g.st,ov=p.N-p.V;
+ let h=`<div class="event pop"><span class="tag">Weerbericht</span><p class="big2">Verwacht in ${p.t}: <b>${p.N} mm</b> neerslag en <b>${p.V} mm</b> verdamping.</p>${p.note?`<p><b>${p.note}</b></p>`:''}${p.zout?'<p><b>Let op:</b> de rivier voert weinig water af; het inlaatwater is deze periode zout.</p>':''}<p>Het water in de sloten staat nu op ${g.h>0?'+':''}${g.h} mm (0 = streefpeil). Natte voeten vanaf +${g.peil==='laag'?60:30} mm, droogte onder −60 mm.</p>`;
+ if(st.ov==null)h+=`<p><b>Bereken het neerslagoverschot (N − V).</b> Een tekort noteer je negatief.</p><div class="row"><input id="ovin" type="text" inputmode="decimal" style="max-width:150px" aria-label="Neerslagoverschot"><span>mm</span><button class="btn o" id="ovc">Controleer</button></div>`;
+ else{h+=`<div class="fb ${st.ovOk?'':'f'}"><b>${st.ovOk?'Goed.':'Niet goed.'}</b> ${p.N} − ${p.V} = ${ov} mm. Zonder pompen of inlaten komt het water op ${g.h+ov>0?'+':''}${g.h+ov} mm.</div>`;
+  if(st.res==null)h+=`<p style="margin-top:12px"><b>Gemaal</b></p><div class="seg" role="group" aria-label="Gemaal">${POMP.map((x,j)=>`<button data-pm="${j}" class="${st.pm===j?'on':''}">${['uit','half (60 mm, 3 k€)','vol (120 mm, 6 k€)'][j]}</button>`).join('')}</div><p><b>Rivierwater inlaten</b></p><div class="seg" role="group" aria-label="Inlaat"><button data-in="0" class="${st.inl===0?'on':''}">nee</button><button data-in="1" class="${st.inl===1?'on':''}">ja (60 mm, 2 k€)</button></div><div style="margin-top:12px"><button class="btn o" id="run" ${st.pm!=null&&st.inl!=null?'':'disabled'}>Voer uit</button></div>`;
+  else h+=`<div class="fb ${st.res.ok?'':'n'}" style="margin-top:10px"><b>${st.res.msg}</b></div><div style="margin-top:12px"><button class="btn o" id="nx">${g.i<5?'Volgende periode':'Naar de jaarafsluiting'}</button></div>`}
+ return head+h+'</div>'}
+function bindGame(){const g=G;
+ if(g.phase==='intro'){$('#go').onclick=()=>{g.phase='keuze';route()};return}
+ if(g.phase==='keuze'){document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{g.peil=b.dataset.p;route()});document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{g.berg=b.dataset.b==='1';route()});
+  if($('#start'))$('#start').onclick=()=>{if(!g.peil||g.berg==null)return;if(g.berg)g.geld-=8;g.phase='periode';g.st={};route()};return}
+ if(g.phase==='eind'){$('#again').onclick=()=>{newGame();route()};$('#copy').onclick=()=>copyTxt(`Het Waterschap${S.code?' · klascode '+S.code:''}\nPeil: ${g.peil}, berging: ${g.berg?'ja':'nee'}\nBudget over: ${nf(g.geld,0)} k€, schade: ${nf(g.schade,0)} k€, bodemdaling: ${nf(g.daling,1)} cm\nTerugblik: ${$('#refl').value}`);return}
+ const p=g.per[g.i],st=g.st,ov=p.N-p.V;
+ if($('#ovc')){const go=()=>{const v=parseNum($('#ovin').value);if(isNaN(v))return;st.ov=v;st.ovOk=Math.abs(v-ov)<0.5;if(st.ovOk)g.rek++;route()};$('#ovc').onclick=go;$('#ovin').onkeydown=e=>{if(e.key==='Enter')go()}}
+ document.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{st.pm=+b.dataset.pm;route()});document.querySelectorAll('[data-in]').forEach(b=>b.onclick=()=>{st.inl=+b.dataset.in;route()});
+ if($('#run'))$('#run').onclick=()=>{const pomp=POMP[st.pm],inl=st.inl?60:0,nat=g.peil==='laag'?60:30;let h=g.h+ov-pomp+inl,msg=[],sch=0;g.geld-=PK[st.pm]+(st.inl?2:0);
+  if(g.berg&&h>nat){const b=Math.min(60,h-nat);h-=b;msg.push(`${b} mm stroomde in het bergingsgebied.`)}
+  if(h>100){sch+=15;msg.push('Overstroming! Grote schade aan land en huizen (15 k€).')}else if(h>nat){sch+=Math.round((h-nat)/10)*2;msg.push(`Natte voeten: de boeren hebben schade (${Math.round((h-nat)/10)*2} k€).`)}
+  if(h<-60){sch+=Math.round((-60-h)/10)*2+2;msg.push(`Droogte: het gras verdort (${Math.round((-60-h)/10)*2+2} k€ schade).`)}
+  if(st.inl&&p.zout){sch+=6;msg.push('Het ingelaten water was zout: schade aan gewassen (6 k€).')}
+  if(pomp>0&&h<-60&&ov<0)msg.push('Je pompte water weg terwijl er een tekort was.');
+  const dal=(g.peil==='laag'?1:.2)*(h<0?1.5:1);g.daling+=dal;g.schade+=sch;g.h=Math.max(-150,Math.min(150,Math.round(h)));
+  const ok=sch===0;st.res={ok,msg:(ok?'Goed beheerd: het water bleef binnen de grenzen. ':'')+msg.join(' ')+` Bodemdaling deze periode: ${nf(dal,1)} cm.`};
+  g.log.push({t:p.t,ov,p:pomp,in:inl,h:g.h>0?'+'+g.h:g.h,m:ok?'goed':msg.join(' ')});if(ok)g.goed++;route()};
+ if($('#nx'))$('#nx').onclick=()=>{g.i++;g.st={};if(g.i>=6)g.phase='eind';route();window.scrollTo({top:0})}}
+
+
+/* ---------- level-engine (gedeeld door alle KlasTools) ---------- */
+const slider=(id,l,min,max,st,v)=>`<div class="sl"><label for="${id}">${l}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${st}" value="${v}"><output id="${id}o"></output></div>`;
+const val=id=>+document.getElementById(id).value;const setO=(id,t)=>{document.getElementById(id+'o').textContent=t};
+let P=store.get(CFG.pre+'-prog',{});const saveP=()=>store.set(CFG.pre+'-prog',P);
+function lvScore(n){const lv=L[n-1],p=P[n]||{};let t=0,s=0,done=0,tot=0;lv.steps.forEach((st,i)=>{if(st.t==='q'){tot++;if(p[i]!=null)done++;if(st.k==='o'){t++;s+=(p[i]?.s||0)}}});return{t,s,done,tot}}
+const locked=n=>S.drempel&&n>1&&(()=>{const x=lvScore(n-1);return x.s<x.t*2/3})();
+function renderNav(route){$('#nav').innerHTML=[`<a href="#start" class="${route==='start'?'on':''}">Start</a>`,...L.map(l=>{const x=lvScore(l.n);return`<a href="#level-${l.n}" class="lv ${route==='level-'+l.n?'on':''} ${x.done===x.tot?'done':''} ${locked(l.n)?'lock':''}" aria-label="Level ${l.n}" title="${l.titel}">${l.n}</a>`}),...CFG.games.map(g=>`<a href="#${g.h}" class="${route===g.h?'on':''}">${g.lab}</a>`)].join('')}
+let cur={lv:1,i:0};
+const levelCards=()=>`<div class="levels">${L.map(l=>{const x=lvScore(l.n);return`<a class="lvcard" href="#level-${l.n}"><span class="num">${l.n}</span><b>${l.titel}</b><span class="small muted">${l.doel}</span>${locked(l.n)?'<div class="lock">Eerst level '+(l.n-1)+' afronden</div>':''}<div class="bar"><i style="width:${x.tot?100*x.done/x.tot:0}%"></i></div></a>`}).join('')}</div>`;
+const progTxt=()=>{const tot=L.reduce((a,l)=>a+lvScore(l.n).done,0),all=L.reduce((a,l)=>a+lvScore(l.n).tot,0);return`Je hebt ${tot} van de ${all} vragen gemaakt. Je voortgang blijft alleen op deze laptop bewaard.`};
+function vLevel(n){const lv=L[n-1];if(locked(n))return`<div class="card"><h2>Level ${n} is nog op slot</h2><p>Je docent heeft een drempel ingesteld: maak eerst minstens twee derde van de oefenvragen van level ${n-1} goed.</p><a class="btn o" href="#level-${n-1}">Naar level ${n-1}</a></div>`;
+ if(cur.lv!==n)cur={lv:n,i:0};const p=P[n]||{},N=lv.steps.length;
+ const dots=lv.steps.map((st,i)=>{const r=p[i];const c=st.t==='q'&&r?(r.s>=1?'g':r.s>0?'':'f'):'';return`<button data-go="${i}" class="${i===cur.i?'cur':''} ${c}" aria-label="Stap ${i+1}">${i+1}</button>`}).join('')+`<button data-go="${N}" class="${cur.i===N?'cur':''}" aria-label="Afronding">✓</button>`;
+ return`<div class="pop"><span class="tag">Level ${n}</span><h2>${lv.titel}</h2><p class="muted" style="margin:0"><b>Leerdoel:</b> ${lv.doel}</p><div class="steps">${dots}</div><div class="card">${cur.i<N?vStep(lv,cur.i):vDone(n)}</div>
+ <div class="nav2"><button class="btn ghost" id="prev" ${cur.i===0?'disabled':''}>Vorige</button>${cur.i<N?'<button class="btn o" id="next">Volgende</button>':(n<L.length?`<a class="btn o" href="#level-${n+1}">Naar level ${n+1}</a>`:`<a class="btn o" href="#${CFG.games[0].h}">Naar het spel</a>`)}</div></div>`}
+const lab={uitleg:'Uitleg',voorbeeld:'Voorbeeld',verken:'Verkennen',r:'Redeneervraag',o:'Oefenvraag'};
+function vStep(lv,i){const st=lv.steps[i];if(st.t==='uitleg'||st.t==='voorbeeld')return`<span class="tag">${lab[st.t]}</span><h3>${st.h}</h3>${st.b}`;
+ if(st.t==='verken')return`<span class="tag">Verkennen</span><h3>${st.h||'Probeer het uit'}</h3><p class="muted">${st.x||'Verander de instellingen en controleer je antwoorden op de redeneervragen.'}</p><div id="widget"></div>`;
+ const q=st.q;return`<span class="tag ${st.ex?'ex':''}">${lab[st.k]}${st.ex?' · extra':''}</span><div>${q.p}</div><div>${vQ(q)}</div><div id="fb"></div>`}
+function vQ(q){if(q.type==='mc')return`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-o="${j}">${o}</button>`).join('')}</div>`;
+ if(q.type==='num')return`<div class="row" style="margin-top:12px">${q.pre?`<b>${q.pre}</b>`:''}<input id="ans" type="text" inputmode="decimal" style="max-width:160px" aria-label="Antwoord">${q.post?`<span class="muted">${q.post}</span>`:''}<button class="btn" id="chk">Controleer</button></div>`;
+ if(q.type==='gap')return`<p style="line-height:2.6">${q.txt.replace(/\{(\d)\}/g,(m,d)=>`<b>(${+d+1})</b> <select data-g="${d}" aria-label="Keuze ${+d+1}"><option value="">kies…</option>${q.g[d].o.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select>`)}</p><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='sort')return`<div class="sorts">${q.items.map((it,j)=>`<div class="sortrow"><span>${it[0]}</span><select data-s="${j}" aria-label="Indeling ${j+1}"><option value="">kies…</option>${q.cats.map((c,k)=>`<option value="${k}">${c}</option>`).join('')}</select></div>`).join('')}</div><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='order')return`<div style="display:grid;gap:8px;margin:12px 0"><div class="row"><span class="formula" style="margin:0">${q.start}</span></div>${q.a.map((_,j)=>`<div class="row"><b>→</b><select data-r="${j}" aria-label="Plek ${j+1}"><option value="">kies…</option>${q.i.map((it,k)=>`<option value="${k}">${it}</option>`).join('')}</select></div>`).join('')}<div class="row"><b>→</b><span class="formula" style="margin:0">${q.end}</span></div></div><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='self')return`<textarea id="ans" placeholder="Schrijf hier je antwoord" aria-label="Jouw antwoord"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="show">Bekijk het nakijkmodel</button></div>`}
+function vDone(n){const x=lvScore(n),ok=x.s>=x.t*2/3;return`<span class="tag">Afronding</span><h3>Level ${n} klaar?</h3><p class="big">${nf(x.s,x.s%1?1:0)} van ${x.t}</p><p>oefenvragen goed.</p><div class="fb ${ok?'':'n'}">${ok?'Goed gedaan! Ga door naar het volgende level.':`Advies: maak eerst minstens ${Math.ceil(x.t*2/3)} van de ${x.t} oefenvragen goed. Kijk nog eens naar de uitleg en de voorbeelden.`}</div><p class="small muted" style="margin-top:14px">Je kunt elke vraag opnieuw maken door op het nummer te klikken.</p>`}
+function rec(n,i,s){(P[n]=P[n]||{})[i]={s};saveP();renderNav('level-'+n);const b=document.querySelector(`.steps [data-go="${i}"]`);if(b){b.classList.remove('g','f');if(s>=1)b.classList.add('g');else if(s<=0)b.classList.add('f')}}
+function fb(ok,html,cls){$('#fb').innerHTML=`<div class="fb ${cls||(ok?'':'f')} pop"><b>${ok?'Goed!':'Niet goed.'}</b> ${html||''}</div>`}
+function bindLevel(n){const lv=L[n-1];if(!lv||locked(n))return;document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{cur.i=+b.dataset.go;route()});
+ const pv=$('#prev');if(pv)pv.onclick=()=>{cur.i--;route()};const nx=$('#next');if(nx)nx.onclick=()=>{cur.i++;route();window.scrollTo({top:0})};
+ if(cur.i>=lv.steps.length)return;const st=lv.steps[cur.i];if(st.t==='verken'){W[st.w]($('#widget'));return}if(st.t!=='q')return;const q=st.q,i=cur.i;
+ if(q.type==='mc')document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.o===q.a;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.o===q.a)x.classList.add('g')});if(!ok)b.classList.add('f');fb(ok,q.fb);rec(n,i,ok?1:0)});
+ if(q.type==='num'){const go=()=>{const v=parseNum($('#ans').value);if(isNaN(v)){$('#fb').innerHTML='<div class="fb n">Vul een getal in.</div>';return}const ok=Math.abs(v-q.a)<=(q.tol??.005);$('#chk').disabled=true;$('#ans').disabled=true;fb(ok,(ok?'':`Het juiste antwoord is <b>${q.pre||''}${nf(q.a,Number.isInteger(q.a)?0:String(q.a).split('.')[1].length)}</b>${q.post?' '+q.post:''}.`)+q.fb);rec(n,i,ok?1:0)};$('#chk').onclick=go;$('#ans').onkeydown=e=>{if(e.key==='Enter')go()}}
+ if(q.type==='gap')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-g]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Kies bij elk vakje een woord.</div>';return}let g=0;sel.forEach(s=>{const ok=+s.value===q.g[+s.dataset.g].a;if(ok)g++;s.style.borderColor=ok?'var(--ok)':'var(--bad)';s.disabled=true});const ok=g===sel.length;$('#chk').disabled=true;fb(ok,q.fb);rec(n,i,ok?1:0)};
+ if(q.type==='sort')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-s]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Deel elk onderdeel in.</div>';return}let g=0;sel.forEach(s=>{const ok=+s.value===q.items[+s.dataset.s][1];if(ok)g++;s.style.borderColor=ok?'var(--ok)':'var(--bad)';s.disabled=true});const ok=g===sel.length,sc=ok?1:g>=sel.length-1&&sel.length>3?.5:0;$('#chk').disabled=true;fb(ok,(ok?'':`${g} van de ${sel.length} goed. `)+q.fb,ok?'':sc?'n':'f');rec(n,i,sc)};
+ if(q.type==='order')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-r]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Kies voor elke plek een schakel.</div>';return}const ok=sel.every((s,j)=>+s.value===q.a[j]);sel.forEach((s,j)=>{s.disabled=true;s.style.borderColor=+s.value===q.a[j]?'var(--ok)':'var(--bad)'});$('#chk').disabled=true;fb(ok,q.fb);rec(n,i,ok?1:0)};
+ if(q.type==='self')$('#show').onclick=()=>{$('#show').disabled=true;$('#fb').innerHTML=`<div class="fb n pop"><b>Nakijkmodel</b><div>${q.m}</div><p style="margin:10px 0 6px"><b>Vergelijk met jouw antwoord. Hoeveel punten zou je jezelf geven?</b></p><div class="row"><button class="btn" data-sc="1">Alles goed</button><button class="btn ghost" data-sc=".5">Deels goed</button><button class="btn ghost" data-sc="0">Niet goed</button></div></div>`;
+  document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{rec(n,i,+b.dataset.sc);document.querySelectorAll('[data-sc]').forEach(x=>x.disabled=true);b.classList.remove('ghost');b.classList.add('o')})}}
+/* gebeurtenisvraag (spel) */
+function evQ(q){return`<p><b>${q.p}</b></p>${q.type==='num'?`<div class="row"><input id="eans" type="text" inputmode="decimal" style="max-width:150px" aria-label="Antwoord"><span>${q.post||''}</span><button class="btn o" id="echk">Controleer</button></div>`:`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-e="${j}">${o}</button>`).join('')}</div>`}`}
+function bindEvQ(q,done){document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>done(+b.dataset.e===q.a));if($('#echk'))$('#echk').onclick=()=>{const v=parseNum($('#eans').value);if(isNaN(v))return;done(Math.abs(v-q.a)<=(q.tol||.005))}}
+async function copyTxt(t){try{await navigator.clipboard.writeText(t);$('#cmsg').textContent='Gekopieerd!'}catch(e){$('#cmsg').textContent='Kopiëren lukt hier niet; maak een screenshot.'}}
+/* ---------- router ---------- */
+function route(){const h=(location.hash||'#start').slice(1),app=$('#app');let r=h;const m=h.match(/^level-(\d)$/);
+ if(m&&+m[1]>=1&&+m[1]<=L.length){const n=+m[1];app.innerHTML=vLevel(n);bindLevel(n)}
+ else if(CFG.games.some(g=>g.h===h)){const o=CFG.game(h);app.innerHTML=o.html;o.bind&&o.bind()}
+ else{r='start';app.innerHTML=CFG.vStart();CFG.bindStart()}renderNav(r)}
+window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0})});
+
+route();
+}
+</script>
+</body>
+</html>

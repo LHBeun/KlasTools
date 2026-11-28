@@ -12,11 +12,13 @@ Online: https://lhbeun.github.io/KlasTools/
 - `science/zuivelfabriek.html`, `science/kwekerij.html`: fabrieksspellen voor klas 2 (docentenhandleidingen: science/*-docent.html, versleuteld)
 
 - `aardrijkskunde/de-nieuwe-wijk.html`: De Nieuwe Wijk, inrichting van een wijk (havo 4–5, domein E); handleiding `de-nieuwe-wijk-docent.html` (versleuteld)
+- `aardrijkskunde/het-waterschap.html` en `aardrijkskunde/aan-de-rand-van-de-woestijn.html`: water in Nederland en woestijnvorming in de Sahel (havo/vwo); handleidingen versleuteld
 - `maatschappijleer/een-land-kiest.html`: Een land kiest, verkiezingen en staatsvormen in een fictief land (4 havo/vwo, domein C); handleiding `een-land-kiest-docent.html` (versleuteld)
 - `geschiedenis/de-tijdreiziger.html`: De Tijdreiziger, tijdvakken en kenmerkende aspecten (havo/vwo, onderbouwversie via klascode); handleiding `de-tijdreiziger-docent.html` (versleuteld)
 - `biologie/lichaam-in-balans.html`: Het Lichaam in Balans, regeling en homeostase (havo/vwo, onderbouwversie via klascode); handleiding `lichaam-in-balans-docent.html` (versleuteld)
 - `wiskunde/`: De Algenbloei (groeimodellen, wiskunde A), Functiedetective (functies, wiskunde B) en Durf of Stop (kansrekening, wiskunde A), elk met een GR-paneel en een versleutelde handleiding
 - `nederlands/`: Aan Tafel! (argumentatie en drogredenen, havo/vwo 4–6) en De Eindredacteur (tekstverbanden en signaalwoorden, ook Engels, Duits en Frans), elk met een versleutelde handleiding
+- `duits/`, `frans/`, `engels/`: Der Fall (naamvallen), Le Journal de Léa (passé composé en imparfait) en Breaking News (tijden), elk met een versleutelde handleiding
 
 ## Docentmateriaal versleutelen
 De docentenhandleidingen staan versleuteld in de repo. De onversleutelde versies staan in `docent-bron/` (zelfde mappenstructuur). Die map staat in `.gitignore` en komt **nooit** in de repo; bewaar hem lokaal.
