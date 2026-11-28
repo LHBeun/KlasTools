@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KlasTools – Frans</title>
+<style>
+/* VOICE: rustig en zakelijk; vakpagina voor collega's
+   IDEA: hetzelfde schoolbord als de startpagina, nu in de vakkleur van Frans
+   PICTURE: per tool een grote kaart met een kleine illustratie en twee duidelijke knoppen
+   COLOUR and TYPE: eigen vakkleur op antraciet; systeemlettertypes (offline)
+   LAYOUT: kop met kruimelpad, toolkaarten, daarna een vooruitblik */
+:root{color-scheme:light dark;--fh:ui-rounded,"SF Pro Rounded","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--fb:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+--bg:light-dark(#f3f1ec,#13171b);--card:light-dark(#fff,#1d2329);--ink:light-dark(#1c2127,#eef0f1);--soft:light-dark(#5b626c,#a8afb7);--line:light-dark(#e1ddd4,#313941);--mus:#d0683d;--mus2:light-dark(#fbe4d8,#3a261c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+.head{background:var(--mus);color:#1c2127;padding:clamp(26px,4vw,52px) max(5vw,16px)}
+.in{max-width:1100px;margin:auto}.crumb{font-weight:700;font-size:15px}.crumb a{color:inherit}
+.head h1{font-size:clamp(36px,5vw,54px);font-weight:800;margin-top:8px}.head p{max-width:62ch;margin:0}
+main{padding:clamp(24px,4vw,48px) max(5vw,16px) 70px}
+.tool{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:26px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);align-items:center}
+@media(max-width:640px){.tool{grid-template-columns:minmax(0,1fr)}.tool svg{max-width:220px}}
+.tool svg{width:100%;height:auto}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.meta span{font-size:13.5px;font-weight:700;background:var(--mus2);padding:3px 11px;border-radius:999px;white-space:nowrap}
+.tool h2{font-size:30px}.tool p{margin:0 0 10px}.soft{color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:800 16px var(--fb);text-decoration:none;border-radius:14px;padding:12px 20px;min-height:48px;background:#1c2127;color:#fff}
+.btn.y{background:var(--mus);color:#1c2127}.btn:focus-visible{outline:3px solid #e04a3b;outline-offset:2px}
+.soon{margin-top:22px;border:2px dashed var(--line);border-radius:22px;padding:20px 24px}.soon h3{font-size:20px}
+footer{color:var(--soft);font-size:14px;text-align:center;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<div class="head"><div class="in"><div class="crumb"><a href="../">KlasTools</a> / Frans</div><h1>Frans</h1><p>Tools voor Frans, gericht op grammatica in betekenisvolle contexten en niet gebonden aan een lesmethode. Signaalwoorden in het Frans oefenen leerlingen ook in De Eindredacteur (Nederlands).</p></div></div>
+<main><div class="in">
+<article class="tool" style="margin-top:0px">
+ <svg viewBox="0 0 220 150" role="img" aria-label="Le Journal de Léa"><rect x="10" y="10" width="200" height="130" rx="14" fill="#2a3466"/><path d="M110 40 Q70 32 30 40 V126 Q70 118 110 126Z" fill="#fff"/><path d="M110 40 Q150 32 190 40 V126 Q150 118 110 126Z" fill="#fdf7ee"/><path d="M40 58h58M122 58h58" stroke="#9aa3b2" stroke-width="3" stroke-linecap="round"/><path d="M40 71h58M122 71h58" stroke="#9aa3b2" stroke-width="3" stroke-linecap="round"/><path d="M40 84h58M122 84h58" stroke="#9aa3b2" stroke-width="3" stroke-linecap="round"/><path d="M40 97h58M122 97h58" stroke="#9aa3b2" stroke-width="3" stroke-linecap="round"/><path d="M40 110h58M122 110h58" stroke="#9aa3b2" stroke-width="3" stroke-linecap="round"/><rect x="54" y="78" width="32" height="10" rx="3" fill="none" stroke="#d0683d" stroke-width="2" stroke-dasharray="3 3"/><text x="24" y="30" font-family="ui-rounded,Segoe UI,system-ui,sans-serif" font-weight="800" font-size="13" fill="#f3f1ea">Le Journal de Léa</text></svg>
+ <div><h2>Le Journal de Léa</h2><div class="meta"><span>havo en vwo</span><span>klas 3–4</span><span>passé composé en imparfait</span><span>± 3 lessen</span></div><p>De passé composé met avoir en met être (met overeenkomst), de imparfait en de keuze tussen gebeurtenis en achtergrond. In het spel maakt de leerling het dagboek van Léa uit Marseille weer leesbaar.</p><p class="soft">Klascode: dezelfde antwoordvolgorde voor de hele klas.</p>
+ <div class="btns"><a class="btn y" href="le-journal-de-lea.html">Speel de tool</a><a class="btn" href="le-journal-de-lea-docent.html">🔒 Docentenhandleiding</a></div></div>
+</article>
+<div class="soon"><h3>Commentaar welkom</h3><p class="soft">Deze tool is nieuw. Speel hem, lees de docentenhandleiding en laat weten wat er beter kan: inhoud, niveau, begrippen of spelregels.</p></div>
+</div></main>
+<footer>KlasTools · gemaakt door L.H. Beun</footer>
+</body>
+</html>
