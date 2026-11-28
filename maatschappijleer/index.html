@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KlasTools – Maatschappijleer</title>
+<style>
+/* VOICE: rustig en zakelijk; vakpagina voor collega's
+   IDEA: hetzelfde schoolbord als de startpagina, nu in de vakkleur van maatschappijleer
+   PICTURE: per tool een grote kaart met een kleine illustratie en twee duidelijke knoppen
+   COLOUR and TYPE: eigen vakkleur op antraciet; systeemlettertypes (offline)
+   LAYOUT: kop met kruimelpad, toolkaarten, daarna een vooruitblik */
+:root{color-scheme:light dark;--fh:ui-rounded,"SF Pro Rounded","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--fb:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+--bg:light-dark(#f3f1ec,#13171b);--card:light-dark(#fff,#1d2329);--ink:light-dark(#1c2127,#eef0f1);--soft:light-dark(#5b626c,#a8afb7);--line:light-dark(#e1ddd4,#313941);--mus:#f08c7a;--mus2:light-dark(#fde2dc,#3a2622)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+.head{background:var(--mus);color:#1c2127;padding:clamp(26px,4vw,52px) max(5vw,16px)}
+.in{max-width:1100px;margin:auto}.crumb{font-weight:700;font-size:15px}.crumb a{color:inherit}
+.head h1{font-size:clamp(36px,5vw,54px);font-weight:800;margin-top:8px}.head p{max-width:62ch;margin:0}
+main{padding:clamp(24px,4vw,48px) max(5vw,16px) 70px}
+.tool{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:26px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);align-items:center}
+@media(max-width:640px){.tool{grid-template-columns:minmax(0,1fr)}.tool svg{max-width:220px}}
+.tool svg{width:100%;height:auto}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.meta span{font-size:13.5px;font-weight:700;background:var(--mus2);padding:3px 11px;border-radius:999px;white-space:nowrap}
+.tool h2{font-size:30px}.tool p{margin:0 0 10px}.soft{color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:800 16px var(--fb);text-decoration:none;border-radius:14px;padding:12px 20px;min-height:48px;background:#1c2127;color:#fff}
+.btn.y{background:var(--mus);color:#1c2127}.btn:focus-visible{outline:3px solid #e04a3b;outline-offset:2px}
+.soon{margin-top:22px;border:2px dashed var(--line);border-radius:22px;padding:20px 24px}.soon h3{font-size:20px}
+footer{color:var(--soft);font-size:14px;text-align:center;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<div class="head"><div class="in"><div class="crumb"><a href="../">KlasTools</a> / Maatschappijleer</div><h1>Maatschappijleer</h1><p>Tools voor maatschappijleer, niet gebonden aan een lesmethode. Begrippen volgen het examenprogramma; land en partijen zijn verzonnen, zodat de tools politiek neutraal blijven.</p></div></div>
+<main><div class="in">
+<article class="tool">
+ <svg viewBox="0 0 220 150" role="img" aria-label="Halfrond van een parlement"><rect x="10" y="10" width="200" height="130" rx="14" fill="#2e2a63"/><circle cx="70.6" cy="111.1" r="5" fill="#d4553f"/><circle cx="75.4" cy="98.0" r="5" fill="#d4553f"/><circle cx="84.3" cy="87.4" r="5" fill="#2f6fb5"/><circle cx="96.3" cy="80.4" r="5" fill="#2f9a7a"/><circle cx="110.0" cy="78.0" r="5" fill="#8a5a2b"/><circle cx="123.7" cy="80.4" r="5" fill="#8a5a2b"/><circle cx="135.7" cy="87.4" r="5" fill="#5aa33c"/><circle cx="144.6" cy="98.0" r="5" fill="#c79a12"/><circle cx="149.4" cy="111.1" r="5" fill="#7b5cc4"/><circle cx="54.5" cy="110.7" r="5" fill="#d4553f"/><circle cx="58.3" cy="96.6" r="5" fill="#d4553f"/><circle cx="65.6" cy="83.9" r="5" fill="#2f6fb5"/><circle cx="75.9" cy="73.6" r="5" fill="#2f6fb5"/><circle cx="88.6" cy="66.3" r="5" fill="#2f9a7a"/><circle cx="102.7" cy="62.5" r="5" fill="#2f9a7a"/><circle cx="117.3" cy="62.5" r="5" fill="#8a5a2b"/><circle cx="131.4" cy="66.3" r="5" fill="#5aa33c"/><circle cx="144.1" cy="73.6" r="5" fill="#5aa33c"/><circle cx="154.4" cy="83.9" r="5" fill="#c79a12"/><circle cx="161.7" cy="96.6" r="5" fill="#c79a12"/><circle cx="165.5" cy="110.7" r="5" fill="#7b5cc4"/><circle cx="38.4" cy="110.5" r="5" fill="#d4553f"/><circle cx="41.5" cy="95.8" r="5" fill="#d4553f"/><circle cx="47.6" cy="82.0" r="5" fill="#d4553f"/><circle cx="56.5" cy="69.8" r="5" fill="#2f6fb5"/><circle cx="67.7" cy="59.8" r="5" fill="#2f6fb5"/><circle cx="80.7" cy="52.2" r="5" fill="#2f9a7a"/><circle cx="95.0" cy="47.6" r="5" fill="#2f9a7a"/><circle cx="110.0" cy="46.0" r="5" fill="#8a5a2b"/><circle cx="125.0" cy="47.6" r="5" fill="#8a5a2b"/><circle cx="139.3" cy="52.2" r="5" fill="#5aa33c"/><circle cx="152.3" cy="59.8" r="5" fill="#5aa33c"/><circle cx="163.5" cy="69.8" r="5" fill="#c79a12"/><circle cx="172.4" cy="82.0" r="5" fill="#c79a12"/><circle cx="178.5" cy="95.8" r="5" fill="#7b5cc4"/><circle cx="181.6" cy="110.5" r="5" fill="#7b5cc4"/><circle cx="22.3" cy="110.3" r="5" fill="#d4553f"/><circle cx="25.0" cy="95.2" r="5" fill="#d4553f"/><circle cx="30.2" cy="80.8" r="5" fill="#d4553f"/><circle cx="37.9" cy="67.5" r="5" fill="#2f6fb5"/><circle cx="47.8" cy="55.8" r="5" fill="#2f6fb5"/><circle cx="59.5" cy="45.9" r="5" fill="#2f6fb5"/><circle cx="72.8" cy="38.2" r="5" fill="#2f9a7a"/><circle cx="87.2" cy="33.0" r="5" fill="#2f9a7a"/><circle cx="102.3" cy="30.3" r="5" fill="#8a5a2b"/><circle cx="117.7" cy="30.3" r="5" fill="#8a5a2b"/><circle cx="132.8" cy="33.0" r="5" fill="#8a5a2b"/><circle cx="147.2" cy="38.2" r="5" fill="#5aa33c"/><circle cx="160.5" cy="45.9" r="5" fill="#5aa33c"/><circle cx="172.2" cy="55.8" r="5" fill="#c79a12"/><circle cx="182.1" cy="67.5" r="5" fill="#c79a12"/><circle cx="189.8" cy="80.8" r="5" fill="#c79a12"/><circle cx="195.0" cy="95.2" r="5" fill="#7b5cc4"/><circle cx="197.7" cy="110.3" r="5" fill="#7b5cc4"/><text x="110" y="132" text-anchor="middle" font-family="ui-rounded,Segoe UI,system-ui,sans-serif" font-weight="800" font-size="13" fill="#f3f1ea">Arvenland</text></svg>
+ <div><h2>Een land kiest</h2>
+ <div class="meta"><span>4 havo en 4 vwo</span><span>domein C Parlementaire democratie</span><span>± 3 lessen van 45 min</span><span>individueel of in tweetallen</span></div>
+ <p>Leerlingen leren in zes levels over democratie en staatsvormen, machtenscheiding, kiesstelsels, partijen en stromingen, coalitievorming en de rechten van het parlement. Daarna zitten ze in de grondwetscommissie van het fictieve Arvenland: ze kiezen een regeringsstelsel, een kiesstelsel en wel of geen toetsing aan de grondwet, en zien bij drie verkiezingen wat dat doet. Dezelfde stemmen leveren onder een ander stelsel een heel andere Kamer op.</p>
+ <p class="soft">Met klascode: de hele klas krijgt dezelfde kiezers en gebeurtenissen, zodat je verschillende grondwetten klassikaal kunt vergelijken.</p>
+ <div class="btns"><a class="btn y" href="een-land-kiest.html">Speel de tool</a><a class="btn" href="een-land-kiest-docent.html">🔒 Docentenhandleiding</a></div></div>
+</article>
+<div class="soon"><h3>Commentaar welkom</h3><p class="soft">Deze tool is nieuw. Speel hem, lees de docentenhandleiding en laat weten wat er beter kan: inhoud, niveau, begrippen of spelregels.</p></div>
+</div></main>
+<footer>KlasTools · gemaakt door L.H. Beun</footer>
+</body>
+</html>
