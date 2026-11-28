@@ -187,7 +187,7 @@ table.kas tr.tot td{border-top:1.5px solid var(--inkt);font-weight:700}
     <div class="sub" id="sub"></div>
     <nav id="nav"></nav>
     <div class="voet">
-      <button data-a="code">Opslagcode</button>
+      <button data-a="code">Bewaarcode</button>
       <button data-a="beamer">Beamerstand</button>
       <button data-a="wis">Opnieuw beginnen</button>
     </div>
@@ -251,13 +251,13 @@ function intro(){
   return `<div class="kicker">Fabrieksspel · ${SC.kort}</div><h2>${SC.titel}</h2>${SC.intro}
   <div class="ld"><b>Leerdoelen</b><ol>${SC.ld.map(x=>`<li>${x}</li>`).join('')}</ol></div>
   <h3>Zo werkt het spel</h3><ol>
-   <li>Elke ronde is één productiebatch. Je krijgt een <b>bestelling</b> met eisen.</li>
+   <li>Elke ronde maak je één bestelling klaar. Je krijgt een <b>bestelling</b> met eisen.</li>
    <li>Lees eerst de <b>uitleg en het voorbeeld</b>. Daar staat precies hoe je het aanpakt.</li>
-   <li>Je neemt <b>beslissingen</b> (hoeveel grondstof, welke temperatuur, welke methode).</li>
-   <li>Bij de <b>rekenpoort</b> reken je uit wat je fabriek gaat doen. Pas als je berekening klopt, kun je de batch starten.</li>
-   <li>Na de batch lees je de <b>metingen</b> en je <b>kasboek</b>. Soms volgen er nog vragen over het resultaat.</li>
+   <li>Je kiest zelf: hoeveel grondstof, welke temperatuur, welke methode.</li>
+   <li>Bij de <b>rekenstap</b> reken je uit wat je fabriek gaat doen. Pas als je berekening klopt, kun je de productie starten.</li>
+   <li>Daarna zie je de <b>metingen</b> en je <b>geldoverzicht</b>. Soms volgen er nog vragen over het resultaat.</li>
    <li>Ronden met ★ zijn extra uitdagingen. Een ronde nog eens spelen met een nieuwe bestelling mag altijd.</li></ol>
-  <p>Je voortgang wordt op deze laptop bewaard. Werk je de volgende les op een andere laptop? Noteer dan je <b>opslagcode</b> (knop links onderin).</p>
+  <p>Je voortgang wordt op deze laptop bewaard. Werk je de volgende les op een andere laptop? Noteer dan je <b>bewaarcode</b> (knop links onderin).</p>
   <button class="btn" data-a="ronde" data-v="${eerste<0?0:eerste}">${eerste>0?'Verder met ronde '+(eerste+1):'Start ronde 1'}</button>`}
 function uitleg(R){
   let h=`<div class="ld"><b>Leerdoel${R.ld.length>1?'en':''} van deze ronde</b>${R.ld.map(i=>`<div>${SC.ld[i]}</div>`).join('')}</div>${R.uitleg}`;
@@ -269,19 +269,19 @@ function fabriek(R,r){
   if(r.klaar)h+=`<div class="klaarbanner">Deze ronde is klaar.</div>`;
   h+=`<div class="kader proces"><div class="opdkop">Bestelling</div>${R.bestelling(p,S)}</div>`;
   const bb=()=>kz.length?besl(kz,r):'';
-  const pb=()=>po.length?`<h3>Rekenpoort</h3><p class="poortinfo">${pe?'Reken eerst uit wat je nodig hebt. Daarna neem je je beslissing.':'Reken uit wat je fabriek gaat doen. Pas als je berekening klopt, kun je de batch starten.'}</p>${stappen(po,r.ps,'p',R.fade&&!r.tussen&&r.ps<po.length,r)}`:'';
+  const pb=()=>po.length?`<h3>Rekenstap</h3><p class="poortinfo">${pe?'Reken eerst uit wat je nodig hebt. Daarna neem je je beslissing.':'Reken uit wat je fabriek gaat doen. Pas als je berekening klopt, kun je de productie starten.'}</p>${stappen(po,r.ps,'p',R.fade&&!r.tussen&&r.ps<po.length,r)}`:'';
   if(pe){h+=pb();if(r.ps>=po.length)h+=bb()}else{h+=bb();if(r.vast)h+=pb()}
-  if(!r.res){if(r.vast&&r.ps>=po.length)h+=`<div class="startrij"><button class="btn groot" data-a="batch">Start de batch ▶</button></div>`;return h}
-  if(Date.now()-(r.t0||0)<1200){setTimeout(render,1250);return h+`<div class="bezig"><div class="balk"></div><span>De batch draait…</span></div>`}
+  if(!r.res){if(r.vast&&r.ps>=po.length)h+=`<div class="startrij"><button class="btn groot" data-a="batch">Start de productie ▶</button></div>`;return h}
+  if(Date.now()-(r.t0||0)<1200){setTimeout(render,1250);return h+`<div class="bezig"><div class="balk"></div><span>De productie draait…</span></div>`}
   const res=r.res;
-  h+=`<div class="resultaat"><div class="opdkop">Resultaat van de batch</div>${res.html||''}<div class="badge ${res.ok?'ok':'nok'}">${res.msg}</div>${kasTabel(res.regels)}</div>`;
+  h+=`<div class="resultaat"><div class="opdkop">Resultaat van deze ronde</div>${res.html||''}<div class="badge ${res.ok?'ok':'nok'}">${res.msg}</div>${kasTabel(res.regels)}</div>`;
   const na=naL(R,r);
   if(na.length)h+=`<h3>Vragen over je resultaat</h3>${stappen(na,r.ns,'n',false,r)}`;
-  if(r.klaar){h+=`<div class="startrij">${S.ri<SC.rondes.length-1?`<button class="btn" data-a="ronde" data-v="${S.ri+1}">Volgende ronde →</button>`:''}<button class="btn g" data-a="opnieuw">Nog een batch met een nieuwe bestelling</button></div>`}
+  if(r.klaar){h+=`<div class="startrij">${S.ri<SC.rondes.length-1?`<button class="btn" data-a="ronde" data-v="${S.ri+1}">Volgende ronde →</button>`:''}<button class="btn g" data-a="opnieuw">Nog een keer, met een nieuwe bestelling</button></div>`}
   return h}
 function toon(x,v){if(x.t==='kies')return v==null?'—':(x.opties[v].t||x.opties[v]);return nl(v)+' '+(x.u||'')}
 function besl(kz,r){
-  let h=`<div class="besl"><div class="opdkop">Jouw beslissingen</div>`;
+  let h=`<div class="besl"><div class="opdkop">Jouw keuzes</div>`;
   kz.forEach(x=>{const v=r.K[x.id];
     if(r.vast){h+=`<div class="bkeus"><span>${x.label}</span><b>${toon(x,v)}</b></div>`;return}
     h+=`<div class="bvraag">${x.label}</div>`;
@@ -291,7 +291,7 @@ function besl(kz,r){
     else if(x.t==='kies')h+=`<div class="opties">${x.opties.map((o,j)=>`<button class="optie ${v===j?'aan':''}" data-a="kk" data-k="${x.id}" data-v="${j}">${o.t||o}</button>`).join('')}</div>`;
     if(x.info)h+=`<div class="binfo">${x.info}</div>`});
   if(r.vast){if(!r.res)h+=`<button class="btn g klein" data-a="wijzig">Beslissingen wijzigen</button>`}
-  else h+=`<div class="rij"><button class="btn" data-a="vast">Leg beslissingen vast</button></div>`;
+  else h+=`<div class="rij"><button class="btn" data-a="vast">Leg je keuzes vast</button></div>`;
   if(r.kfb)h+=`<div class="fb hint">${r.kfb}</div>`;
   return h+'</div>'}
 function stappen(L,done,pre,fade,r){
@@ -308,13 +308,13 @@ function stap(s,i,done,pre){
   h+='</div>';if(cur.fb)h+=`<div class="fb ${cur.fb[0]}">${cur.fb[1]}</div>`;
   return h+'</div></div>'}
 function kasTabel(L){if(!L||!L.length)return'';const tot=L.reduce((a,x)=>a+x[1],0);
-  return `<table class="kas">${L.map(x=>`<tr><td>${x[0]}</td><td class="${x[1]<0?'min':'plus'}">${eur(x[1])}</td></tr>`).join('')}<tr class="tot"><td>Resultaat van deze batch</td><td class="${tot<0?'min':'plus'}">${eur(tot)}</td></tr></table>`}
+  return `<table class="kas">${L.map(x=>`<tr><td>${x[0]}</td><td class="${x[1]<0?'min':'plus'}">${eur(x[1])}</td></tr>`).join('')}<tr class="tot"><td>Winst of verlies deze ronde</td><td class="${tot<0?'min':'plus'}">${eur(tot)}</td></tr></table>`}
 function simkol(i){
   const r=i>=0?rs(i):null;
   let h=`<div class="simkop"><b>Jouw fabriek</b><span>${i>=0?'ronde '+(i+1):'overzicht'}</span></div><div class="doek">${SC.schema(i,r,S)}</div>
   <div class="saldo"><small>Kassa</small><b class="${S.geld<0?'min':''}">${eur(S.geld)}</b></div>`;
   const L=S.log.slice(-5).reverse();
-  if(L.length)h+=`<div class="vak kasboek"><h4>Kasboek</h4>${L.map(x=>{const t=x.regels.reduce((a,y)=>a+y[1],0);return `<div class="kbrij"><span>Ronde ${x.ronde}${x.extra?' · '+x.extra:''}</span><b class="${t<0?'min':'plus'}">${eur(t)}</b></div>`}).join('')}</div>`;
+  if(L.length)h+=`<div class="vak kasboek"><h4>Geldoverzicht</h4>${L.map(x=>{const t=x.regels.reduce((a,y)=>a+y[1],0);return `<div class="kbrij"><span>Ronde ${x.ronde}${x.extra?' · '+x.extra:''}</span><b class="${t<0?'min':'plus'}">${eur(t)}</b></div>`}).join('')}</div>`;
   if(SC.legenda)h+=`<div class="legenda">${SC.legenda}</div>`;
   return h}
 /* ---------- opslagcode ---------- */
@@ -323,7 +323,7 @@ function codeMaak(){let m=0;SC.rondes.forEach((_,i)=>{if(gedaan(i))m|=1<<i});con
 function codeLees(c){c=String(c).trim().toUpperCase().replace(/\s/g,'');const d=c.split('-');if(d.length!==4||d[0]!==SC.code)return false;
   const b=d.slice(0,3).join('-');if(hash(b)!==d[3])return false;const m=parseInt(d[1],36),geld=parseInt(d[2],10);if(isNaN(m)||isNaN(geld))return false;
   S.r={};SC.rondes.forEach((_,i)=>{if(m&(1<<i)){S.r[i]=nieuw(i);S.r[i].ooit=true}});S.geld=geld;S.log=[];S.ri=-1;save();return true}
-function codeView(){return `<div class="kicker">Opslagcode</div><h2>Verder op een andere laptop</h2>
+function codeView(){return `<div class="kicker">Bewaarcode</div><h2>Verder op een andere laptop</h2>
   <p>Schrijf deze code op. Op een andere laptop typ je hem hieronder in; je afgeronde rondes en je kassa komen dan terug.</p>
   <div class="codevak">${codeMaak()}</div>
   <h3>Code invoeren</h3><div class="rij"><input class="in" id="codein" placeholder="${SC.code}-…" value="${esc(T.code||'')}"><button class="btn" data-a="codelaad">Laad code</button></div>${T.codefb?`<div class="fb ${T.codefb[0]}">${T.codefb[1]}</div>`:''}`}
@@ -421,16 +421,16 @@ const rondes=[
  uitleg:`<p>Rauwe melk kan bacteriën bevatten die je ziek maken of de melk snel laten bederven. Daarom wordt melk in de fabriek even verhit. Dat heet <b>pasteuriseren</b>, naar de Franse onderzoeker Louis Pasteur.</p>
  <ul><li>Hoe <b>heter</b> en hoe <b>langer</b>, hoe meer bacteriën doodgaan. Bij hoge temperatuur gaan de eiwitten in de bacterie kapot.</li>
  <li>Maar hoe heter en hoe langer, hoe meer <b>vitamines</b> verloren gaan en hoe meer de <b>smaak</b> verandert ("gekookte smaak").</li></ul>
- <p>Je zoekt dus een goede <b>afweging</b>: de melk moet veilig zijn, maar ook lekker blijven. Een veelgebruikte keuze in fabrieken is kort verhitten op een niet te hoge temperatuur.</p>`,
+ <p>Je zoekt dus <b>het goede midden</b>: de melk moet veilig zijn, maar ook lekker blijven. Een veelgebruikte keuze in fabrieken is kort verhitten op een niet te hoge temperatuur.</p>`,
  vb:{v:'Bij het koken van een ei werkt het net zo. Wat gebeurt er als je een ei 3 minuten kookt, en wat als je het 15 minuten kookt?',s:['Na 3 minuten is het eiwit gestold en zijn bacteriën aan de buitenkant dood: veilig en zacht.','Na 15 minuten is het ei ook veilig, maar hard en droog. De smaak is veranderd.','Langer verhitten is dus niet altijd beter. Je kiest de kortste tijd die veilig is.']},
  keuzes:[{id:'T',t:'schuif',label:'Temperatuur',min:55,max:95,step:1,def:60,u:'°C'},{id:'t',t:'kies',chips:1,label:'Hoe lang verhit je?',opties:TIJDT}],
  bestelling:()=>`In de rauwe melk zitten <b>100 000 bacteriën per mL</b>. De supermarkt wil melk met <b>minder dan 1 bacterie per mL</b> en met minstens 90% van de vitamines nog erin. Kies een temperatuur en een tijd.`,
  run:(p,K)=>{const t=TIJD[K.t],o=over(K.T,t),v=verlies(K.T,t),veilig=o<1,lekker=v<=10;
   return{html:meet([['bacteriën over per mL',fmtB(o)],['vitamines over',pc(100-v,0)]])+balk([['vitamines over',100-v,'#3f8f63'],['bacteriën gedood',o>=100000?0:100-o/1000,'#b4473a']]),ok:veilig&&lekker,
-  msg:veilig&&lekker?'Goed gekozen: de melk is veilig en de vitamines zijn grotendeels bewaard.':!veilig?'De melk is nog niet veilig: er leven nog te veel bacteriën. Verhit heter of langer.':'De melk is veilig, maar er zijn te veel vitamines verloren gegaan en de smaak is veranderd. Probeer korter of minder heet.',
+  msg:veilig&&lekker?'Goed gekozen: de melk is veilig en de vitamines zitten er bijna allemaal nog in.':!veilig?'De melk is nog niet veilig: er leven nog te veel bacteriën. Verhit heter of langer.':'De melk is veilig, maar er zijn te veel vitamines verloren gegaan en de smaak is veranderd. Probeer korter of minder heet.',
   regels:[['Rauwe melk 1000 kg',-350],['Energie voor verhitten',-Math.round((K.T-20)*Math.log10(t+1)*2)],[veilig&&lekker?'Verkoop melk aan supermarkt':veilig?'Verkoop als kookmelk (lagere prijs)':'Melk afgekeurd',veilig&&lekker?600:veilig?400:0]]}},
  na:()=>[Object.assign(k('Waarom gaan bacteriën dood als je de melk verhit?',['De eiwitten in de bacteriën gaan kapot door de hitte.','De bacteriën verdampen samen met het water.','De melk wordt zuur, en daar kunnen bacteriën niet tegen.','Bacteriën bevriezen bij een hoge temperatuur.'],0),{fo:{1:'Bij 72 °C kookt melk nog niet, en bacteriën verdampen niet.',2:'Melk wordt door verhitten niet zuur.',3:'Bevriezen gebeurt bij lage temperatuur, niet bij hoge.'}}),
-  Object.assign(k('Waarom verhit je melk niet gewoon een half uur op 95 °C?',['Dan gaan er veel vitamines verloren en verandert de smaak.','Dan worden de bacteriën juist sterker.','Dan wordt de melk zwaarder.','Dan ontstaan er nieuwe bacteriën.'],0),{fo:{1:'Bacteriën worden niet sterker door hitte; ze gaan juist dood.',2:'De massa van melk verandert niet door verhitten (er verdampt hooguit wat water).',3:'Door verhitten ontstaan geen bacteriën.'}})]},
+  Object.assign(k('Waarom verhit je melk niet gewoon een half uur op 95 °C?',['Dan gaan er veel vitamines verloren en verandert de smaak.','Dan worden de bacteriën juist sterker.','Dan wordt de melk zwaarder.','Dan ontstaan er nieuwe bacteriën.'],0),{fo:{1:'Bacteriën worden niet sterker door hitte; ze gaan juist dood.',2:'De massa van melk verandert niet door verhitten (er verdampt alleen een beetje water).',3:'Door verhitten ontstaan geen bacteriën.'}})]},
 
 /* 2 */{k:'Rekenen met procenten',t:'Chocolademelk: hoeveel procent cacao?',ld:[1],
  uitleg:`<p>Een percentage zegt hoeveel van elke 100 delen ergens in zit. Je berekent het zo:</p>${PCT}
@@ -467,33 +467,33 @@ const rondes=[
  uitleg:`<p>Een verpakking moet de melk beschermen. Welke verpakking je kiest, hangt af van de <b>eigenschappen</b> van het materiaal:</p>
  <ul><li><b>Licht</b> laat vitamines in melk afbreken en geeft een vieze bijsmaak. Een goede melkverpakking houdt licht tegen.</li>
  <li><b>Breekbaar</b> materiaal, zoals glas, kan kapotgaan bij vervoer.</li><li>Een <b>zware</b> verpakking kost meer brandstof bij vervoer.</li>
- <li>Is het materiaal <b>te recyclen</b>? Glas en blik kun je goed hergebruiken.</li><li>En natuurlijk: wat kost het?</li></ul>
- <p>Er is bijna nooit één perfecte verpakking. Je weegt de eigenschappen tegen elkaar af.</p>`,
+ <li>Kun je het materiaal <b>hergebruiken</b> (recyclen)? Glas en blik kun je goed hergebruiken.</li><li>En natuurlijk: wat kost het?</li></ul>
+ <p>Er is bijna nooit één perfecte verpakking. Je kijkt welke eigenschappen het belangrijkst zijn.</p>`,
  vb:{v:'Waarom zit zonnebrandcrème meestal in een plastic tube en niet in een glazen pot?',s:['Je neemt zonnebrandcrème mee naar het strand: glas kan breken en is zwaar.','Een tube kun je knijpen, zodat je er makkelijk iets uit krijgt.','De eigenschappen van plastic passen dus beter bij hoe je het product gebruikt.']},
  gen:R=>({}),
  keuzes:[{id:'v',t:'kies',label:'Welke verpakking kies je?',opties:VERP.map(x=>`${x.t} (${eur(x.pr)} per stuk)`)}],
- bestelling:()=>`Een supermarktketen wil 2000 liter melk, verdeeld over 2000 verpakkingen. De melk ligt dagen in een verlicht schap en wordt met vrachtwagens door het land vervoerd. Kies de verpakking.`,
+ bestelling:()=>`Een grote supermarkt wil 2000 liter melk, verdeeld over 2000 verpakkingen. De melk ligt dagen in een schap onder felle lampen en wordt met vrachtwagens door het land vervoerd. Kies de verpakking.`,
  run:(p,K)=>{const v=VERP[K.v],pt=(v.licht?3:0)+(v.breek?0:2)+(v.kg===1?1:0)+v.rec,kl=[];if(!v.licht)kl.push('klanten klagen over een vieze bijsmaak (licht)');if(v.breek)kl.push('bij het vervoer gaan flessen kapot');if(v.kg>1)kl.push('de zware verpakking kost extra brandstof');
   return{pt,v,html:meet([['score',pt+' van 8 punten'],['klachten',kl.length?kl.length:'geen']]),ok:pt>=6,msg:kl.length?'Let op: '+kl.join('; ')+'.':'Geen klachten: de melk blijft goed en komt heel aan.',
   regels:[[`Verpakking 2000 × ${eur(v.pr)}`,-2000*v.pr],['Verkoop melk',1100],...(v.breek?[['Kapotte flessen',-120]]:[]),...(v.licht?[]:[['Teruggestuurde melk',-200]]),...(v.kg>1?[['Extra brandstof',-60]]:[])]}},
  na:(p,K,res)=>[Object.assign(k('Welke eigenschap van een verpakking is het belangrijkst om de smaak en de vitamines van melk te beschermen?',['Het houdt licht tegen.','Het is doorzichtig, zodat je de melk ziet.','Het is zwaar en stevig.','Het is gemaakt van glas.'],0),{fo:{1:'Juist doorzichtig is slecht: licht breekt de vitamines af.',2:'Gewicht beschermt de smaak niet, en maakt vervoer duurder.',3:'Doorzichtig glas laat licht door; dat beschermt de melk niet.'}})]},
 
 /* 5 */{k:'Kwaliteitscontrole',t:'Meten in het lab',ld:[3],
- uitleg:`<p>Voordat melk de fabriek verlaat, <b>meet</b> het lab of hij aan de eisen voldoet. Dit zijn de eisen voor volle melk:</p>
+ uitleg:`<p>Voordat melk de fabriek verlaat, <b>meet</b> het lab of de melk goed genoeg is: of hij <b>aan de eisen voldoet</b>. Dit zijn de eisen voor volle melk:</p>
  <table class="regels"><tr><th>meting</th><th>eis</th><th>wat zegt het?</th></tr>
  <tr><td>temperatuur bij bewaren</td><td>hoogstens 7 °C</td><td>In warme melk groeien bacteriën snel.</td></tr>
  <tr><td>pH</td><td>6,6 tot 6,8</td><td>Als melkzuurbacteriën groeien, maken ze melkzuur: de pH daalt en de melk wordt zuur.</td></tr>
  <tr><td>vetgehalte</td><td>minstens 3,5%</td><td>Anders mag het geen volle melk heten.</td></tr></table>
  <p>Het vetgehalte bereken je als percentage: massa vet gedeeld door massa melk, keer 100%.</p>`,
- vb:{v:'Een monster van 500 g halfvolle melk bevat 8 g vet. Halfvolle melk moet tussen 1,5% en 1,8% vet bevatten. Voldoet het?',s:[`vetgehalte = ${fr('8 g','500 g')} × 100% = 1,6%.`,'1,6% ligt tussen 1,5% en 1,8%: het monster voldoet.']},
+ vb:{v:'Een proefje (een monster) van 500 g halfvolle melk bevat 8 g vet. Halfvolle melk moet tussen 1,5% en 1,8% vet bevatten. Voldoet het?',s:[`vetgehalte = ${fr('8 g','500 g')} × 100% = 1,6%.`,'1,6% ligt tussen 1,5% en 1,8%: het monster voldoet.']},
  gen:R=>{const fout=R.pick(['T','pH','vet']);const vetg=fout==='vet'?R.pick([28,30,32]):R.pick([36,37,38]);return{fout,vetg,T:fout==='T'?R.pick([11,12,14]):R.pick([4,5,6]),pH:fout==='pH'?R.pick(['6,1','6,2','6,3']):R.pick(['6,6','6,7','6,7'])}},
- bestelling:p=>`Het lab heeft partij 3 gemeten. Een monster van <b>1000 g</b> bevat <b>${p.vetg} g vet</b>. De bewaartemperatuur is <b>${p.T} °C</b> en de pH is <b>${p.pH}</b>. Keur de partij goed of af. Een juiste keuring levert ${eur(100)} op.`,
- poort:p=>[g('Bereken het vetgehalte van partij 3.',p.vetg/10,{u:'%',abs:.05,fout:[[1000/p.vetg*100,'Je deelde andersom: deel (vet) gedeeld door geheel (melk).']]}),
-  Object.assign(k('Voldoet partij 3 aan alle eisen?',['Ja, alle metingen voldoen.','Nee, de temperatuur is te hoog.','Nee, de pH is te laag.','Nee, het vetgehalte is te laag.'],{T:1,pH:2,vet:3}[p.fout]),{h:'Vergelijk elke meting met de tabel in de uitleg.'})],
- run:p=>({html:meet([['partij 3','afgekeurd']]),ok:true,msg:'Goed gekeurd. De partij gaat niet naar de winkel.',regels:[['Keuring',100],['Partij afgekeurd',-300]]}),
+ bestelling:p=>`Het lab heeft lading 3 gemeten. Een monster van <b>1000 g</b> bevat <b>${p.vetg} g vet</b>. De bewaartemperatuur is <b>${p.T} °C</b> en de pH is <b>${p.pH}</b>. Keur de lading goed of af. Een juiste keuring levert ${eur(100)} op.`,
+ poort:p=>[g('Bereken het vetgehalte van lading 3.',p.vetg/10,{u:'%',abs:.05,fout:[[1000/p.vetg*100,'Je deelde andersom: deel (vet) gedeeld door geheel (melk).']]}),
+  Object.assign(k('Voldoet lading 3 aan alle eisen?',['Ja, alle metingen voldoen.','Nee, de temperatuur is te hoog.','Nee, de pH is te laag.','Nee, het vetgehalte is te laag.'],{T:1,pH:2,vet:3}[p.fout]),{h:'Vergelijk elke meting met de tabel in de uitleg.'})],
+ run:p=>({html:meet([['lading 3','afgekeurd']]),ok:true,msg:'Goed gekeurd. De lading gaat niet naar de winkel.',regels:[['Keuring',100],['Partij afgekeurd',-300]]}),
  na:p=>p.fout==='pH'?[Object.assign(k('Hoe komt het dat de pH van deze melk te laag is?',['Melkzuurbacteriën hebben melkzuur gemaakt, zodat de melk zuur werd.','Er is te veel vet in de melk gekomen.','De melk is te lang gepasteuriseerd.','De koeien hebben te veel water gedronken.'],0),{fo:{1:'Vet maakt melk niet zuurder.',2:'Pasteuriseren maakt melk niet zuur.',3:'Water heeft een pH van ongeveer 7; dat verlaagt de pH niet.'}})]:
   p.fout==='T'?[Object.assign(k('Waarom is een te hoge bewaartemperatuur een probleem?',['Bacteriën groeien bij een hogere temperatuur sneller, zodat de melk sneller bederft.','De melk gaat bij 12 °C koken.','Het vet smelt en verdwijnt uit de melk.','Bij een hogere temperatuur gaan alle bacteriën dood.'],0),{fo:{1:'Melk kookt pas bij ongeveer 100 °C.',2:'Het vet blijft in de melk.',3:'Bacteriën gaan pas bij veel hogere temperaturen dood.'}})]:
-  [Object.assign(k('De fabriek wil van deze partij toch iets verkopen. Welke naam mag erop?',['Halfvolle of magere melk, want het vetgehalte is lager dan 3,5%.','Volle melk, want er zit vet in.','Room, want het vetgehalte is hoog.','Karnemelk, want de pH is goed.'],0),{fo:{1:'Volle melk moet minstens 3,5% vet bevatten.',2:'Room bevat veel meer vet, ongeveer 30%.',3:'Karnemelk is een ander product; dat heeft niets met het vetgehalte te maken.'}})]},
+  [Object.assign(k('De fabriek wil van deze lading toch iets verkopen. Welke naam mag erop?',['Halfvolle of magere melk, want het vetgehalte is lager dan 3,5%.','Volle melk, want er zit vet in.','Room, want het vetgehalte is hoog.','Karnemelk, want de pH is goed.'],0),{fo:{1:'Volle melk moet minstens 3,5% vet bevatten.',2:'Room bevat veel meer vet, ongeveer 30%.',3:'Karnemelk is een ander product; dat heeft niets met het vetgehalte te maken.'}})]},
 
 /* 6 */{k:'Twee mengsels mengen',t:'Room en melk mengen',ld:[4],ster:true,poortEerst:true,
  uitleg:`<p>Soms meng je twee mengsels die allebei vet bevatten. Je kunt dan niet de percentages bij elkaar optellen. Werk zo:</p>
@@ -508,12 +508,12 @@ const rondes=[
 ];
 
 FAB.start({key:'fabriek-zuivel-v1',code:'ZU',titel:'Zuivelfabriek',kort:'Zuivel · klas 2',sub:'Fabrieksspel · science klas 2',start:500,
- intro:`<p>Jij runt een zuivelfabriek. Je maakt melk veilig, mengt chocolademelk en yoghurtdrank in de juiste verhouding, kiest een verpakking en controleert in het lab of alles aan de eisen voldoet.</p>`,
- ld:['Je kunt uitleggen waarom melk gepasteuriseerd wordt, en de afweging maken tussen veiligheid (bacteriën) en kwaliteit (vitamines en smaak).',
+ intro:`<p>Jij bent de baas van een zuivelfabriek. Je maakt melk veilig, mengt chocolademelk en yoghurtdrank in de juiste verhouding, kiest een verpakking en controleert in het lab of alles aan de eisen voldoet.</p>`,
+ ld:['Je kunt uitleggen waarom melk gepasteuriseerd wordt, en kiezen tussen veilig (weinig bacteriën) en lekker (vitamines en smaak).',
   'Je kunt een percentage berekenen en terugrekenen hoeveel je van een stof nodig hebt voor een mengsel.',
-  'Je kunt een verpakking kiezen op basis van de eigenschappen van het materiaal.',
-  'Je kunt met metingen controleren of een product aan de eisen voldoet, en een afgekeurde partij verklaren.',
-  '★ Je kunt het percentage berekenen als je twee mengsels samenvoegt.'],
+  'Je kunt een verpakking kiezen door te kijken naar de eigenschappen van het materiaal.',
+  'Je kunt met metingen controleren of een product aan de eisen voldoet, en een afgekeurde lading verklaren.',
+  '★ Je kunt het percentage berekenen als je twee mengsels bij elkaar doet.'],
  schema,rondes});
 })();
 
