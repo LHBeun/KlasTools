@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De Nieuwe Wijk – aardrijkskunde</title>
+<style>
+/* VOICE: nuchter en concreet, zoals een stedenbouwkundige die een plan toelicht aan de bewonersavond
+   IDEA: de plankaart van een nieuwe wijk; elk vakje een keuze, elke keuze een belang
+   PICTURE: een raster als plankaart met water, spoor, veen en de oude wijk; meters per belang
+   COLOUR and TYPE: polderblauwgroen, papierwit, okergeel accent; systeemlettertypes (offline)
+   LAYOUT: kopband, één kaart per stap, in het spel kaart links en meters rechts */
+:root{color-scheme:light dark;--fh:ui-rounded,"SF Pro Rounded","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--fb:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+--bg:light-dark(#f6f4ef,#12161d);--card:light-dark(#fff,#1b212b);--ink:light-dark(#18202b,#eef1f4);--soft:light-dark(#5a6372,#a7b0bc);--line:light-dark(#e2ddd3,#2f3845);
+--ok:light-dark(#1f8a5b,#4fcf93);--ok2:light-dark(#dff4ea,#1c3329);--bad:#d9483b;--bad2:light-dark(#fbe3e0,#3b2220);--blue:#1d5a52;--or:#d9971e;--or2:light-dark(#fbefd6,#3a301b);--sky:light-dark(#e3f0ee,#1c2e2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);line-height:1.1;text-wrap:balance;margin:0 0 .4em}h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+header{background:var(--blue);color:#fff;padding:10px max(4vw,14px);border-bottom:5px solid var(--or)}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1240px;margin:auto}
+.logo{font:700 23px var(--fh);color:#fff;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:9px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover{background:#ffffff22}nav a.on{background:#fff;color:var(--blue)}
+nav .lv{width:40px;justify-content:center;padding:0;background:#ffffff1a}nav .lv.done{background:var(--or);color:#fff}nav .lv.lock{opacity:.45}nav .lv.v6{outline:2px dashed #ffffff55;outline-offset:-2px}
+main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(4vw,14px) 80px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.btn{font:700 16px var(--fb);border:0;border-radius:12px;padding:12px 20px;min-height:46px;cursor:pointer;background:var(--blue);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.btn.o{background:var(--or);color:#fff}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.opt:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.muted{color:var(--soft)}.small{font-size:14px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:20px}
+.lvcard{display:block;text-decoration:none;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+.lvcard:hover{border-color:var(--or)}.lvcard b{font:700 19px var(--fh);display:block}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;font:700 17px var(--fh);margin-bottom:6px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--ok)}
+.steps{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0 18px}
+.steps button{width:30px;height:30px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--soft);font:700 12px var(--fb);cursor:pointer;padding:0}
+.steps button.cur{border-color:var(--ink);color:var(--ink)}.steps button.g{background:var(--ok2);border-color:var(--ok);color:var(--ok)}.steps button.f{background:var(--bad2);border-color:var(--bad);color:var(--bad)}
+.tag{display:inline-block;font-weight:700;font-size:13px;padding:3px 11px;border-radius:999px;background:var(--sky);margin-bottom:10px}.tag.ex{background:var(--or2)}
+.calc{background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:12px 16px;margin:12px 0;font-variant-numeric:tabular-nums}.calc div{padding:3px 0}
+.formula{font-weight:700;background:var(--sky);border-radius:10px;padding:9px 14px;margin:8px 0;display:inline-block}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.92em;line-height:1.25}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px 1px}.frac>span:last-child{padding:1px 4px 0}
+.bron{border-collapse:collapse;margin:10px 0;min-width:240px}.bron caption{text-align:left;font-weight:700;padding-bottom:6px}
+.bron td,.bron th{border:1px solid var(--line);padding:6px 12px;text-align:left}.bron .r{text-align:right;white-space:nowrap}.bron tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+.opts{display:grid;gap:8px;margin:14px 0}
+.opt{text-align:left;font:600 16px var(--fb);padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:46px}
+.opt:hover:not(:disabled){border-color:var(--or)}.opt.g{border-color:var(--ok);background:var(--ok2)}.opt.f{border-color:var(--bad);background:var(--bad2)}.opt:disabled{cursor:default}
+input[type=text],select,textarea{font:600 16px var(--fb);padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+textarea{width:100%;min-height:90px;resize:vertical}
+.fb{margin-top:14px;padding:12px 16px;border-radius:12px;border-left:6px solid var(--ok);background:var(--ok2)}.fb.f{border-color:var(--bad);background:var(--bad2)}.fb.n{border-color:var(--or);background:var(--or2)}
+.cv{font-size:15px;border-left:3px solid var(--soft);padding-left:12px;margin:8px 0}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.sl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 96px;gap:12px;align-items:center;margin:8px 0}.sl output{font-weight:700;text-align:right;white-space:nowrap}
+@media(max-width:560px){.sl{grid-template-columns:minmax(0,1fr) 86px}.sl input{grid-column:1/-1;grid-row:2}}
+input[type=range]{width:100%;accent-color:var(--or);height:30px}
+.gr{width:100%;height:auto;display:block;max-width:560px}.gr text{font:12px var(--fb);fill:currentColor}
+.big{font:700 clamp(30px,4vw,44px) var(--fh);white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0 18px}
+.kpi{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px}.kpi small{display:block;color:var(--soft);font-weight:700}.kpi b{font:700 22px var(--fh);white-space:nowrap}
+.kpi.bad b{color:var(--bad)}.kpi.ok b{color:var(--ok)}
+.event{background:var(--blue);color:#fff;border-radius:20px;padding:clamp(18px,3vw,30px)}
+.event .tag{background:var(--or);color:#fff}.event .opt{background:#ffffff12;color:#fff;border-color:#ffffff30}.event .opt.g{background:#1f8a5b66;border-color:#4fcf93}.event .opt.f{background:#d9483b66;border-color:#ff8a7d}.event .fb{color:var(--ink)}
+.choice{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}.choice label{font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{font:700 15px var(--fb);padding:9px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:42px}.seg button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.hint{background:var(--or2);border-radius:12px;padding:10px 14px;margin:8px 0;font-weight:600}
+.stars{color:var(--or);letter-spacing:2px;white-space:nowrap}.lock{font-size:13px;font-weight:700;color:var(--bad)}
+.raming{background:var(--sky);border-radius:14px;padding:12px 16px;margin-top:12px}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .3s ease}@keyframes pop{from{transform:translateY(6px);opacity:0}}}
+@media(max-width:600px){table{font-size:13px}}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.sorts{display:grid;gap:8px;margin:12px 0}.sortrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:8px 12px}
+@media(max-width:620px){.sortrow{grid-template-columns:minmax(0,1fr)}}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;margin:10px 0}.chk{background:var(--bg);border-radius:10px;padding:8px 12px;font-weight:600;cursor:pointer}
+.seg button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.mapwrap{display:grid;grid-template-columns:22px minmax(0,1fr) 22px;gap:6px;align-items:stretch}
+.map{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;background:var(--line);padding:3px;border-radius:12px}
+.cell{aspect-ratio:1;border:0;border-radius:5px;background:light-dark(#dfe9cf,#2c3a28);color:var(--ink);font:700 11px var(--fb);cursor:pointer;padding:0;display:grid;place-items:center;min-height:0}
+.cell.uit{background:light-dark(#cfe6ef,#1f3540);color:#3aa3c9}.cell.veen{background:light-dark(#d8cdb8,#3a3226)}
+.cell:hover{outline:2px solid var(--or);outline-offset:-2px}.cell:focus-visible{outline:3px solid var(--or);outline-offset:0}
+.side{font-size:12px;font-weight:700;color:var(--soft);text-align:center}.side.l,.side.r{writing-mode:vertical-rl;transform:rotate(180deg);display:grid;place-items:center;border-radius:8px;background:var(--bg)}
+.side.r{background:repeating-linear-gradient(0deg,#5d6b7a 0 6px,transparent 6px 12px);color:var(--ink);writing-mode:vertical-rl}
+.side.t{margin:0 28px 4px;padding:3px;border-radius:8px;background:light-dark(#cfe6ef,#1f3540)}.side.b{margin:4px 28px 0;padding:3px;border-radius:8px;background:light-dark(#e4e1da,#2a2f36)}
+.small-map{max-width:420px;margin:auto;pointer-events:none}.small-map .cell{cursor:default}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.pal button{display:inline-flex;align-items:center;gap:7px;font:600 13.5px var(--fb);padding:7px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}
+.pal button.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:var(--sky)}.pal .sw{width:16px;height:16px;border-radius:4px;flex:none}
+.mini{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px}.mc{aspect-ratio:1;border:0;border-radius:4px;background:var(--line);color:var(--ink);font:700 10px var(--fb);cursor:pointer;padding:0;min-height:0}
+.mc.in{background:light-dark(#bfe0d8,#22443e)}.mc.st{background:#1e2a36;color:#fff;font-size:14px}
+.mixbar{display:flex;height:22px;border-radius:8px;overflow:hidden;margin:6px 0 10px;background:var(--line)}.mixbar i{display:block;height:100%}
+</style>
+</head>
+<body>
+<header><div class="top"><a class="logo" href="#start">De Nieuwe Wijk</a><nav id="nav"></nav></div></header>
+<main id="app"></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const nf=(n,d)=>new Intl.NumberFormat('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
+const r2=n=>Math.round(n*100)/100;
+const p1=n=>(n<0?'−':'')+nf(Math.abs(n),1);
+const F=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parseNum(s){s=String(s).replace(/[€%\s]/g,'').replace('−','-');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return Number(s)}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const MC3=['stijgt','daalt','blijft gelijk'],MC3m=['stijgen','dalen','blijven gelijk'];
+const tbl=(cap,rows)=>`<div class="scroll"><table class="bron"><caption>${cap}</caption>${rows.map(r=>`<tr${r[2]?' class="sum"':''}><td>${r[0]}</td><td class="r">${r[1]}</td></tr>`).join('')}</table></div>`;
+const cv=items=>`<div class="cv"><b>Een juiste uitleg bevat:</b><br>${items.map(i=>'• '+i+' (1)').join('<br>')}</div>`;
+function graph(o){const W=340,H=240,L=46,R=14,T=14,B=38;const X=x=>L+(W-L-R)*(x-o.x[0])/(o.x[1]-o.x[0]),Y=y=>H-B-(H-T-B)*(y-o.y[0])/(o.y[1]-o.y[0]);
+ let s=`<svg class="gr" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria||'grafiek'}"><path d="M${L} ${T}V${H-B}H${W-R}" stroke="currentColor" opacity=".5" fill="none"/>`;
+ s+=`<text x="${W-R}" y="${H-8}" text-anchor="end">${o.xl}</text><text x="8" y="${T+4}">${o.yl}</text>`;
+ (o.ticks||[]).forEach(t=>{if(t.ax==='x')s+=`<text x="${X(t.v)}" y="${H-B+15}" text-anchor="middle" opacity=".75">${t.l}</text><path d="M${X(t.v)} ${H-B}v4" stroke="currentColor" opacity=".5"/>`;else s+=`<text x="${L-6}" y="${Y(t.v)+4}" text-anchor="end" opacity=".75">${t.l}</text><path d="M${L} ${Y(t.v)}h-4" stroke="currentColor" opacity=".5"/>`});
+ (o.lines||[]).forEach(l=>{const d=l.p.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('');s+=`<path d="${d}" stroke="${l.c}" stroke-width="${l.w||3}" fill="none" ${l.dash?'stroke-dasharray="5 5"':''} opacity="${l.op||1}"/>`;if(l.lab){const q=l.p[l.p.length-1];s+=`<text x="${Math.min(X(q[0])+4,W-30)}" y="${Math.max(Y(q[1])-6,T+10)}" fill="${l.c}" style="fill:${l.c};font-weight:700">${l.lab}</text>`}});
+ (o.pts||[]).forEach(q=>{s+=`<path d="M${X(q[0])} ${Y(q[1])}V${H-B}M${X(q[0])} ${Y(q[1])}H${L}" stroke="currentColor" stroke-dasharray="3 4" opacity=".45"/><circle cx="${X(q[0])}" cy="${Y(q[1])}" r="6" fill="#e8762c" stroke="#fff" stroke-width="2"/>`;if(q[2])s+=`<text x="${X(q[0])+9}" y="${Y(q[1])+16}" style="font-weight:700">${q[2]}</text>`});
+ return s+(o.extra?o.extra(X,Y):'')+'</svg>'}
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+
+/* ================= De Nieuwe Wijk – aardrijkskunde ================= */
+const CFG={pre:'nw',games:[{h:'spel',lab:'Ontwerp de wijk'}],vStart:()=>vStart(),bindStart:()=>bindStart(),game:h=>({html:vGame(),bind:bindGame})};
+let S=Object.assign({code:'',drempel:false},store.get('nw-set',{}));
+function parseCode(c){const m=String(c).trim().toUpperCase().match(/^([A-Z0-9]{1,10})-W(D?)$/);if(!m)return null;return{code:m[0],drempel:!!m[2]}}
+
+/* ---------- bouwstenen ---------- */
+const T={
+ eg:{n:'Eengezinswoningen (koop)',k:'EG',c:'#e2a15b',w:30,mix:{koop:1},geld:3,verh:.6},
+ rs:{n:'Rijtjeshuizen (sociale huur)',k:'RS',c:'#d9735a',w:40,mix:{soc:1},geld:-1,verh:.65},
+ am:{n:'Appartementen (middenhuur)',k:'AM',c:'#b75d8a',w:90,mix:{mid:1},geld:1,verh:.75},
+ as:{n:'Appartementen (sociale huur)',k:'AS',c:'#c0475a',w:90,mix:{soc:1},geld:-1,verh:.75},
+ hb:{n:'Hoogbouw (gemengd)',k:'HB',c:'#7d4a9e',w:200,mix:{soc:.3,mid:.3,koop:.4},geld:2,verh:.8},
+ vz:{n:'Voorzieningen (school, winkels, zorg)',k:'VZ',c:'#3f7fc1',w:0,geld:-2,verh:.8},
+ wk:{n:'Werken (kantoren, bedrijven)',k:'WK',c:'#5d6b7a',w:0,geld:2,verh:.9},
+ pk:{n:'Park',k:'PK',c:'#5aa04a',w:0,geld:-1,verh:0},
+ wa:{n:'Water en wadi\'s',k:'WA',c:'#3aa3c9',w:0,geld:-1,verh:0},
+ st:{n:'Station',k:'ST',c:'#1e2a36',w:0,geld:-6,verh:1}};
+const WON=['eg','rs','am','as','hb'];
+const COLS=10,ROWS=8;
+const terrein=(r,c)=>r===0?'uit':(r>=5&&c<=2)?'veen':'';/* rij 0 = uiterwaard; linksonder = veen */
+const OPDR=[
+ {t:'Woningnood',x:'Er is een groot tekort aan betaalbare woningen in de regio.',won:3200,soc:30,mid:20,groen:25},
+ {t:'Knooppunt aan het spoor',x:'Het Rijk wil bouwen bij stations, zodat minder mensen de auto nemen.',won:3600,soc:25,mid:25,groen:22,st:true},
+ {t:'Klimaatbestendige wijk',x:'De gemeente wil een voorbeeldwijk die bestand is tegen hoosbuien en hitte.',won:2600,soc:30,mid:15,groen:32},
+ {t:'Wijk voor alle leeftijden',x:'De bevolking vergrijst, maar er zijn ook veel starters en gezinnen.',won:2900,soc:30,mid:25,groen:25,vz:true}];
+
+/* ---------- rekenmodel ---------- */
+function calc(grid,par){const p=Object.assign({koop:3,stGeld:-6,wkMax:99,vzPer:1000},par||{});let wkC=0,won=0,soc=0,mid=0,koop=0,geld=0,verh=0,area=0,wa=0,groen=0,vz=0,wk=0,st=null,veen=0,hbOud=0,heet=0;const cells=[];
+ for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const k=grid[r][c];const tr=terrein(r,c);if(tr!=='uit')area++;if(!k){if(tr!=='uit')groen+=.6;continue}const t=T[k];
+  if(k==='st'){st=[r,c];geld+=p.stGeld}else if(k==='wk'){wkC++;if(wkC<=p.wkMax)geld+=t.geld}else geld+=k==='eg'||k==='hb'?(k==='eg'?p.koop:t.geld+(p.koop-3)*.4):t.geld;
+  if(tr==='veen'&&t.w+(k==='vz'||k==='wk'?1:0)>0){geld-=2;veen++}
+  if(tr!=='uit'){verh+=t.verh;if(k==='pk')groen++;if(k==='wa'){groen++;wa++}}
+  if(t.w){won+=t.w;soc+=t.w*(t.mix.soc||0);mid+=t.w*(t.mix.mid||0);koop+=t.w*(t.mix.koop||0);cells.push([r,c,t.w])}
+  if(k==='vz')vz++;if(k==='wk')wk++;if(k==='hb'&&c<=1)hbOud++;
+  if(k==='hb'||k==='am'||k==='as'||k==='wk'){let cool=false;for(let dr=-2;dr<=2;dr++)for(let dc=-2;dc<=2;dc++){const q=grid[r+dr]&&grid[r+dr][c+dc];if(q==='pk'||q==='wa')cool=true}if(!cool)heet++}}
+ const ov=st?cells.reduce((a,[r,c,w])=>a+(Math.abs(r-st[0])+Math.abs(c-st[1])<=5?w:0),0):0;
+ const weg=cells.reduce((a,[r,c,w])=>a+(r>=4?w:w*.6),0);
+ return{won,soc,mid,koop,geld,verh,area,wa,groen,vz,wk:Math.min(wk,p.wkMax),wkVraag:wk,st,veen,hbOud,heet,ov,weg,
+  pSoc:won?100*soc/won:0,pMid:won?100*mid/won:0,pKoop:won?100*koop/won:0,pOnv:100*(1-verh/area),pWa:100*wa/area,pOv:won?100*ov/won:0,vzNodig:Math.ceil(won/p.vzPer)}}
+function meters(x,o,mod){mod=mod||{};const cl=v=>Math.max(0,Math.min(10,v));
+ const woning=cl(10*x.won/o.won);
+ const betaal=x.won?cl(10-.35*Math.max(0,o.soc-x.pSoc)-.35*Math.max(0,o.mid-x.pMid)-.15*Math.max(0,x.pSoc-o.soc-15)):0;
+ const leef=x.won?cl(10-1.5*Math.max(0,x.vzNodig-x.vz)-.25*Math.max(0,o.groen-x.pOnv)-1.5*x.hbOud-.4*x.heet-(x.pSoc>55?2:0)+(mod.leef||0)):0;
+ const ber=x.won?cl(2+(x.st?6*x.pOv/100:0)+2*x.weg/x.won+(o.st&&!x.st?-3:0)+(mod.ber||0)):0;
+ const klim=cl(10-.4*Math.max(0,o.groen-x.pOnv)-.8*Math.max(0,8-x.pWa)-.8*x.veen-.3*x.heet+(mod.klim||0));
+ const geld=cl(10+x.geld/2+(mod.geld||0));
+ return[['Woningen',woning],['Betaalbaarheid',betaal],['Leefbaarheid',leef],['Bereikbaarheid',ber],['Klimaat',klim],['Grondexploitatie',geld]]}
+
+/* ---------- inhoud ---------- */
+const L=[
+{n:1,titel:'Functies en ruimteclaims',doel:'Je kunt functies en ruimteclaims in een wijk herkennen en de woningdichtheid berekenen.',steps:[
+ {t:'uitleg',h:'Functies en ruimteclaims',b:`<p>Een gebied kan verschillende <b>functies</b> hebben: wonen, werken, voorzieningen (scholen, winkels, zorg), recreatie en groen, verkeer en water. Elke functie vraagt om ruimte: een <b>ruimteclaim</b>.</p><p>In Nederland is de ruimte schaars. Daarom moeten gemeenten kiezen. Dat noem je <b>ruimtelijke ordening</b>. De gemeente legt de keuzes vast in het <b>omgevingsplan</b> (sinds de Omgevingswet van 2024; daarvoor was dat het bestemmingsplan).</p>`},
+ {t:'uitleg',h:'Functiescheiding of functiemenging',b:`<p>Bij <b>functiescheiding</b> liggen wonen, werken en winkelen in aparte gebieden, zoals in veel naoorlogse wijken en in groeikernen. Bij <b>functiemenging</b> liggen ze door elkaar, zoals in een oude binnenstad.</p><p>Functiemenging betekent kortere afstanden en een levendige wijk. Functiescheiding betekent minder overlast (lawaai, verkeer) van bedrijven bij woningen.</p>`},
+ {t:'uitleg',h:'Woningdichtheid',b:`<div class="formula">woningdichtheid = ${F('aantal woningen','oppervlakte (ha)')}</div><p>De woningdichtheid geef je in woningen per hectare (1 ha = 100 m × 100 m). Een wijk met vrijstaande huizen heeft er ongeveer 15 per hectare, een wijk met rijtjeshuizen 30 tot 40, en een wijk met appartementen 80 of meer.</p><p>Bouwen binnen de bestaande stad heet <b>verdichting</b> of <b>inbreiding</b>. Bouwen aan de rand, in het open landschap, heet <b>uitbreiding</b> (een <b>uitleglocatie</b>).</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: twee plannen voor hetzelfde gebied',b:`<p>Een gebied van 40 ha wordt bebouwd. Een kwart daarvan is nodig voor wegen, groen en water.</p><div class="calc"><div>netto bouwgrond: 40 ha − ${F('1','4')} × 40 ha = 30 ha</div><div>plan A, rijtjeshuizen (35 woningen per ha): 30 ha × 35 = 1050 woningen</div><div>plan B, appartementen (85 woningen per ha): 30 ha × 85 = 2550 woningen</div></div><p>Plan B bouwt meer dan twee keer zoveel woningen op dezelfde grond. Daar staat tegenover dat bewoners minder buitenruimte (een eigen tuin) hebben.</p>`},
+ {t:'q',k:'r',q:{type:'mc',p:'Een gemeente bouwt op dezelfde grond appartementen in plaats van rijtjeshuizen. Wat gebeurt er met de woningdichtheid?',o:MC3,a:0,fb:'Meer woningen op dezelfde oppervlakte: een hogere dichtheid.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'Een gemeente legt in een nieuwbouwwijk een groot park aan, en het aantal woningen blijft gelijk. Wat gebeurt er met de woningdichtheid van de hele wijk?',o:MC3,a:1,fb:'Hetzelfde aantal woningen op een grotere totale oppervlakte: een lagere dichtheid van de wijk als geheel.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'Een gemeente kiest voor meer functiemenging in een woonwijk. Wat gebeurt er met de afstand die bewoners afleggen naar winkels en werk?',o:MC3,a:1,fb:'Wonen, werken en winkels komen dichter bij elkaar: kortere afstanden.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'Een gemeente zet een bedrijventerrein midden in een woonwijk. Wat gebeurt er met de kans op overlast voor bewoners?',o:MC3,a:0,fb:'Bedrijven geven lawaai, vrachtverkeer en soms geur: meer kans op overlast.'}},
+ {t:'verken',w:'a1',h:'Rekenen met dichtheid'},
+ {t:'q',k:'o',q:{type:'num',p:'Een nieuwe wijk van 25 ha krijgt 1500 woningen.<br><b>Bereken</b> de woningdichtheid.',a:60,post:'woningen per ha',fb:`<div class="calc"><div>dichtheid = ${F('1500 woningen','25 ha')} = 60 woningen per ha</div></div>`}},
+ {t:'q',k:'o',q:{type:'num',p:'Op een terrein van 18 ha netto bouwgrond komen appartementen met een dichtheid van 95 woningen per ha.<br><b>Bereken</b> het aantal woningen.',a:1710,post:'woningen',fb:`<div class="calc"><div>18 ha × 95 woningen per ha = 1710 woningen</div></div>`}},
+ {t:'q',k:'o',q:{type:'sort',p:'Is dit een voorbeeld van functiemenging, functiescheiding, of geen van beide?',cats:['functiemenging','functiescheiding','geen van beide'],items:[['Woningen boven winkels in een winkelstraat',0],['Een bedrijventerrein aan de rand van de stad, ver van de woonwijken',1],['Een gemeente verhoogt de parkeertarieven',2],['Een schoolgebouw met daarin ook een huisartsenpraktijk en woningen',0],['Een groeikern met aparte woonwijken en een apart winkelcentrum',1]],fb:'Bij menging zitten functies op dezelfde plek; bij scheiding liggen ze apart.'}},
+ {t:'q',k:'o',q:{type:'mc',p:'Een stad bouwt 800 woningen op een oud fabrieksterrein midden in de stad. Hoe heet dat?',o:['uitbreiding','verdichting','suburbanisatie','functiescheiding'],a:1,fb:'Bouwen binnen de bestaande stad heet verdichting (of inbreiding).'}},
+ {t:'q',k:'o',q:{type:'self',p:'Steeds meer gemeenten bouwen liever binnen de stad dan aan de rand. <b>Geef</b> een voordeel van verdichting voor het landschap en een nadeel voor de bewoners van de bestaande stad.',m:`Voordeel: het open landschap rond de stad blijft gespaard (minder ruimteclaim op landbouw en natuur). Nadeel, bijvoorbeeld: minder groen en minder ruimte in de stad, meer drukte of verkeer. ${cv(['een juist voordeel voor het landschap','een juist nadeel voor de bewoners'])}`}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. Een gemeente wil een woonwijk met veel functiemenging. <b>Leg uit</b> hoe dat kan bijdragen aan minder autoverkeer.',m:`Bij functiemenging liggen werk, winkels en scholen dicht bij de woningen. Bewoners kunnen dan vaker lopen of fietsen, waardoor ze minder vaak de auto nodig hebben. ${cv(['kortere afstanden tussen wonen en andere functies','daardoor vaker lopen/fietsen in plaats van de auto'])}`}}]},
+
+{n:2,titel:'Woningmix en leefbaarheid',doel:'Je kunt uitleggen hoe de woningmix en de bevolkingssamenstelling samenhangen met leefbaarheid en segregatie.',steps:[
+ {t:'uitleg',h:'De woningmix',b:`<p>In een nieuwe wijk bouwt de gemeente verschillende soorten woningen: de <b>woningmix</b>.</p><ul><li><b>Sociale huur</b>: goedkope huurwoningen van een woningcorporatie, voor mensen met een laag inkomen.</li><li><b>Middenhuur</b>: huurwoningen voor mensen met een middeninkomen, zoals leraren en verpleegkundigen.</li><li><b>Koop</b> (en vrije sector): voor mensen die een hypotheek kunnen krijgen.</li></ul><p>Veel gemeenten eisen in een nieuwe wijk een vast percentage sociale huur, bijvoorbeeld 30%.</p>`},
+ {t:'uitleg',h:'Leefbaarheid',b:`<p><b>Leefbaarheid</b> is de mate waarin een gebied aansluit bij de wensen van de bewoners. Je kunt drie kanten onderscheiden:</p><ul><li><b>fysiek</b>: de kwaliteit van de woningen, groen, onderhoud;</li><li><b>sociaal</b>: veiligheid, contacten tussen buren (sociale cohesie);</li><li><b>functioneel</b>: voorzieningen in de buurt, zoals een school, winkels en een huisarts.</li></ul>`},
+ {t:'uitleg',h:'Segregatie en bevolking',b:`<p><b>Segregatie</b> is de ruimtelijke scheiding van bevolkingsgroepen, bijvoorbeeld naar inkomen of herkomst. Een wijk met alleen goedkope huurwoningen trekt vooral mensen met een laag inkomen. Een wijk met alleen dure koopwoningen trekt vooral mensen met een hoog inkomen. Door woningen te mengen, probeert een gemeente segregatie tegen te gaan.</p><p>Ook de bevolking bepaalt wat er nodig is. Door <b>vergrijzing</b> zijn er meer ouderen, die <b>levensloopbestendige</b> woningen willen (zonder trappen, dicht bij zorg). Door <b>huishoudensverdunning</b> (meer mensen wonen alleen) zijn er meer, en kleinere, woningen nodig.</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: de woningmix uitrekenen',b:`${tbl('Bron: plan voor een nieuwe wijk',[['sociale huur','540 woningen'],['middenhuur','360 woningen'],['koop','900 woningen'],['totaal','1800 woningen',1]])}<div class="calc"><div>aandeel sociale huur = ${F('540','1800')} × 100% = 30%</div><div>aandeel middenhuur = ${F('360','1800')} × 100% = 20%</div><div>aandeel koop = ${F('900','1800')} × 100% = 50%</div></div><p>De gemeente eist minstens 30% sociale huur: dit plan voldoet daar precies aan.</p>`},
+ {t:'q',k:'r',q:{type:'mc',p:'In een wijk worden veel sociale huurwoningen verkocht als koopwoning. Wat gebeurt er met het aandeel bewoners met een laag inkomen in die wijk, op den duur?',o:MC3,a:1,fb:'Koopwoningen trekken mensen met een hoger inkomen: het aandeel lage inkomens daalt.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'In een dure koopwijk komen er sociale huurwoningen bij. Wat gebeurt er met de mate van segregatie naar inkomen in de stad?',o:MC3,a:1,fb:'Meer menging van inkomens in de wijk: minder segregatie.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'In een wijk sluiten de supermarkt en de huisarts. Wat gebeurt er met de functionele leefbaarheid?',o:MC3,a:1,fb:'Minder voorzieningen dichtbij: de functionele leefbaarheid daalt.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'In een wijk komt een nieuw buurthuis met sport en een bibliotheek. Wat gebeurt er waarschijnlijk met de sociale cohesie?',o:MC3,a:0,fb:'Een ontmoetingsplek helpt buren elkaar te leren kennen: de sociale cohesie stijgt.'}},
+ {t:'verken',w:'a2',h:'Stel de woningmix samen'},
+ {t:'q',k:'o',q:{type:'num',p:`${tbl('Bron: plan voor wijk Zuidrand',[['sociale huur','780 woningen'],['middenhuur','520 woningen'],['koop','1300 woningen']])}<b>Bereken</b> het aandeel sociale huur in dit plan.`,a:30,post:'%',fb:`<div class="calc"><div>totaal = 780 + 520 + 1300 = 2600 woningen</div><div>aandeel sociale huur = ${F('780','2600')} × 100% = 30%</div></div>`}},
+ {t:'q',k:'o',q:{type:'num',p:`${tbl('Bron: plan voor wijk Zuidrand',[['sociale huur','780 woningen'],['middenhuur','520 woningen'],['koop','1300 woningen']])}De gemeente wil 35% sociale huur, bij hetzelfde totaal. <b>Bereken</b> hoeveel sociale huurwoningen er dan bij moeten komen in plaats van koopwoningen.`,a:130,post:'woningen',fb:`<div class="calc"><div>35% van 2600 = 910 sociale huurwoningen</div><div>910 − 780 = 130 woningen erbij</div></div>`}},
+ {t:'q',k:'o',q:{type:'sort',p:'Bij welke kant van leefbaarheid hoort dit?',cats:['fysiek','sociaal','functioneel'],items:[['Er is een basisschool op loopafstand.',2],['Buren helpen elkaar met boodschappen.',1],['De portieken zijn vies en slecht onderhouden.',0],['Bewoners voelen zich \'s avonds onveilig op straat.',1],['Er is veel groen en er zijn speelplekken.',0]],fb:'Fysiek gaat over de gebouwde en groene omgeving, sociaal over mensen en veiligheid, functioneel over voorzieningen.'}},
+ {t:'q',k:'o',q:{type:'self',p:'Een gemeente bouwt in een nieuwe wijk veel kleine appartementen en een zorgcentrum. <b>Leg uit</b> welke twee demografische ontwikkelingen daarbij een rol kunnen spelen.',m:`Vergrijzing: meer ouderen die dicht bij zorg en zonder trappen willen wonen. Huishoudensverdunning: meer kleine huishoudens (alleenstaanden), die kleinere woningen nodig hebben. ${cv(['vergrijzing (ouderen, zorg, levensloopbestendig)','huishoudensverdunning (meer kleine huishoudens)'])}`}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. Een gemeente bouwt een nieuwe wijk met alleen sociale huurwoningen, omdat de wachtlijst lang is. <b>Leg uit</b> welk risico dat geeft voor de leefbaarheid op lange termijn.',m:`Een eenzijdige woningvoorraad trekt een eenzijdige bevolking (vooral lage inkomens). Dat vergroot de segregatie; problemen (armoede, werkloosheid) stapelen zich op, wat de sociale leefbaarheid kan aantasten. ${cv(['eenzijdige woningvoorraad → eenzijdige bevolkingssamenstelling / segregatie','opeenstapeling van problemen → lagere (sociale) leefbaarheid'])}`}}]},
+
+{n:3,titel:'Bereikbaarheid en mobiliteit',doel:'Je kunt uitleggen hoe de ligging ten opzichte van openbaar vervoer en wegen de bereikbaarheid en het autogebruik beïnvloedt.',steps:[
+ {t:'uitleg',h:'Bereikbaarheid',b:`<p><b>Bereikbaarheid</b> gaat over hoe makkelijk je een plek kunt bereiken, met de auto, de fiets of het <b>openbaar vervoer</b> (ov). Een wijk vlak bij een station is goed bereikbaar met het ov. Een wijk vlak bij een snelweg is goed bereikbaar met de auto.</p><p>Mensen nemen vooral de trein als het station op <b>loop- of fietsafstand</b> ligt. In deze tool rekenen we met een loopafstand van 500 meter.</p>`},
+ {t:'uitleg',h:'Knooppuntontwikkeling',b:`<p>Bij <b>knooppuntontwikkeling</b> bouwt een gemeente veel woningen, kantoren en voorzieningen dicht op elkaar rond een station. Zo kunnen veel mensen de trein nemen, en is er minder autoverkeer en minder ruimte nodig voor parkeren.</p><p>Hoe hoger de dichtheid rond het station, hoe meer mensen het station gebruiken. Een station bouwen is wel duur; vaak betaalt het Rijk mee.</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: twee ligplaatsen voor een station',b:`${tbl('Bron: woningen in een nieuwe wijk',[['binnen 500 m van plek A','2100 woningen'],['binnen 500 m van plek B','900 woningen'],['totaal in de wijk','3000 woningen',1]])}<div class="calc"><div>plek A: ${F('2100','3000')} × 100% = 70% van de woningen op loopafstand</div><div>plek B: ${F('900','3000')} × 100% = 30% van de woningen op loopafstand</div></div><p>Plek A is beter voor het ov-gebruik: veel meer bewoners kunnen lopend naar het station.</p>`},
+ {t:'q',k:'r',q:{type:'mc',p:'Een gemeente bouwt een nieuw station midden in een wijk. Wat gebeurt er met het aandeel bewoners dat met de auto naar het werk gaat?',o:MC3,a:1,fb:'Met een station op loopafstand nemen meer mensen de trein: minder autogebruik.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'De bus naar een wijk wordt geschrapt. Wat gebeurt er met het autogebruik van de bewoners?',o:MC3,a:0,fb:'Minder ov: meer mensen pakken de auto.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'Een gemeente zet hoogbouw vlak bij het station in plaats van laagbouw. Wat gebeurt er met het aantal mensen dat op loopafstand van het station woont?',o:MC3,a:0,fb:'Meer woningen op dezelfde plek: meer mensen op loopafstand.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'Een gemeente zet laagbouw vlak bij het station in plaats van hoogbouw. Wat gebeurt er met het aantal treinreizigers uit de wijk?',o:MC3,a:1,fb:'Minder woningen dichtbij het station: minder reizigers.'}},
+ {t:'verken',w:'a3',h:'Waar komt het station?',x:'Klik een vakje aan om het station daar te zetten. De gekleurde vakjes liggen binnen 500 meter.'},
+ {t:'q',k:'o',q:{type:'num',p:`${tbl('Bron: woningen rond station Noordhaven',[['binnen 500 m van het station','1360 woningen'],['verder dan 500 m','2040 woningen']])}<b>Bereken</b> welk percentage van de woningen binnen 500 m van het station ligt.`,a:40,post:'%',fb:`<div class="calc"><div>totaal = 1360 + 2040 = 3400 woningen</div><div>${F('1360','3400')} × 100% = 40%</div></div>`}},
+ {t:'q',k:'o',q:{type:'mc',p:'Welke maatregel past het best bij knooppuntontwikkeling?',o:['een groot bedrijventerrein naast de snelwegafrit','kantoren en appartementen naast een station','een villawijk aan de rand van een dorp','een parkeerterrein bij een winkelcentrum'],a:1,fb:'Knooppuntontwikkeling = hoge dichtheid rond een ov-knooppunt.'}},
+ {t:'q',k:'o',q:{type:'gap',p:'Maak van onderstaande zin een juiste tekst door het juiste woord te kiezen.',txt:'Als een gemeente bij een station veel {0} bouwt, gaan {1} mensen met de trein en is er {2} ruimte nodig voor parkeerplaatsen.',g:[{o:['woningen met een eigen garage','appartementen','vrijstaande huizen'],a:1},{o:['meer','minder','evenveel'],a:0},{o:['meer','minder','evenveel'],a:1}],fb:'Hoge dichtheid rond het station: meer treinreizigers, minder auto\'s.'}},
+ {t:'q',k:'o',q:{type:'self',p:'Een nieuwe wijk ligt naast een snelwegafrit, maar ver van een station. <b>Leg uit</b> welk gevolg dat heeft voor de verkeersdrukte in de regio.',m:`Bewoners zijn voor hun verplaatsingen vooral aangewezen op de auto; meer auto's in de spits geven meer files op de wegen in de regio. ${cv(['bewoners gebruiken vooral de auto (geen ov dichtbij)','meer autoverkeer/files in de regio'])}`}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. Het Rijk betaalt vaak mee aan een nieuw station bij een woonwijk. <b>Leg uit</b> welk belang het Rijk daarbij heeft, ook al ligt het station in één gemeente.',m:`Een station verbetert de bereikbaarheid op regionaal/nationaal schaalniveau: minder autoverkeer op rijkswegen en meer mensen die met de trein naar werk in andere steden gaan. Daardoor gaat het belang verder dan de gemeente. ${cv(['het effect speelt op een hoger schaalniveau (regio/land)','minder druk op rijkswegen / betere bereikbaarheid van werkgebieden'])}`}}]},
+
+{n:4,titel:'Klimaatbestendig inrichten',doel:'Je kunt uitleggen hoe verharding, groen en water samenhangen met wateroverlast, hittestress en bodemdaling.',steps:[
+ {t:'uitleg',h:'Wateroverlast',b:`<p>Door klimaatverandering komen er vaker <b>hoosbuien</b>. Op <b>verharde</b> grond (daken, straten, pleinen) kan het regenwater niet in de bodem zakken (<b>infiltreren</b>). Het stroomt snel naar het riool. Als het riool het water niet kan verwerken, staan straten en kelders onder water.</p><p>Maatregelen: minder verharding, groene daken, <b>wadi's</b> (laaggelegen groene stroken die water opvangen en laten infiltreren), vijvers en waterpleinen. Zo wordt water <b>vastgehouden</b> en vertraagd afgevoerd.</p>`},
+ {t:'uitleg',h:'Hittestress',b:`<p>In een stad is het vaak een paar graden warmer dan op het platteland: het <b>stedelijk hitte-eiland</b>. Stenen, asfalt en gebouwen nemen overdag warmte op en geven die 's nachts af. Er is weinig verdamping en weinig schaduw.</p><p>Bij een hittegolf geeft dat <b>hittestress</b>: vooral ouderen en zieken krijgen gezondheidsklachten. Groen (schaduw en verdamping) en water koelen de omgeving af.</p>`},
+ {t:'uitleg',h:'Bodemdaling en de rivier',b:`<p>In het westen van Nederland zit veel <b>veen</b> in de bodem. Als het grondwater wordt verlaagd, komt veen droog te liggen en <b>oxideert</b> het: de bodem daalt. Bouwen op veen is duur, want de grond moet worden opgehoogd en woningen hebben een diepe fundering nodig. Steeds vaker geldt daarom: <b>water en bodem zijn sturend</b> bij de keuze waar je bouwt.</p><p>Langs een rivier liggen <b>uiterwaarden</b>. Daar heeft de rivier bij hoogwater ruimte nodig. Daar bouw je geen woningen.</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: een hoosbui in de wijk',b:`<p>Een wijk van 20 ha krijgt een hoosbui van 50 mm in één uur. Van de oppervlakte is 70% verhard. Het riool kan 20 mm per uur verwerken.</p><div class="calc"><div>op verhard oppervlak valt het water direct in het riool: 0,70 × 50 mm = 35 mm per uur</div><div>het riool verwerkt 20 mm per uur, dus 35 mm − 20 mm = 15 mm blijft op straat staan</div></div><p>Met wadi's en vijvers die samen 15 mm kunnen opvangen, blijft de straat droog.</p>`},
+ {t:'q',k:'r',q:{type:'mc',p:'Een gemeente vervangt een grasveld door een parkeerplaats. Wat gebeurt er bij een hoosbui met de hoeveelheid water die naar het riool stroomt?',o:MC3,a:0,fb:'Meer verharding: minder infiltratie, dus meer water naar het riool.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'Bewoners vervangen hun betegelde tuin door planten en gras. Wat gebeurt er bij een hoosbui met de hoeveelheid water die naar het riool stroomt?',o:MC3,a:1,fb:'Minder verharding: meer water zakt in de bodem.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'In een versteende wijk worden veel bomen geplant. Wat gebeurt er tijdens een hittegolf met de temperatuur in die wijk?',o:['die wordt hoger','die wordt lager','die blijft gelijk'],a:1,fb:'Bomen geven schaduw en verdampen water: het wordt koeler.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'In een veengebied wordt het grondwaterpeil verlaagd. Wat gebeurt er met de snelheid van de bodemdaling?',o:MC3,a:0,fb:'Droog veen oxideert: de bodem daalt sneller.'}},
+ {t:'verken',w:'a4',h:'Hoosbui-rekenaar'},
+ {t:'q',k:'o',q:{type:'num',p:'Een wijk krijgt een bui van 60 mm in één uur. Van de oppervlakte is 50% verhard. Het riool verwerkt 20 mm per uur. Er is geen extra waterberging.<br><b>Bereken</b> hoeveel mm water er op straat blijft staan.',a:10,post:'mm',fb:`<div class="calc"><div>0,50 × 60 mm = 30 mm naar het riool</div><div>30 mm − 20 mm = 10 mm op straat</div></div>`}},
+ {t:'q',k:'o',q:{type:'sort',p:'Welk klimaatprobleem helpt deze maatregel vooral te verminderen?',cats:['wateroverlast','hittestress','bodemdaling'],items:[['Een wadi langs de straat',0],['Bomen langs een plein vol stenen',1],['Het grondwaterpeil in een veenpolder hoog houden',2],['Een waterplein dat bij hoosbuien volloopt',0],['Witte daken die zonlicht weerkaatsen',1]],fb:'Wadi\'s en waterpleinen vangen water op; bomen en lichte daken verminderen hitte; een hoog grondwaterpeil remt het oxideren van veen.'}},
+ {t:'q',k:'o',q:{type:'order',p:'Zet de schakels in de juiste volgorde. Niet alle schakels horen erin.',start:'meer verharding in een wijk',i:['minder regenwater infiltreert in de bodem','meer water stroomt snel naar het riool','het riool raakt overbelast','het grondwaterpeil stijgt','er komen meer bomen'],a:[0,1,2],end:'wateroverlast op straat',fb:'Verharding → minder infiltratie → meer water snel naar het riool → overbelast riool → wateroverlast.'}},
+ {t:'q',k:'o',q:{type:'self',p:'Een projectontwikkelaar wil in een veenpolder 400 woningen bouwen. <b>Leg uit</b> welk bezwaar het waterschap daartegen kan hebben.',m:`Voor bouwen op veen moet het grondwater laag gehouden worden of de grond opgehoogd. Een lager grondwaterpeil laat het veen oxideren, zodat de bodem verder daalt; dat maakt het waterbeheer moeilijker en duurder. ${cv(['bouwen vraagt een lager grondwaterpeil/ophogen','veen oxideert → bodemdaling (moeilijker en duurder waterbeheer)'])}`}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. <b>Leg uit</b> hoe een park in een nieuwe wijk helpt tegen wateroverlast, en hoe tegen hittestress.',m:`Wateroverlast: in een park is de bodem onverhard, zodat regenwater kan infiltreren. Hittestress: bomen en planten geven schaduw en verdampen water, waardoor het koeler wordt. ${cv(['infiltratie in onverharde grond (minder wateroverlast)','schaduw en verdamping (minder hittestress)'])}`}}]},
+
+{n:5,titel:'Actoren en afwegingen',doel:'Je kunt de belangen van actoren benoemen en een inrichtingskeuze onderbouwen met duurzame ontwikkeling.',steps:[
+ {t:'uitleg',h:'Actoren',b:`<p>Bij een nieuwe wijk zijn veel <b>actoren</b> betrokken, elk met eigen <b>belangen</b>:</p><div class="scroll"><table class="bron"><tr><th>Actor</th><th>Belang</th></tr><tr><td>gemeente</td><td>genoeg woningen, een leefbare wijk, een sluitende <b>grondexploitatie</b> (de opbrengst van de grond dekt de kosten)</td></tr><tr><td>projectontwikkelaar</td><td>winst maken: vooral koopwoningen en appartementen</td></tr><tr><td>woningcorporatie</td><td>betaalbare sociale huurwoningen</td></tr><tr><td>waterschap</td><td>veiligheid tegen water, voldoende waterberging, bodemdaling beperken</td></tr><tr><td>bewoners van de oude wijk</td><td>uitzicht, rust, geen overlast</td></tr><tr><td>Rijk en provincie</td><td>woningbouwopgave, bereikbaarheid, natuur en landschap</td></tr></table></div>`},
+ {t:'uitleg',h:'Duurzame ontwikkeling en schaalniveau',b:`<p>Bij <b>duurzame ontwikkeling</b> houd je rekening met drie kanten, zonder de kansen van toekomstige generaties te verkleinen:</p><ul><li><b>people</b>: welzijn en betaalbaarheid voor de mensen;</li><li><b>planet</b>: milieu, natuur, klimaat;</li><li><b>profit</b>: de economie en de kosten.</li></ul><p>Een keuze heeft ook gevolgen op verschillende <b>schaalniveaus</b>: in de wijk zelf (lokaal), in de regio (bijvoorbeeld het verkeer) en in heel Nederland (bijvoorbeeld de woningbouwopgave).</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: hoogbouw aan de rand van de oude wijk',b:`<p>De projectontwikkelaar wil een woontoren van 20 verdiepingen pal naast de oude wijk.</p><div class="calc"><div><b>Projectontwikkelaar</b>: veel woningen op weinig grond → hoge opbrengst (profit)</div><div><b>Gemeente</b>: meer woningen voor de woningbouwopgave; de grondexploitatie wordt beter</div><div><b>Bewoners oude wijk</b>: minder zon en uitzicht, meer verkeer → zij zijn tegen</div><div><b>Een compromis</b>: de toren aan de kant van het station, de laagbouw aan de kant van de oude wijk</div></div>`},
+ {t:'q',k:'r',q:{type:'mc',p:'De gemeente eist meer sociale huurwoningen in de wijk. Wat gebeurt er met de opbrengst van de grond voor de gemeente?',o:MC3,a:1,fb:'Grond voor sociale huur levert minder op dan grond voor koopwoningen.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'De gemeente vervangt sociale huurwoningen in het plan door koopwoningen. Wat gebeurt er met de opbrengst van de grond voor de gemeente?',o:MC3,a:0,fb:'Grond voor koopwoningen levert meer op.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'Een gemeente legt in het plan een grote waterberging aan. Wat gebeurt er met de ruimte voor woningen, bij gelijke oppervlakte?',o:MC3,a:1,fb:'Ruimte voor water gaat af van de ruimte voor bebouwing.'}},
+ {t:'q',k:'o',q:{type:'sort',p:'Welke actor zal deze eis het waarschijnlijkst stellen?',cats:['projectontwikkelaar','woningcorporatie','waterschap','bewoners van de oude wijk'],items:[['"Geen woningen in de uiterwaard."',2],['"Minstens 30% van de woningen moet betaalbare huur zijn."',1],['"Bouw hier vooral koopappartementen."',0],['"Houd de bebouwing langs onze straat laag."',3],['"Leg in elk bouwblok een wadi aan."',2]],fb:'Elke actor stelt eisen vanuit zijn eigen belang.'}},
+ {t:'q',k:'o',q:{type:'sort',p:'Bij welke kant van duurzame ontwikkeling past dit argument het best?',cats:['people','planet','profit'],items:[['Met wadi\'s hoeft het riool niet vergroot te worden: dat scheelt veel geld.',2],['Gezinnen met een laag inkomen kunnen ook in de nieuwe wijk wonen.',0],['Door het station nemen minder bewoners de auto: minder CO₂-uitstoot.',1],['De grondverkoop levert de gemeente genoeg op om het park te betalen.',2]],fb:'People = mensen, planet = milieu, profit = geld en economie.'}},
+ {t:'q',k:'o',q:{type:'mc',p:'Een nieuw station in de wijk zorgt voor minder files op de snelweg tussen twee steden. Op welk schaalniveau speelt dit gevolg vooral?',o:['lokaal (de wijk)','regionaal','mondiaal'],a:1,fb:'Het gevolg speelt tussen steden in de regio.'}},
+ {t:'q',k:'o',q:{type:'self',p:'De gemeente twijfelt tussen een park en 300 koopwoningen op dezelfde plek. <b>Geef</b> een argument vóór het park vanuit de kant <i>planet</i> en een argument vóór de koopwoningen vanuit de kant <i>profit</i>.',m:`Planet: een park geeft infiltratie van regenwater, verkoeling bij hitte en ruimte voor natuur. Profit: koopwoningen leveren de gemeente grondopbrengst op, waarmee de grondexploitatie sluitend wordt. ${cv(['een juist planet-argument voor het park','een juist profit-argument voor de koopwoningen'])}`}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. De bewoners van de oude wijk zijn tegen de nieuwe wijk ("niet in mijn achtertuin"). <b>Leg uit</b> hoe de gemeente toch kan besluiten de wijk te bouwen, en <b>geef</b> een manier om de bewoners tegemoet te komen.',m:`De woningbouwopgave speelt op een hoger schaalniveau (regio/land): het algemeen belang van genoeg woningen kan zwaarder wegen dan het belang van de omwonenden. Tegemoetkomen kan bijvoorbeeld door laagbouw of een park langs de oude wijk, of door inspraak bij het ontwerp. ${cv(['algemeen belang/hoger schaalniveau weegt zwaarder','een passende maatregel om de bewoners tegemoet te komen'])}`}}]}
+];
+
+/* ---------- verken-widgets ---------- */
+const W={
+a1(el){el.innerHTML=slider('ha','Oppervlakte (ha)',5,80,1,40)+slider('nb','Deel voor wegen, groen en water (%)',10,50,1,25)+slider('ds','Woningdichtheid (woningen per ha)',10,200,5,35)+'<div class="calc" id="out"></div>';
+ const up=()=>{const ha=val('ha'),nb=val('nb'),ds=val('ds');setO('ha',ha+' ha');setO('nb',nb+'%');setO('ds',ds);const net=ha*(1-nb/100),w=Math.round(net*ds);
+  const type=ds<=20?'vrijstaande huizen en twee-onder-een-kap':ds<=45?'rijtjeshuizen':ds<=110?'appartementen':'hoogbouw';
+  $('#out').innerHTML=`<div>netto bouwgrond = ${ha} ha − ${nb}% = <b>${nf(net,1)} ha</b></div><div>woningen = ${nf(net,1)} ha × ${ds} = <b>${nf(w,0)} woningen</b></div><div>dit past bij: <b>${type}</b></div><div class="small muted">dichtheid van de hele wijk (bruto) = ${F(nf(w,0),ha+' ha')} = ${nf(w/ha,1)} woningen per ha</div>`};el.oninput=up;up()},
+a2(el){el.innerHTML=slider('so','Sociale huur',0,1500,20,600)+slider('mi','Middenhuur',0,1500,20,400)+slider('ko','Koop',0,1500,20,1000)+'<div class="calc" id="out"></div>';
+ const up=()=>{const so=val('so'),mi=val('mi'),ko=val('ko'),t=so+mi+ko;setO('so',so);setO('mi',mi);setO('ko',ko);if(!t){$('#out').innerHTML='Kies minstens één woning.';return}const ps=100*so/t,pm=100*mi/t,pk=100*ko/t;
+  const bar=`<div class="mixbar"><i style="width:${ps}%;background:#c0475a"></i><i style="width:${pm}%;background:#b75d8a"></i><i style="width:${pk}%;background:#e2a15b"></i></div>`;
+  const oordeel=Math.max(ps,pm,pk)>70?'<b style="color:var(--bad)">eenzijdig</b>: kans op segregatie (één inkomensgroep)':ps<25?'<b style="color:var(--or)">weinig sociale huur</b>: lage inkomens kunnen hier moeilijk terecht':'<b style="color:var(--ok)">gemengd</b>: verschillende inkomensgroepen wonen naast elkaar';
+  $('#out').innerHTML=`${bar}<div>totaal: <b>${t}</b> woningen · sociale huur <b>${nf(ps,1)}%</b> · middenhuur <b>${nf(pm,1)}%</b> · koop <b>${nf(pk,1)}%</b></div><div>oordeel: ${oordeel}</div>`};el.oninput=up;up()},
+a3(el){const R=rng(hash('woonvoorbeeld'));const g=[...Array(8)].map((_,r)=>[...Array(10)].map((_,c)=>r>5&&c>6?0:Math.round(40+R()*120)));let st=[3,4];
+ el.innerHTML='<div class="grid2" style="align-items:start"><div class="mini" id="mg"></div><div class="calc" id="out"></div></div>';
+ const up=()=>{let tot=0,in5=0;$('#mg').innerHTML=g.map((row,r)=>row.map((w,c)=>{tot+=w;const d=Math.abs(r-st[0])+Math.abs(c-st[1]);if(d<=5)in5+=w;const isS=r===st[0]&&c===st[1];return`<button data-r="${r}" data-c="${c}" class="mc ${d<=5?'in':''} ${isS?'st':''}" aria-label="vak ${r+1},${c+1}: ${w} woningen">${isS?'🚉':w||''}</button>`}).join('')).join('');
+  $('#out').innerHTML=`<div>woningen in de wijk: <b>${nf(tot,0)}</b></div><div>binnen 500 m van het station (5 vakken): <b>${nf(in5,0)}</b></div><div>dat is <b>${nf(100*in5/tot,1)}%</b> van de woningen</div><p class="small muted">Elk vakje is 100 m × 100 m; het getal is het aantal woningen. Afstand = aantal vakken horizontaal + verticaal.</p>`;
+  el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{st=[+b.dataset.r,+b.dataset.c];up()})};up()},
+a4(el){el.innerHTML=slider('bui','Hoosbui (mm in één uur)',10,90,5,50)+slider('vh','Verhard oppervlak (%)',10,95,5,70)+slider('rc','Rioolcapaciteit (mm per uur)',10,40,1,20)+slider('bg','Extra waterberging: wadi\'s en vijvers (mm)',0,40,1,0)+'<div class="calc" id="out"></div>';
+ const up=()=>{const b=val('bui'),v=val('vh'),rc=val('rc'),bg=val('bg');setO('bui',b+' mm');setO('vh',v+'%');setO('rc',rc+' mm');setO('bg',bg+' mm');const af=v/100*b,over=Math.max(0,af-rc-bg);
+  $('#out').innerHTML=`<div>naar het riool: ${nf(v/100,2)} × ${b} mm = <b>${nf(af,1)} mm</b></div><div>riool ${rc} mm + berging ${bg} mm = ${rc+bg} mm</div><div>op straat: <b style="color:${over>0?'var(--bad)':'var(--ok)'}">${nf(over,1)} mm</b> ${over>0?'→ wateroverlast':'→ droge voeten'}</div><div class="small muted">Vereenvoudigd: op onverharde grond zakt al het water in de bodem.</div>`};el.oninput=up;up()}
+};
+
+/* ---------- startpagina ---------- */
+function vStart(){return`<div class="grid2 pop"><div><span class="tag">Aardrijkskunde · havo 4 en 5 · domein E Leefomgeving</span><h1>De Nieuwe Wijk</h1><p>Aan de rand van de stad Lindenburg komt een nieuwe wijk. In vijf levels leer je over functies, woningmix, bereikbaarheid, klimaatbestendig inrichten en de belangen van actoren. Daarna ontwerp je zelf de wijk op een plankaart, en krijg je te maken met hoosbuien, hittegolven, protesten en een gemeente die moet rondkomen.</p>
+ <div class="row"><a class="btn o" href="#level-1">Begin bij level 1</a><a class="btn ghost" href="#spel">Naar het ontwerp</a></div><p class="small muted" style="margin-top:12px">${progTxt()}</p></div>
+ <div>${miniKaart()}</div></div>${levelCards()}
+ <div class="card" style="margin-top:20px"><h3>Klascode</h3><p class="small muted">Heb je een klascode van je docent? Vul hem in; dan krijgt de hele klas dezelfde opdracht en dezelfde gebeurtenissen.</p><div class="row"><input id="code" type="text" placeholder="bijvoorbeeld 4H2-W" value="${esc(S.code)}" aria-label="Klascode" style="max-width:220px"><button class="btn" id="codeBtn">Gebruiken</button><span id="codeMsg" class="small"></span></div>
+ <p class="small muted">${S.code?`Actief: <b>${esc(S.code)}</b> · drempel ${S.drempel?'aan':'uit'}`:'Geen klascode: elke keer een andere opdracht.'}</p></div>
+ <p class="small muted" style="margin-top:18px">Lindenburg en de wijk zijn verzonnen; de getallen zijn vereenvoudigd. Docent? De <a href="de-nieuwe-wijk-docent.html">docentenhandleiding en de klascodemaker</a> staan op een aparte pagina (met wachtwoord). <a href="./">← Alle aardrijkskundetools</a></p>`}
+function bindStart(){$('#codeBtn').onclick=()=>{const v=$('#code').value;if(!v.trim()){S={code:'',drempel:false};store.set('nw-set',S);G=null;route();return}const c=parseCode(v);if(!c){$('#codeMsg').textContent='Deze code klopt niet. Vraag je docent.';return}S=c;store.set('nw-set',S);G=null;route()}}
+const DEMO=['pk wa pk wa pk . pk wa pk .','eg eg am am pk hb am vz wk st','rs rs am as hb hb as am vz wk','eg eg pk am as pk hb pk am .','wa pk eg am as am pk vz hb hb','wa wa wa eg rs am as am pk hb','wa pk wa rs rs pk vz as am hb','pk pk pk eg eg eg wa am am .'].map(r=>r.split(' '));
+function miniKaart(){let s='<div class="map small-map" aria-hidden="true">';for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const tr=terrein(r,c);const k=DEMO[r][c]==='.'?'':DEMO[r][c];s+=`<div class="cell ${tr}" style="${k?'background:'+T[k].c:''}"></div>`}return s+'</div>'}
+
+/* ---------- het spel ---------- */
+const EV=[
+{id:'bui',t:'Hoosbui!',x:'Er valt 60 mm regen in één uur. Het riool kan 20 mm per uur verwerken.',q:{p:'Waarom geeft een hoosbui in een sterk verharde wijk meer wateroverlast?',o:['het regenwater kan niet in de bodem zakken en stroomt snel naar het riool','verharding trekt meer regen aan','in een verharde wijk is het grondwater hoger','stenen houden het water vast'],a:0},ld:4,
+ f:(g,x)=>{const ok=x.pWa>=8&&x.pOnv>=25;g.mod.klim+=ok?1:-2;return ok?`Je wadi's en je groen vangen het water op (${nf(x.pWa,1)}% water, ${nf(x.pOnv,0)}% onverhard). Droge voeten! Klimaat +1.`:`Te weinig ruimte voor water (${nf(x.pWa,1)}% water, ${nf(x.pOnv,0)}% onverhard): straten en kelders lopen onder. Klimaat −2. Tip: wadi's en water zijn ook achteraf nog in te passen.`}},
+{id:'hitte',t:'Hittegolf',x:'Het is een week lang boven de 33 °C. In versteende delen van de wijk koelt het \'s nachts nauwelijks af.',q:{p:'Waarom koelt een park de omgeving af?',o:['door schaduw en verdamping van water door planten','doordat gras warmte weerkaatst naar de ruimte','doordat er minder mensen komen','doordat de wind in een park harder waait'],a:0},ld:4,
+ f:(g,x)=>{const ok=x.heet<=1;g.mod.leef+=ok?1:-1;g.mod.klim+=ok?0:-1;return ok?'Bijna alle drukke bouwblokken liggen dicht bij groen of water. Bewoners zoeken verkoeling in het park. Leefbaarheid +1.':`${x.heet} drukke bouwblokken liggen niet binnen 200 m van groen of water: daar is het heet. Ouderen klagen. Leefbaarheid −1, klimaat −1.`}},
+{id:'net',t:'Netcongestie',x:'De netbeheerder meldt: het stroomnet zit vol. Nieuwe bedrijven in de wijk krijgen voorlopig geen aansluiting.',q:{p:'Welke actor is verantwoordelijk voor het stroomnet in de wijk?',o:['de netbeheerder','de gemeente','het waterschap','de projectontwikkelaar'],a:0},ld:5,
+ f:(g,x)=>{g.par.wkMax=2;return x.wkVraag>2?`Van je ${x.wkVraag} vakken met bedrijven kunnen er maar 2 meteen open. De rest levert voorlopig niets op. Grondexploitatie lager.`:'Je hebt weinig bedrijven gepland: je merkt er nauwelijks iets van.'}},
+{id:'rente',t:'De hypotheekrente stijgt',x:'Kopers kunnen minder lenen. Projectontwikkelaars betalen minder voor grond voor koopwoningen.',q:{p:'Wat gebeurt er met de opbrengst van de grond voor de gemeente als koopwoningen minder opleveren?',o:['die stijgt','die daalt','die blijft gelijk'],a:1},ld:5,
+ f:(g,x)=>{g.par.koop=2;return`Grond voor koopwoningen levert minder op. Met ${nf(x.pKoop,0)}% koop in je plan ${x.pKoop>50?'merk je dat flink':'valt het mee'}. Controleer je grondexploitatie.`}},
+{id:'protest',t:'Protest uit de oude wijk',x:'Bewoners van de oude wijk komen naar de inspraakavond. Ze zijn bang voor hoogbouw langs hun straat en meer verkeer.',q:{p:'Hoe heet het verschijnsel dat mensen wel iets willen, maar niet in hun eigen buurt?',o:['het nimby-effect ("niet in mijn achtertuin")','gentrificatie','suburbanisatie','segregatie'],a:0},ld:5,
+ f:(g,x)=>{const ok=x.hbOud===0;g.mod.leef+=ok?.5:-1.5;return ok?'Langs de oude wijk heb je laagbouw of groen gepland. De bewoners zijn gerustgesteld. Leefbaarheid +0,5.':`Je hebt ${x.hbOud} vak(ken) hoogbouw direct langs de oude wijk. De bewoners stappen naar de rechter; de bouw loopt vertraging op. Leefbaarheid −1,5.`}},
+{id:'subsidie',t:'Het Rijk betaalt mee aan een station',x:'Het Rijk wil knooppuntontwikkeling en betaalt de helft van een nieuw station, als er veel woningen omheen komen.',q:{p:'Wat is het doel van knooppuntontwikkeling?',o:['veel wonen en werken dicht bij een ov-knooppunt, zodat meer mensen het ov gebruiken','meer parkeerplaatsen bij stations','bedrijven uit de stad weghalen','meer vrijstaande huizen langs het spoor'],a:0},ld:3,
+ f:(g,x)=>{g.par.stGeld=-3;return x.st?`Je station kost de gemeente nu de helft. ${nf(x.pOv,0)}% van je woningen ligt op loopafstand.`:'Je hebt (nog) geen station gepland. Een station mag alleen aan de spoorkant (de rechterkolom). Het kost nu de helft.'}},
+{id:'vergrijzing',t:'Vergrijzing',x:'Uit onderzoek blijkt dat er in de regio veel meer ouderen komen, die dicht bij zorg en winkels willen wonen.',q:{p:'Hoe heet een woning waarin je ook op hoge leeftijd kunt blijven wonen, bijvoorbeeld zonder trappen?',o:['een levensloopbestendige woning','een sociale huurwoning','een starterswoning','een eengezinswoning'],a:0},ld:2,
+ f:(g,x)=>{const ok=x.vz>=x.vzNodig&&(x.pMid+x.pSoc)>=40;g.mod.leef+=ok?1:-1;return ok?'Je wijk heeft genoeg voorzieningen en appartementen: ouderen kunnen er goed terecht. Leefbaarheid +1.':`Je wijk heeft ${x.vz<x.vzNodig?'te weinig voorzieningen ('+x.vz+' van de '+x.vzNodig+' nodige vakken)':'weinig appartementen'}. Ouderen moeten ver reizen voor zorg. Leefbaarheid −1.`}},
+{id:'veen',t:'Scheuren in de straat',x:'In het laaggelegen veengebied verzakken de eerste straten al tijdens de bouw.',q:{p:'Waardoor daalt de bodem in een veengebied als het grondwater wordt verlaagd?',o:['het veen droogt uit en oxideert','het veen wordt nat en zwelt op','het zand eronder spoelt weg','door het gewicht van de bomen'],a:0},ld:4,
+ f:(g,x)=>{g.mod.klim+=x.veen?-1:1;return x.veen?`Je bouwt op ${x.veen} vak(ken) veen. Ophogen en herstellen kost extra. Klimaat −1.`:'Je hebt het veen gebruikt voor water en groen. Het waterschap is blij. Klimaat +1.'}}];
+let G=null;
+const empty=()=>[...Array(ROWS)].map(()=>Array(COLS).fill(''));
+function newGame(){const seedStr=(S.code||'')+'wijk'+(S.code?'':Date.now());const R=rng(hash(seedStr));let pool=EV.slice();for(let i=pool.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ G={R,o:OPDR[Math.floor(R()*OPDR.length)],grid:empty(),sel:'eg',fase:1,phase:'intro',evs:pool.slice(0,3),par:{},mod:{klim:0,leef:0,ber:0,geld:0},st:{1:[0,0],2:[0,0],3:[0,0],4:[0,0],5:[0,0]},log:[],cur:null,msg:''}}
+const MIN=[0,20,40,55];
+const filled=()=>G.grid.flat().filter(x=>x).length;
+function kennis(){let a=0,b=0;Object.values(G.st).forEach(([x,y])=>{a+=x;b+=y});return b?Math.round(100*a/b)+'%':'–'}
+function actoren(x,o){const a=[];
+ a.push(['Gemeente',x.won<o.won*.8?`We hebben ${nf(o.won,0)} woningen nodig, dit plan heeft er ${nf(x.won,0)}.`:x.geld<0?`De grondexploitatie is negatief (${x.geld}). Waar komt het geld vandaan?`:'Dit plan kunnen we aan de gemeenteraad voorleggen.']);
+ a.push(['Woningcorporatie',x.pSoc<o.soc-2?`Maar ${nf(x.pSoc,0)}% sociale huur. Wij vragen ${o.soc}%.`:'Genoeg sociale huur. Daar kunnen we mee verder.']);
+ a.push(['Projectontwikkelaar',x.pKoop<30?'Met zo weinig koopwoningen verdienen wij niets aan deze wijk.':'Hier willen wij graag in investeren.']);
+ a.push(['Waterschap',x.pWa<8?`Maar ${nf(x.pWa,1)}% water. Wij adviseren minstens 8% waterberging.`:x.veen?`U bouwt op ${x.veen} vak(ken) veen: dat versnelt bodemdaling.`:'Water en bodem hebben een goede plek gekregen.']);
+ a.push(['Bewoners oude wijk',x.hbOud?'Wij willen geen torens langs onze straat!':'Fijn dat het langs onze kant laag en groen blijft.']);
+ if(o.st)a.push(['Rijk',x.st?`${nf(x.pOv,0)}% van de woningen ligt bij het station.`:'Wij verwachten een station in deze wijk.']);
+ return a}
+function vMap(){let s='<div class="map" role="grid" aria-label="Plankaart">';for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const k=G.grid[r][c],tr=terrein(r,c),t=k?T[k]:null;s+=`<button class="cell ${tr}" data-r="${r}" data-c="${c}" style="${t?'background:'+t.c+';color:#fff':''}" aria-label="vak rij ${r+1} kolom ${c+1}${tr==='uit'?', uiterwaard':tr==='veen'?', veengrond':''}${t?': '+t.n:': leeg'}">${t?t.k:tr==='uit'?'≈':tr==='veen'?'·':''}</button>`}
+ return`<div class="side t">rivier · de bovenste rij is uiterwaard</div><div class="mapwrap"><div class="side l">oude wijk</div>${s}</div><div class="side r">spoor</div></div><div class="side b">provinciale weg, aansluiting op de snelweg</div>`}
+function vGame(){if(!G)newGame();const g=G,o=g.o,x=calc(g.grid,g.par),ms=meters(x,o,g.mod);
+ const head=`<span class="tag">Opdracht van de gemeente: ${o.t}</span><h2>${g.phase==='eind'?'Eindoordeel':g.phase==='intro'?'De Nieuwe Wijk':(g.fase>3?'Je ontwerp bijwerken':'Bouwfase '+g.fase+' van 3')}</h2>`;
+ if(g.phase==='intro')return head+`<div class="card pop"><p>${o.x}</p><div class="hint">De gemeente vraagt: minstens <b>${nf(o.won,0)} woningen</b>, <b>${o.soc}% sociale huur</b> en <b>${o.mid}% middenhuur</b>, en minstens <b>${o.groen}% onverhard</b>${o.st?', met een <b>station</b>':''}${o.vz?', met <b>genoeg voorzieningen voor alle leeftijden</b>':''}. De grondexploitatie moet <b>sluitend</b> zijn.</div>
+ <ul><li>Elk vakje op de kaart is 1 hectare (100 m × 100 m). Kies een bouwsteen en klik op een vakje.</li><li>De bovenste rij is <b>uiterwaard</b>: daar mag alleen park of water. Linksonder ligt <b>veen</b>: bouwen kan, maar het kost extra en de bodem daalt.</li><li>Links ligt de oude wijk, rechts het spoor (een station kan alleen in de rechterkolom), onder de weg.</li><li>Je bouwt in drie fasen. Na elke fase gebeurt er iets: beantwoord eerst de vraag. Daarna mag je je plan aanpassen.</li><li>Er is geen perfecte wijk. Je kunt niet alle actoren tevreden maken: kies en onderbouw.</li></ul><button class="btn o" id="go">Begin met fase 1</button></div>`;
+ if(g.phase==='event'){const e=g.cur;return head+`<div class="event pop"><span class="tag">Nieuws na fase ${g.fase}</span><h3>${e.e.t}</h3><p>${e.e.x}</p>${e.answered?`<div class="fb ${e.ok?'':'f'}"><b>${e.ok?'Goed!':'Niet goed.'}</b> Het juiste antwoord is: ${e.e.q.o[e.e.q.a]}.</div><div class="fb n"><b>Gevolg voor jouw wijk:</b> ${e.res}</div><div style="margin-top:14px"><button class="btn o" id="toN">${g.fase>=3?'Naar het eindoordeel':'Naar fase '+(g.fase+1)}</button></div>`:evQ(e.e.q)}</div>`}
+ if(g.phase==='eind')return head+vEind(x,ms);
+ const kpis=`<div class="kpis">${ms.map(([n,v])=>`<div class="kpi ${v<4?'bad':v>=8?'ok':''}"><small>${n}</small><b>${nf(v,1)}</b></div>`).join('')}</div>`;
+ return head+kpis+`<div class="grid2 pop" style="align-items:start;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)"><div class="card"><div class="pal">${Object.entries(T).map(([k,t])=>`<button data-t="${k}" class="${g.sel===k?'on':''}"><span class="sw" style="background:${t.c}"></span>${t.n}${t.w?` · ${t.w}/ha`:''}</button>`).join('')}<button data-t="" class="${g.sel===''?'on':''}"><span class="sw" style="background:transparent;border:2px dashed var(--line)"></span>Gum (leeg = weiland)</button></div>
+ ${vMap()}<p id="mmsg" class="small" style="min-height:1.4em;font-weight:700;color:var(--bad)">${g.msg||''}</p>
+ <div class="row"><span class="small muted">${filled()} vakken ingericht${g.fase<=3?` · na fase ${g.fase} minstens ${MIN[g.fase]}`:''}</span><button class="btn o" id="fase" ${g.fase<=3&&filled()<MIN[g.fase]?'disabled':''}>${g.fase>3?'Naar het eindoordeel':'Fase '+g.fase+' afronden'}</button></div></div>
+ <div><div class="card"><h3>Kengetallen</h3><div class="scroll"><table class="bron"><tr><td>woningen</td><td class="r">${nf(x.won,0)} <span class="muted">/ ${nf(o.won,0)}</span></td></tr><tr><td>sociale huur · middenhuur · koop</td><td class="r">${nf(x.pSoc,0)}% · ${nf(x.pMid,0)}% · ${nf(x.pKoop,0)}%</td></tr><tr><td>onverhard</td><td class="r">${nf(x.pOnv,0)}% <span class="muted">/ ${o.groen}%</span></td></tr><tr><td>water</td><td class="r">${nf(x.pWa,1)}%</td></tr><tr><td>voorzieningen</td><td class="r">${x.vz} <span class="muted">/ ${x.vzNodig} nodig</span></td></tr><tr><td>woningen ≤ 500 m van station</td><td class="r">${x.st?nf(x.pOv,0)+'%':'geen station'}</td></tr><tr class="sum"><td>grondexploitatie</td><td class="r">${x.geld>0?'+':''}${nf(x.geld,1)}</td></tr></table></div></div>
+ <div class="card" style="margin-top:12px"><h3>Wat zeggen de actoren?</h3>${actoren(x,o).map(([a,t])=>`<p class="small" style="margin:6px 0"><b>${a}:</b> ${t}</p>`).join('')}</div>${g.log.length?`<div class="card" style="margin-top:12px"><h3>Eerder nieuws</h3>${g.log.map(l=>`<p class="small" style="margin:6px 0"><b>${l.t}:</b> ${l.res}</p>`).join('')}</div>`:''}</div></div>`}
+function vEind(x,ms){const avg=ms.reduce((a,m)=>a+m[1],0)/ms.length;const lo=ms.reduce((a,m)=>m[1]<a[1]?m:a,ms[0]),hi=ms.reduce((a,m)=>m[1]>a[1]?m:a,ms[0]);
+ return`<div class="grid2 pop" style="align-items:start"><div class="card"><p class="big">${nf(avg,1)} / 10</p><p>gemiddelde score over zes punten. Vakkennis: <b>${kennis()}</b>.</p><div class="scroll"><table class="bron">${ms.map(([n,v])=>`<tr><td>${n}</td><td class="r">${nf(v,1)}</td><td class="stars">${'★'.repeat(Math.round(v/2))}${'☆'.repeat(5-Math.round(v/2))}</td></tr>`).join('')}</table></div>
+ <p>Je wijk scoort het best op <b>${hi[0].toLowerCase()}</b> en het slechtst op <b>${lo[0].toLowerCase()}</b>.</p></div><div class="card">${vMap()}</div></div>
+ <div class="card" style="margin-top:14px"><h3>Onderbouw je ontwerp</h3><p>Schrijf voor de gemeenteraad: <b>geef</b> de belangrijkste keuze in jouw ontwerp en <b>leg uit</b> welke actor daar blij mee is en welke actor niet. <b>Geef</b> ook aan bij welke kant van duurzame ontwikkeling (people, planet, profit) jouw keuze vooral past.</p><textarea id="refl" aria-label="Onderbouwing"></textarea>
+ <div class="row" style="margin-top:12px"><button class="btn o" id="copy">Kopieer mijn resultaat</button><button class="btn ghost" id="edit">Terug naar de kaart</button><button class="btn ghost" id="again">Nieuwe opdracht</button><span id="cmsg" class="small"></span></div></div>`}
+function bindGame(){const g=G;
+ if(g.phase==='intro'){$('#go').onclick=()=>{g.phase='bouw';route()};return}
+ if(g.phase==='event'){const e=g.cur;if(!e.answered)bindEvQ(e.e.q,ok=>{e.answered=true;e.ok=ok;const s=g.st[e.e.ld];s[1]++;if(ok)s[0]++;
+   if(ok&&e.e.id==='bui')g.mod.klim+=.5;if(ok&&e.e.id==='hitte')g.mod.leef+=.5;
+   e.res=e.e.f(g,calc(g.grid,g.par));g.log.push({t:e.e.t,res:e.res});route()});else $('#toN').onclick=()=>{if(g.fase>=3){g.phase='eind'}else{g.fase++;g.phase='bouw'}route();window.scrollTo({top:0})};return}
+ if(g.phase==='eind'){$('#again').onclick=()=>{newGame();route()};$('#edit').onclick=()=>{g.phase='bouw';g.fase=4;route()};
+  $('#copy').onclick=()=>{const x=calc(g.grid,g.par),ms=meters(x,g.o,g.mod);copyTxt(`De Nieuwe Wijk – opdracht: ${g.o.t}${S.code?' · klascode '+S.code:''}\n${ms.map(([n,v])=>n+': '+nf(v,1)).join('\n')}\nWoningen: ${x.won} (sociaal ${nf(x.pSoc,0)}%, midden ${nf(x.pMid,0)}%, koop ${nf(x.pKoop,0)}%)\nVakkennis: ${kennis()}\nOnderbouwing: ${$('#refl').value}`)};return}
+ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{g.sel=b.dataset.t;g.msg='';route()});
+ document.querySelectorAll('.map [data-r]').forEach(b=>b.onclick=()=>{const r=+b.dataset.r,c=+b.dataset.c,k=g.sel,tr=terrein(r,c);g.msg='';
+  if(k&&tr==='uit'&&k!=='pk'&&k!=='wa'){g.msg='In de uiterwaard mag alleen park of water: de rivier heeft deze ruimte nodig bij hoogwater.';route();return}
+  if(k==='st'&&c!==COLS-1){g.msg='Een station kan alleen langs het spoor: in de rechterkolom.';route();return}
+  if(k==='st'&&g.grid.flat().includes('st')&&g.grid[r][c]!=='st'){g.msg='Er past maar één station in de wijk. Gum het andere eerst uit.';route();return}
+  g.grid[r][c]=k;route();const nb=document.querySelector(`.map [data-r="${r}"][data-c="${c}"]`);if(nb)nb.focus()});
+ const f=$('#fase');if(f)f.onclick=()=>{if(g.fase>3){g.phase='eind';route();return}g.cur={e:g.evs[g.fase-1],answered:false};g.phase='event';route();window.scrollTo({top:0})}}
+
+/* ---------- level-engine (gedeeld door alle KlasTools) ---------- */
+const slider=(id,l,min,max,st,v)=>`<div class="sl"><label for="${id}">${l}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${st}" value="${v}"><output id="${id}o"></output></div>`;
+const val=id=>+document.getElementById(id).value;const setO=(id,t)=>{document.getElementById(id+'o').textContent=t};
+let P=store.get(CFG.pre+'-prog',{});const saveP=()=>store.set(CFG.pre+'-prog',P);
+function lvScore(n){const lv=L[n-1],p=P[n]||{};let t=0,s=0,done=0,tot=0;lv.steps.forEach((st,i)=>{if(st.t==='q'){tot++;if(p[i]!=null)done++;if(st.k==='o'){t++;s+=(p[i]?.s||0)}}});return{t,s,done,tot}}
+const locked=n=>S.drempel&&n>1&&(()=>{const x=lvScore(n-1);return x.s<x.t*2/3})();
+function renderNav(route){$('#nav').innerHTML=[`<a href="#start" class="${route==='start'?'on':''}">Start</a>`,...L.map(l=>{const x=lvScore(l.n);return`<a href="#level-${l.n}" class="lv ${route==='level-'+l.n?'on':''} ${x.done===x.tot?'done':''} ${locked(l.n)?'lock':''}" aria-label="Level ${l.n}" title="${l.titel}">${l.n}</a>`}),...CFG.games.map(g=>`<a href="#${g.h}" class="${route===g.h?'on':''}">${g.lab}</a>`)].join('')}
+let cur={lv:1,i:0};
+const levelCards=()=>`<div class="levels">${L.map(l=>{const x=lvScore(l.n);return`<a class="lvcard" href="#level-${l.n}"><span class="num">${l.n}</span><b>${l.titel}</b><span class="small muted">${l.doel}</span>${locked(l.n)?'<div class="lock">Eerst level '+(l.n-1)+' afronden</div>':''}<div class="bar"><i style="width:${x.tot?100*x.done/x.tot:0}%"></i></div></a>`}).join('')}</div>`;
+const progTxt=()=>{const tot=L.reduce((a,l)=>a+lvScore(l.n).done,0),all=L.reduce((a,l)=>a+lvScore(l.n).tot,0);return`Je hebt ${tot} van de ${all} vragen gemaakt. Je voortgang blijft alleen op deze laptop bewaard.`};
+function vLevel(n){const lv=L[n-1];if(locked(n))return`<div class="card"><h2>Level ${n} is nog op slot</h2><p>Je docent heeft een drempel ingesteld: maak eerst minstens twee derde van de oefenvragen van level ${n-1} goed.</p><a class="btn o" href="#level-${n-1}">Naar level ${n-1}</a></div>`;
+ if(cur.lv!==n)cur={lv:n,i:0};const p=P[n]||{},N=lv.steps.length;
+ const dots=lv.steps.map((st,i)=>{const r=p[i];const c=st.t==='q'&&r?(r.s>=1?'g':r.s>0?'':'f'):'';return`<button data-go="${i}" class="${i===cur.i?'cur':''} ${c}" aria-label="Stap ${i+1}">${i+1}</button>`}).join('')+`<button data-go="${N}" class="${cur.i===N?'cur':''}" aria-label="Afronding">✓</button>`;
+ return`<div class="pop"><span class="tag">Level ${n}</span><h2>${lv.titel}</h2><p class="muted" style="margin:0"><b>Leerdoel:</b> ${lv.doel}</p><div class="steps">${dots}</div><div class="card">${cur.i<N?vStep(lv,cur.i):vDone(n)}</div>
+ <div class="nav2"><button class="btn ghost" id="prev" ${cur.i===0?'disabled':''}>Vorige</button>${cur.i<N?'<button class="btn o" id="next">Volgende</button>':(n<L.length?`<a class="btn o" href="#level-${n+1}">Naar level ${n+1}</a>`:`<a class="btn o" href="#${CFG.games[0].h}">Naar het spel</a>`)}</div></div>`}
+const lab={uitleg:'Uitleg',voorbeeld:'Voorbeeld',verken:'Verkennen',r:'Redeneervraag',o:'Oefenvraag'};
+function vStep(lv,i){const st=lv.steps[i];if(st.t==='uitleg'||st.t==='voorbeeld')return`<span class="tag">${lab[st.t]}</span><h3>${st.h}</h3>${st.b}`;
+ if(st.t==='verken')return`<span class="tag">Verkennen</span><h3>${st.h||'Probeer het uit'}</h3><p class="muted">${st.x||'Verander de instellingen en controleer je antwoorden op de redeneervragen.'}</p><div id="widget"></div>`;
+ const q=st.q;return`<span class="tag ${st.ex?'ex':''}">${lab[st.k]}${st.ex?' · extra':''}</span><div>${q.p}</div><div>${vQ(q)}</div><div id="fb"></div>`}
+function vQ(q){if(q.type==='mc')return`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-o="${j}">${o}</button>`).join('')}</div>`;
+ if(q.type==='num')return`<div class="row" style="margin-top:12px">${q.pre?`<b>${q.pre}</b>`:''}<input id="ans" type="text" inputmode="decimal" style="max-width:160px" aria-label="Antwoord">${q.post?`<span class="muted">${q.post}</span>`:''}<button class="btn" id="chk">Controleer</button></div>`;
+ if(q.type==='gap')return`<p style="line-height:2.6">${q.txt.replace(/\{(\d)\}/g,(m,d)=>`<b>(${+d+1})</b> <select data-g="${d}" aria-label="Keuze ${+d+1}"><option value="">kies…</option>${q.g[d].o.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select>`)}</p><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='sort')return`<div class="sorts">${q.items.map((it,j)=>`<div class="sortrow"><span>${it[0]}</span><select data-s="${j}" aria-label="Indeling ${j+1}"><option value="">kies…</option>${q.cats.map((c,k)=>`<option value="${k}">${c}</option>`).join('')}</select></div>`).join('')}</div><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='order')return`<div style="display:grid;gap:8px;margin:12px 0"><div class="row"><span class="formula" style="margin:0">${q.start}</span></div>${q.a.map((_,j)=>`<div class="row"><b>→</b><select data-r="${j}" aria-label="Plek ${j+1}"><option value="">kies…</option>${q.i.map((it,k)=>`<option value="${k}">${it}</option>`).join('')}</select></div>`).join('')}<div class="row"><b>→</b><span class="formula" style="margin:0">${q.end}</span></div></div><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='self')return`<textarea id="ans" placeholder="Schrijf hier je antwoord" aria-label="Jouw antwoord"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="show">Bekijk het nakijkmodel</button></div>`}
+function vDone(n){const x=lvScore(n),ok=x.s>=x.t*2/3;return`<span class="tag">Afronding</span><h3>Level ${n} klaar?</h3><p class="big">${nf(x.s,x.s%1?1:0)} van ${x.t}</p><p>oefenvragen goed.</p><div class="fb ${ok?'':'n'}">${ok?'Goed gedaan! Ga door naar het volgende level.':`Advies: maak eerst minstens ${Math.ceil(x.t*2/3)} van de ${x.t} oefenvragen goed. Kijk nog eens naar de uitleg en de voorbeelden.`}</div><p class="small muted" style="margin-top:14px">Je kunt elke vraag opnieuw maken door op het nummer te klikken.</p>`}
+function rec(n,i,s){(P[n]=P[n]||{})[i]={s};saveP();renderNav('level-'+n);const b=document.querySelector(`.steps [data-go="${i}"]`);if(b){b.classList.remove('g','f');if(s>=1)b.classList.add('g');else if(s<=0)b.classList.add('f')}}
+function fb(ok,html,cls){$('#fb').innerHTML=`<div class="fb ${cls||(ok?'':'f')} pop"><b>${ok?'Goed!':'Niet goed.'}</b> ${html||''}</div>`}
+function bindLevel(n){const lv=L[n-1];if(!lv||locked(n))return;document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{cur.i=+b.dataset.go;route()});
+ const pv=$('#prev');if(pv)pv.onclick=()=>{cur.i--;route()};const nx=$('#next');if(nx)nx.onclick=()=>{cur.i++;route();window.scrollTo({top:0})};
+ if(cur.i>=lv.steps.length)return;const st=lv.steps[cur.i];if(st.t==='verken'){W[st.w]($('#widget'));return}if(st.t!=='q')return;const q=st.q,i=cur.i;
+ if(q.type==='mc')document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.o===q.a;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.o===q.a)x.classList.add('g')});if(!ok)b.classList.add('f');fb(ok,q.fb);rec(n,i,ok?1:0)});
+ if(q.type==='num'){const go=()=>{const v=parseNum($('#ans').value);if(isNaN(v)){$('#fb').innerHTML='<div class="fb n">Vul een getal in.</div>';return}const ok=Math.abs(v-q.a)<=(q.tol??.005);$('#chk').disabled=true;$('#ans').disabled=true;fb(ok,(ok?'':`Het juiste antwoord is <b>${q.pre||''}${nf(q.a,Number.isInteger(q.a)?0:String(q.a).split('.')[1].length)}</b>${q.post?' '+q.post:''}.`)+q.fb);rec(n,i,ok?1:0)};$('#chk').onclick=go;$('#ans').onkeydown=e=>{if(e.key==='Enter')go()}}
+ if(q.type==='gap')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-g]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Kies bij elk vakje een woord.</div>';return}let g=0;sel.forEach(s=>{const ok=+s.value===q.g[+s.dataset.g].a;if(ok)g++;s.style.borderColor=ok?'var(--ok)':'var(--bad)';s.disabled=true});const ok=g===sel.length;$('#chk').disabled=true;fb(ok,q.fb);rec(n,i,ok?1:0)};
+ if(q.type==='sort')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-s]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Deel elk onderdeel in.</div>';return}let g=0;sel.forEach(s=>{const ok=+s.value===q.items[+s.dataset.s][1];if(ok)g++;s.style.borderColor=ok?'var(--ok)':'var(--bad)';s.disabled=true});const ok=g===sel.length,sc=ok?1:g>=sel.length-1&&sel.length>3?.5:0;$('#chk').disabled=true;fb(ok,(ok?'':`${g} van de ${sel.length} goed. `)+q.fb,ok?'':sc?'n':'f');rec(n,i,sc)};
+ if(q.type==='order')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-r]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Kies voor elke plek een schakel.</div>';return}const ok=sel.every((s,j)=>+s.value===q.a[j]);sel.forEach((s,j)=>{s.disabled=true;s.style.borderColor=+s.value===q.a[j]?'var(--ok)':'var(--bad)'});$('#chk').disabled=true;fb(ok,q.fb);rec(n,i,ok?1:0)};
+ if(q.type==='self')$('#show').onclick=()=>{$('#show').disabled=true;$('#fb').innerHTML=`<div class="fb n pop"><b>Nakijkmodel</b><div>${q.m}</div><p style="margin:10px 0 6px"><b>Vergelijk met jouw antwoord. Hoeveel punten zou je jezelf geven?</b></p><div class="row"><button class="btn" data-sc="1">Alles goed</button><button class="btn ghost" data-sc=".5">Deels goed</button><button class="btn ghost" data-sc="0">Niet goed</button></div></div>`;
+  document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{rec(n,i,+b.dataset.sc);document.querySelectorAll('[data-sc]').forEach(x=>x.disabled=true);b.classList.remove('ghost');b.classList.add('o')})}}
+/* gebeurtenisvraag (spel) */
+function evQ(q){return`<p><b>${q.p}</b></p>${q.type==='num'?`<div class="row"><input id="eans" type="text" inputmode="decimal" style="max-width:150px" aria-label="Antwoord"><span>${q.post||''}</span><button class="btn o" id="echk">Controleer</button></div>`:`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-e="${j}">${o}</button>`).join('')}</div>`}`}
+function bindEvQ(q,done){document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>done(+b.dataset.e===q.a));if($('#echk'))$('#echk').onclick=()=>{const v=parseNum($('#eans').value);if(isNaN(v))return;done(Math.abs(v-q.a)<=(q.tol||.005))}}
+async function copyTxt(t){try{await navigator.clipboard.writeText(t);$('#cmsg').textContent='Gekopieerd!'}catch(e){$('#cmsg').textContent='Kopiëren lukt hier niet; maak een screenshot.'}}
+/* ---------- router ---------- */
+function route(){const h=(location.hash||'#start').slice(1),app=$('#app');let r=h;const m=h.match(/^level-(\d)$/);
+ if(m&&+m[1]>=1&&+m[1]<=L.length){const n=+m[1];app.innerHTML=vLevel(n);bindLevel(n)}
+ else if(CFG.games.some(g=>g.h===h)){const o=CFG.game(h);app.innerHTML=o.html;o.bind&&o.bind()}
+ else{r='start';app.innerHTML=CFG.vStart();CFG.bindStart()}renderNav(r)}
+window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0})});
+
+route();
+}
+</script>
+</body>
+</html>

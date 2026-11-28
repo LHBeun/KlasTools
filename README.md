@@ -11,6 +11,9 @@ Online: https://lhbeun.github.io/KlasTools/
 - `science/index.html`: overzicht van de sciencetools
 - `science/zuivelfabriek.html`, `science/kwekerij.html`: fabrieksspellen voor klas 2 (docentenhandleidingen: science/*-docent.html, versleuteld)
 
+- `aardrijkskunde/de-nieuwe-wijk.html`: De Nieuwe Wijk, inrichting van een wijk (havo 4–5, domein E); handleiding `de-nieuwe-wijk-docent.html` (versleuteld)
+- `maatschappijleer/een-land-kiest.html`: Een land kiest, verkiezingen en staatsvormen in een fictief land (4 havo/vwo, domein C); handleiding `een-land-kiest-docent.html` (versleuteld)
+
 ## Docentmateriaal versleutelen
 De docentenhandleidingen staan versleuteld in de repo. De onversleutelde versies staan in `docent-bron/` (zelfde mappenstructuur). Die map staat in `.gitignore` en komt **nooit** in de repo; bewaar hem lokaal.
 
