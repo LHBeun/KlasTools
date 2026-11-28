@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Fall – Duits</title>
+<style>
+/* VOICE: spannend en precies, zoals een Kommissar die elk woord van een getuige weegt
+   IDEA: een hotelzaak waarin de naamvallen verraden wie wat deed
+   PICTURE: getuigenverklaringen als kaarten, een vergrootglas boven der/den/dem/des
+   COLOUR and TYPE: nachtblauw, goud accent; systeemlettertypes (offline)
+   LAYOUT: kopband, één kaart per stap; in het spel één verklaring per kaart */
+:root{color-scheme:light dark;--fh:ui-rounded,"SF Pro Rounded","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--fb:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+--bg:light-dark(#f6f4ef,#12161d);--card:light-dark(#fff,#1b212b);--ink:light-dark(#18202b,#eef1f4);--soft:light-dark(#5a6372,#a7b0bc);--line:light-dark(#e2ddd3,#2f3845);
+--ok:light-dark(#1f8a5b,#4fcf93);--ok2:light-dark(#dff4ea,#1c3329);--bad:#d9483b;--bad2:light-dark(#fbe3e0,#3b2220);--blue:#22304a;--or:#d4a62a;--or2:light-dark(#f8efd4,#3a321c);--sky:light-dark(#e6eaf2,#1e2533)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);line-height:1.1;text-wrap:balance;margin:0 0 .4em}h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+header{background:var(--blue);color:#fff;padding:10px max(4vw,14px);border-bottom:5px solid var(--or)}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1240px;margin:auto}
+.logo{font:700 23px var(--fh);color:#fff;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:9px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover{background:#ffffff22}nav a.on{background:#fff;color:var(--blue)}
+nav .lv{width:40px;justify-content:center;padding:0;background:#ffffff1a}nav .lv.done{background:var(--or);color:#fff}nav .lv.lock{opacity:.45}nav .lv.v6{outline:2px dashed #ffffff55;outline-offset:-2px}
+main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(4vw,14px) 80px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.btn{font:700 16px var(--fb);border:0;border-radius:12px;padding:12px 20px;min-height:46px;cursor:pointer;background:var(--blue);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.btn.o{background:var(--or);color:#fff}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.opt:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.muted{color:var(--soft)}.small{font-size:14px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:20px}
+.lvcard{display:block;text-decoration:none;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+.lvcard:hover{border-color:var(--or)}.lvcard b{font:700 19px var(--fh);display:block}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;font:700 17px var(--fh);margin-bottom:6px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--ok)}
+.steps{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0 18px}
+.steps button{width:30px;height:30px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--soft);font:700 12px var(--fb);cursor:pointer;padding:0}
+.steps button.cur{border-color:var(--ink);color:var(--ink)}.steps button.g{background:var(--ok2);border-color:var(--ok);color:var(--ok)}.steps button.f{background:var(--bad2);border-color:var(--bad);color:var(--bad)}
+.tag{display:inline-block;font-weight:700;font-size:13px;padding:3px 11px;border-radius:999px;background:var(--sky);margin-bottom:10px}.tag.ex{background:var(--or2)}
+.calc{background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:12px 16px;margin:12px 0;font-variant-numeric:tabular-nums}.calc div{padding:3px 0}
+.formula{font-weight:700;background:var(--sky);border-radius:10px;padding:9px 14px;margin:8px 0;display:inline-block}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.92em;line-height:1.25}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px 1px}.frac>span:last-child{padding:1px 4px 0}
+.bron{border-collapse:collapse;margin:10px 0;min-width:240px}.bron caption{text-align:left;font-weight:700;padding-bottom:6px}
+.bron td,.bron th{border:1px solid var(--line);padding:6px 12px;text-align:left}.bron .r{text-align:right;white-space:nowrap}.bron tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+.opts{display:grid;gap:8px;margin:14px 0}
+.opt{text-align:left;font:600 16px var(--fb);padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:46px}
+.opt:hover:not(:disabled){border-color:var(--or)}.opt.g{border-color:var(--ok);background:var(--ok2)}.opt.f{border-color:var(--bad);background:var(--bad2)}.opt:disabled{cursor:default}
+input[type=text],select,textarea{font:600 16px var(--fb);padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+textarea{width:100%;min-height:90px;resize:vertical}
+.fb{margin-top:14px;padding:12px 16px;border-radius:12px;border-left:6px solid var(--ok);background:var(--ok2)}.fb.f{border-color:var(--bad);background:var(--bad2)}.fb.n{border-color:var(--or);background:var(--or2)}
+.cv{font-size:15px;border-left:3px solid var(--soft);padding-left:12px;margin:8px 0}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.sl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 96px;gap:12px;align-items:center;margin:8px 0}.sl output{font-weight:700;text-align:right;white-space:nowrap}
+@media(max-width:560px){.sl{grid-template-columns:minmax(0,1fr) 86px}.sl input{grid-column:1/-1;grid-row:2}}
+input[type=range]{width:100%;accent-color:var(--or);height:30px}
+.gr{width:100%;height:auto;display:block;max-width:560px}.gr text{font:12px var(--fb);fill:currentColor}
+.big{font:700 clamp(30px,4vw,44px) var(--fh);white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0 18px}
+.kpi{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px}.kpi small{display:block;color:var(--soft);font-weight:700}.kpi b{font:700 22px var(--fh);white-space:nowrap}
+.kpi.bad b{color:var(--bad)}.kpi.ok b{color:var(--ok)}
+.event{background:var(--blue);color:#fff;border-radius:20px;padding:clamp(18px,3vw,30px)}
+.event .tag{background:var(--or);color:#fff}.event .opt{background:#ffffff12;color:#fff;border-color:#ffffff30}.event .opt.g{background:#1f8a5b66;border-color:#4fcf93}.event .opt.f{background:#d9483b66;border-color:#ff8a7d}.event .fb{color:var(--ink)}
+.choice{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}.choice label{font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{font:700 15px var(--fb);padding:9px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:42px}.seg button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.hint{background:var(--or2);border-radius:12px;padding:10px 14px;margin:8px 0;font-weight:600}
+.stars{color:var(--or);letter-spacing:2px;white-space:nowrap}.lock{font-size:13px;font-weight:700;color:var(--bad)}
+.raming{background:var(--sky);border-radius:14px;padding:12px 16px;margin-top:12px}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .3s ease}@keyframes pop{from{transform:translateY(6px);opacity:0}}}
+@media(max-width:600px){table{font-size:13px}}
+.event .btn:not(.o){background:#fff;color:var(--blue);border:2px solid #fff}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.sorts{display:grid;gap:8px;margin:12px 0}.sortrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:8px 12px}
+@media(max-width:620px){.sortrow{grid-template-columns:minmax(0,1fr)}}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;margin:10px 0}.chk{background:var(--bg);border-radius:10px;padding:8px 12px;font-weight:600;cursor:pointer}
+.seg button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.big2{font:500 clamp(18px,2vw,22px)/1.5 var(--fb);margin:8px 0 12px}
+</style>
+</head>
+<body>
+<header><div class="top"><a class="logo" href="#start">Der Fall</a><nav id="nav"></nav></div></header>
+<main id="app"></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const nf=(n,d)=>new Intl.NumberFormat('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
+const r2=n=>Math.round(n*100)/100;
+const p1=n=>(n<0?'−':'')+nf(Math.abs(n),1);
+const F=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parseNum(s){s=String(s).replace(/[€%\s]/g,'').replace('−','-');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return Number(s)}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const MC3=['stijgt','daalt','blijft gelijk'],MC3m=['stijgen','dalen','blijven gelijk'];
+const tbl=(cap,rows)=>`<div class="scroll"><table class="bron"><caption>${cap}</caption>${rows.map(r=>`<tr${r[2]?' class="sum"':''}><td>${r[0]}</td><td class="r">${r[1]}</td></tr>`).join('')}</table></div>`;
+const cv=items=>`<div class="cv"><b>Een juiste uitleg bevat:</b><br>${items.map(i=>'• '+i+' (1)').join('<br>')}</div>`;
+function graph(o){const W=340,H=240,L=46,R=14,T=14,B=38;const X=x=>L+(W-L-R)*(x-o.x[0])/(o.x[1]-o.x[0]),Y=y=>H-B-(H-T-B)*(y-o.y[0])/(o.y[1]-o.y[0]);
+ let s=`<svg class="gr" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria||'grafiek'}"><path d="M${L} ${T}V${H-B}H${W-R}" stroke="currentColor" opacity=".5" fill="none"/>`;
+ s+=`<text x="${W-R}" y="${H-8}" text-anchor="end">${o.xl}</text><text x="8" y="${T+4}">${o.yl}</text>`;
+ (o.ticks||[]).forEach(t=>{if(t.ax==='x')s+=`<text x="${X(t.v)}" y="${H-B+15}" text-anchor="middle" opacity=".75">${t.l}</text><path d="M${X(t.v)} ${H-B}v4" stroke="currentColor" opacity=".5"/>`;else s+=`<text x="${L-6}" y="${Y(t.v)+4}" text-anchor="end" opacity=".75">${t.l}</text><path d="M${L} ${Y(t.v)}h-4" stroke="currentColor" opacity=".5"/>`});
+ (o.lines||[]).forEach(l=>{const d=l.p.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('');s+=`<path d="${d}" stroke="${l.c}" stroke-width="${l.w||3}" fill="none" ${l.dash?'stroke-dasharray="5 5"':''} opacity="${l.op||1}"/>`;if(l.lab){const q=l.p[l.p.length-1];s+=`<text x="${Math.min(X(q[0])+4,W-30)}" y="${Math.max(Y(q[1])-6,T+10)}" fill="${l.c}" style="fill:${l.c};font-weight:700">${l.lab}</text>`}});
+ (o.pts||[]).forEach(q=>{s+=`<path d="M${X(q[0])} ${Y(q[1])}V${H-B}M${X(q[0])} ${Y(q[1])}H${L}" stroke="currentColor" stroke-dasharray="3 4" opacity=".45"/><circle cx="${X(q[0])}" cy="${Y(q[1])}" r="6" fill="#e8762c" stroke="#fff" stroke-width="2"/>`;if(q[2])s+=`<text x="${X(q[0])+9}" y="${Y(q[1])+16}" style="font-weight:700">${q[2]}</text>`});
+ return s+(o.extra?o.extra(X,Y):'')+'</svg>'}
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+
+/* ================= Der Fall – naamvallen (Duits) ================= */
+const CFG={pre:'df',games:[{h:'spel',lab:'Der Fall'}],vStart:()=>vStart(),bindStart:()=>bindStart(),game:h=>({html:vGame(),bind:bindGame})};
+let S=Object.assign({code:'',drempel:false},store.get('df-set',{}));
+function parseCode(c){const m=String(c).trim().toUpperCase().match(/^([A-Z0-9]{1,10})-N(D?)$/);if(!m)return null;return{code:m[0],drempel:!!m[2]}}
+const box=(t,b)=>`<div class="calc"><div><b>${t}</b></div>${b}</div>`;
+const tab=(kop,rows)=>`<div class="scroll"><table class="bron"><tr>${kop.map(k=>`<th>${k}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join('')}</tr>`).join('')}</table></div>`;
+const de=t=>`<i lang="de">${t}</i>`;
+const L=[
+{n:1,titel:'Nominativ en Akkusativ',doel:'Je kunt het onderwerp (Nominativ) en het lijdend voorwerp (Akkusativ) herkennen en het juiste lidwoord kiezen.',steps:[
+ {t:'uitleg',h:'Wie doet iets, en met wie of wat?',b:`<p>In het Duits verandert het lidwoord met de <b>functie</b> van het woord in de zin. Dat heet de <b>naamval</b> (der Fall, der Kasus).</p><ul><li><b>Nominativ</b>: het <b>onderwerp</b>. Vraag: ${de('Wer oder was?')} (wie of wat doet iets?)</li><li><b>Akkusativ</b>: het <b>lijdend voorwerp</b>. Vraag: ${de('Wen oder was?')} (wie of wat ondergaat het?)</li></ul>${tab(['','mannelijk','vrouwelijk','onzijdig','meervoud'],[['Nominativ','der / ein','die / eine','das / ein','die / –'],['Akkusativ','<b>den / einen</b>','die / eine','das / ein','die / –']])}<p>Alleen bij <b>mannelijke</b> woorden verandert er iets: ${de('der')} wordt ${de('den')}, ${de('ein')} wordt ${de('einen')}.</p>`},
+ {t:'uitleg',h:'De naamval verraadt wie wat doet',b:`<p>In het Duits mag het lijdend voorwerp vooraan staan. Je ziet dan aan het lidwoord wie wat doet:</p><p>${de('<b>Der</b> Hund beißt <b>den</b> Briefträger.')} → de hond bijt de postbode.<br>${de('<b>Den</b> Hund beißt <b>der</b> Briefträger.')} → de postbode bijt de hond!</p><p>Kijk dus niet naar de volgorde, maar naar het lidwoord.</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: naamvallen bepalen',b:`<p>${de('Morgen besucht mein Onkel einen Freund in Berlin.')}</p>${box('Stappen',`<div>1 werkwoord: besucht. Wer besucht? → mein Onkel: <b>Nominativ</b></div><div>2 Wen besucht er? → einen Freund: <b>Akkusativ</b> (mannelijk: ein → einen)</div>`)}`},
+ {t:'q',k:'r',q:{type:'mc',p:`${de('Den Bus sieht die Lehrerin nicht.')} Wat betekent deze zin?`,o:['De lerares ziet de bus niet.','De bus ziet de lerares niet.','De lerares wordt niet gezien.'],a:0,fb:'Den Bus is Akkusativ: de bus wordt (niet) gezien.'}},
+ {t:'q',k:'r',q:{type:'mc',p:`Bij welk geslacht zie je verschil tussen Nominativ en Akkusativ?`,o:['alleen mannelijk','alleen vrouwelijk','alleen onzijdig','bij alle drie'],a:0,fb:'der → den, ein → einen. Bij die en das blijft het gelijk.'}},
+ {t:'q',k:'o',q:{type:'gap',txt:`${de('Ich kaufe {0} Pullover. {1} Hund bellt. Siehst du {2} Auto? Wir besuchen {3} Tante.')}`,g:[{o:['einen','ein','einem'],a:0},{o:['Der','Den','Dem'],a:0},{o:['das','den','dem'],a:0},{o:['unsere','unseren','unserem'],a:0}],fb:'einen Pullover (m, Akk) · der Hund (Nom) · das Auto (o, Akk) · unsere Tante (v, Akk).'}},
+ {t:'q',k:'o',q:{type:'sort',p:'In welke naamval staat het vetgedrukte deel?',cats:['Nominativ','Akkusativ'],items:[[`${de('<b>Der Ball</b> ist rot.')}`,0],[`${de('Ich suche <b>den Schlüssel</b>.')}`,1],[`${de('<b>Den Film</b> finde ich langweilig.')}`,1],[`${de('Heute kommt <b>mein Vater</b>.')}`,0],[`${de('Sie hat <b>einen Bruder</b>.')}`,1],[`${de('<b>Ein Mann</b> fragt nach dem Weg.')}`,0]],fb:'Zoek steeds eerst het werkwoord en vraag: wer? (Nominativ) of wen? (Akkusativ).'}},
+ {t:'q',k:'o',q:{type:'mc',p:`${de('Den Lehrer fragt der Schüler.')} Wie stelt de vraag?`,o:['de leerling','de leraar','dat is niet te zeggen'],a:0,fb:'Der Schüler is Nominativ, dus het onderwerp.'}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. Vertaal in het Duits: <i>"De man ziet de hond niet, maar de hond ziet de man."</i>',m:`${de('Der Mann sieht den Hund nicht, aber der Hund sieht den Mann.')} ${cv(['der Mann en der Hund als onderwerp','den Hund en den Mann als lijdend voorwerp'])}`}}]},
+
+{n:2,titel:'Dativ',doel:'Je kunt het meewerkend voorwerp (Dativ) herkennen en de juiste vorm kiezen, ook na werkwoorden met Dativ.',steps:[
+ {t:'uitleg',h:'Aan of voor wie?',b:`<p>De <b>Dativ</b> is het <b>meewerkend voorwerp</b>. Vraag: ${de('Wem?')} (aan of voor wie?).</p>${tab(['','mannelijk','vrouwelijk','onzijdig','meervoud'],[['Dativ','dem / einem','der / einer','dem / einem','den / – (+ n)']])}<p>Let op: in het meervoud krijgt het zelfstandig naamwoord meestal een extra <b>-n</b>: ${de('den Kindern')}.</p><p>Sommige werkwoorden hebben altijd de Dativ: ${de('helfen, danken, gefallen, gehören, antworten, gratulieren')}. ${de('Ich helfe <b>dem</b> Mann')} (ik help de man).</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: Dativ en Akkusativ in één zin',b:`<p>${de('Ich gebe dem Mann das Buch.')}</p>${box('Stappen',`<div>Wer gibt? → ich: Nominativ</div><div>Was gebe ich? → das Buch: Akkusativ</div><div>Wem gebe ich es? → dem Mann: <b>Dativ</b></div>`)}`},
+ {t:'q',k:'r',q:{type:'mc',p:`${de('Ich helfe ___ Frau.')} Welk lidwoord hoort op de lege plek?`,o:['der','die','den'],a:0,fb:'helfen + Dativ, vrouwelijk → der.'}},
+ {t:'q',k:'r',q:{type:'mc',p:`${de('Der Junge schenkt dem Mädchen eine Blume.')} Wie krijgt de bloem?`,o:['het meisje','de jongen','dat is niet te zeggen'],a:0,fb:'dem Mädchen is Dativ: aan wie? → aan het meisje.'}},
+ {t:'q',k:'o',q:{type:'gap',txt:`${de('Er schenkt {0} Mutter {1} Blumenstrauß. Das Fahrrad gehört {2} Lehrer. Wir danken {3} Kindern.')}`,g:[{o:['seiner','seine','seinem'],a:0},{o:['einen','ein','einem'],a:0},{o:['dem','den','der'],a:0},{o:['den','die','dem'],a:0}],fb:'seiner Mutter (Dativ v) · einen Blumenstrauß (Akk m) · gehören + Dativ: dem Lehrer · danken + Dativ meervoud: den Kindern.'}},
+ {t:'q',k:'o',q:{type:'sort',p:'In welke naamval staat het vetgedrukte deel?',cats:['Nominativ','Akkusativ','Dativ'],items:[[`${de('Ich schreibe <b>meiner Oma</b> einen Brief.')}`,2],[`${de('Ich schreibe meiner Oma <b>einen Brief</b>.')}`,1],[`${de('<b>Die Jacke</b> gefällt mir.')}`,0],[`${de('Die Jacke gefällt <b>meinem Bruder</b>.')}`,2],[`${de('Kannst du <b>dem Hund</b> Wasser geben?')}`,2],[`${de('<b>Den Kuchen</b> backt Opa.')}`,1],[`${de('Hilfst du <b>den Nachbarn</b>?')}`,2]],fb:'Wer? Nominativ · wen/was? Akkusativ · wem? Dativ.'}},
+ {t:'q',k:'o',q:{type:'mc',p:`${de('Antwortest du ___ Lehrerin?')}`,o:['der','die','den','dem'],a:0,fb:'antworten + Dativ, vrouwelijk → der.'}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. Vertaal: <i>"Ik geef mijn vader een boek en ik help mijn moeder."</i>',m:`${de('Ich gebe meinem Vater ein Buch und ich helfe meiner Mutter.')} ${cv(['meinem Vater (Dativ m) en ein Buch (Akk o)','helfen + Dativ: meiner Mutter'])}`}}]},
+
+{n:3,titel:'Voorzetsels',doel:'Je kunt bij voorzetsels de juiste naamval kiezen, ook bij voorzetsels met wo? en wohin?',steps:[
+ {t:'uitleg',h:'Voorzetsels met een vaste naamval',b:`${tab(['naamval','voorzetsels'],[['altijd Akkusativ','durch, für, gegen, ohne, um'],['altijd Dativ','aus, bei, mit, nach, seit, von, zu, gegenüber']])}<p>${de('Das Geschenk ist <b>für den</b> Vater.')} · ${de('Ich fahre <b>mit dem</b> Bus.')}</p><p>Samentrekkingen: ${de('zu dem = zum, zu der = zur, von dem = vom, bei dem = beim')}.</p>`},
+ {t:'uitleg',h:'Wisselvoorzetsels: wo? of wohin?',b:`<p>Negen voorzetsels kunnen allebei: ${de('an, auf, hinter, in, neben, über, unter, vor, zwischen')}.</p><ul><li><b>Wo?</b> (plaats, waar iets is) → <b>Dativ</b>: ${de('Das Buch liegt auf <b>dem</b> Tisch.')}</li><li><b>Wohin?</b> (richting, waar iets naartoe gaat) → <b>Akkusativ</b>: ${de('Ich lege das Buch auf <b>den</b> Tisch.')}</li></ul><p>Samentrekkingen: ${de('in dem = im, in das = ins, an dem = am, an das = ans')}.</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: wo of wohin?',b:`<p>${de('Wir gehen heute Abend ins Kino. Im Kino ist es dunkel.')}</p>${box('Stappen',`<div>gehen … ins Kino: wohin? → Akkusativ (in das = ins)</div><div>im Kino ist es dunkel: wo? → Dativ (in dem = im)</div>`)}`},
+ {t:'verken',w:'n3',h:'De naamvallenmachine',x:'Kies een geslacht en een naamval en bekijk de vormen en een voorbeeldzin.'},
+ {t:'q',k:'r',q:{type:'mc',p:`${de('Die Katze springt auf ___ Sofa.')} Welk lidwoord?`,o:['das','dem','den'],a:0,fb:'springen auf: wohin? → Akkusativ, onzijdig → das.'}},
+ {t:'q',k:'r',q:{type:'mc',p:`${de('Die Katze schläft auf ___ Sofa.')} Welk lidwoord?`,o:['dem','das','den'],a:0,fb:'schlafen auf: wo? → Dativ, onzijdig → dem.'}},
+ {t:'q',k:'o',q:{type:'sort',p:'Welke naamval hoort bij het voorzetsel?',cats:['altijd Akkusativ','altijd Dativ','wo? Dativ / wohin? Akkusativ'],items:[['durch',0],['mit',1],['auf',2],['ohne',0],['seit',1],['neben',2],['für',0],['zu',1],['zwischen',2],['aus',1]],fb:'durch, für, gegen, ohne, um · aus, bei, mit, nach, seit, von, zu · an, auf, hinter, in, neben, über, unter, vor, zwischen.'}},
+ {t:'q',k:'o',q:{type:'gap',txt:`${de('Ich fahre mit {0} Zug nach Köln. Das Geschenk ist für {1} Vater. Wir sitzen in {2} Garten. Er hängt das Bild an {3} Wand.')}`,g:[{o:['dem','den','der'],a:0},{o:['meinen','meinem','mein'],a:0},{o:['dem','den','das'],a:0},{o:['die','der','den'],a:0}],fb:'mit + Dativ · für + Akkusativ · sitzen in: wo? Dativ · hängen an: wohin? Akkusativ (vrouwelijk: die).'}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:`Extra. <b>Leg uit</b> waarom het ${de('Ich stelle die Lampe neben das Bett')} is, maar ${de('Die Lampe steht neben dem Bett')}.`,m:`In de eerste zin gaat de lamp ergens naartoe (wohin?): Akkusativ, das Bett. In de tweede zin staat de lamp ergens (wo?): Dativ, dem Bett. ${cv(['stellen: beweging, wohin? → Akkusativ','stehen: plaats, wo? → Dativ'])}`}}]},
+
+{n:4,titel:'Genitiv en alles samen',doel:'Je kunt de Genitiv herkennen en in een tekst bij elk lidwoord de juiste naamval kiezen.',steps:[
+ {t:'uitleg',h:'Van wie? De Genitiv',b:`<p>De <b>Genitiv</b> geeft bezit aan. Vraag: ${de('Wessen?')} (van wie?).</p>${tab(['','mannelijk','vrouwelijk','onzijdig','meervoud'],[['Genitiv','des / eines (+ s)','der / einer','des / eines (+ s)','der / –']])}<p>${de('das Auto <b>des</b> Lehrer<b>s</b>')} (de auto van de leraar) · ${de('die Tasche <b>der</b> Lehrerin')}. Ook na ${de('wegen, trotz, während')}. In spreektaal gebruiken Duitsers vaak ${de('von')} + Dativ: ${de('das Auto vom Lehrer')}.</p>`},
+ {t:'uitleg',h:'Stappenplan',b:`<ol><li>Staat er een <b>voorzetsel</b> voor? Dan bepaalt dat de naamval (bij een wisselvoorzetsel: wo? of wohin?).</li><li>Zo niet: welke <b>functie</b> heeft het woord? Onderwerp → Nominativ, lijdend voorwerp → Akkusativ, meewerkend voorwerp → Dativ, bezit → Genitiv.</li><li>Welk <b>geslacht</b> heeft het woord? Zoek het op als je het niet weet.</li><li>Kies het <b>lidwoord</b> uit de tabel.</li></ol>`},
+ {t:'voorbeeld',h:'Voorbeeld: een zin met vier naamvallen',b:`<p>${de('Der Vater gibt dem Sohn den Schlüssel des Hauses.')}</p>${box('Analyse',`<div>der Vater: onderwerp → Nominativ</div><div>dem Sohn: aan wie? → Dativ</div><div>den Schlüssel: wat geeft hij? → Akkusativ</div><div>des Hauses: van wie/wat? → Genitiv</div>`)}`},
+ {t:'q',k:'r',q:{type:'mc',p:`${de('Das ist das Fahrrad ___ Nachbarin.')}`,o:['der','die','des','den'],a:0,fb:'Genitiv vrouwelijk → der.'}},
+ {t:'q',k:'o',q:{type:'gap',txt:`${de('Während {0} Ferien wohnen wir bei {1} Großeltern. Am ersten Tag zeigt Opa {2} Enkel {3} Garten.')}`,g:[{o:['der','die','den'],a:0},{o:['unseren','unsere','unser'],a:0},{o:['seinem','seinen','sein'],a:0},{o:['den','dem','der'],a:0}],fb:'während + Genitiv (meervoud: der) · bei + Dativ meervoud (unseren) · aan wie? seinem Enkel (Dativ) · wat? den Garten (Akkusativ).'}},
+ {t:'q',k:'o',q:{type:'sort',p:'In welke naamval staat het vetgedrukte deel?',cats:['Nominativ','Akkusativ','Dativ','Genitiv'],items:[[`${de('Trotz <b>des Regens</b> spielen wir Fußball.')}`,3],[`${de('Wir spielen mit <b>dem Ball</b> meines Bruders.')}`,2],[`${de('Wir spielen mit dem Ball <b>meines Bruders</b>.')}`,3],[`${de('<b>Den Trainer</b> kenne ich gut.')}`,1],[`${de('<b>Der Trainer</b> pfeift.')}`,0],[`${de('Der Ball fliegt über <b>den Zaun</b>.')}`,1],[`${de('Der Ball liegt hinter <b>dem Zaun</b>.')}`,2]],fb:'Voorzetsel eerst, daarna de functie.'}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:`Extra. Schrijf een korte Duitse zin waarin alle vier de naamvallen voorkomen, en zet bij elk lidwoord de naamval.`,m:`Bijvoorbeeld: ${de('Die Mutter (Nom) schenkt dem Kind (Dat) das Buch (Akk) des Großvaters (Gen).')} ${cv(['een correcte zin met vier naamvallen','bij elk lidwoord de juiste naamval'])}`}}]}
+];
+
+/* ---------- verken-widget ---------- */
+const ART={def:[['der','die','das','die'],['den','die','das','die'],['dem','der','dem','den'],['des','der','des','der']],ein:[['ein','eine','ein','–'],['einen','eine','ein','–'],['einem','einer','einem','–'],['eines','einer','eines','–']]};
+const NV=['Nominativ','Akkusativ','Dativ','Genitiv'],GS=['mannelijk','vrouwelijk','onzijdig','meervoud'];
+const ZIN=[['Der Hund schläft.','Die Katze schläft.','Das Kind schläft.','Die Kinder schlafen.'],['Ich sehe den Hund.','Ich sehe die Katze.','Ich sehe das Kind.','Ich sehe die Kinder.'],['Ich helfe dem Hund.','Ich helfe der Katze.','Ich helfe dem Kind.','Ich helfe den Kindern.'],['der Ball des Hundes','der Ball der Katze','der Ball des Kindes','der Ball der Kinder']];
+const W={n3(el){el.innerHTML=`<div class="seg" role="group" aria-label="Geslacht">${GS.map((g,i)=>`<button data-gs="${i}">${g}</button>`).join('')}</div><div class="seg" role="group" aria-label="Naamval" style="margin-top:8px">${NV.map((g,i)=>`<button data-nv="${i}">${g}</button>`).join('')}</div><div id="out" class="card" style="margin-top:12px"></div>`;
+ let a=0,b=0;const up=()=>{el.querySelectorAll('[data-gs]').forEach(x=>x.classList.toggle('on',+x.dataset.gs===a));el.querySelectorAll('[data-nv]').forEach(x=>x.classList.toggle('on',+x.dataset.nv===b));
+  $('#out').innerHTML=`<p class="big2">bepaald: <b>${ART.def[b][a]}</b> · onbepaald: <b>${ART.ein[b][a]}</b></p><p>Voorbeeld: ${de(ZIN[b][a])}</p><p class="small muted">Vraag bij deze naamval: ${['wer of was?','wen of was?','wem?','wessen?'][b]}</p>`};
+ el.querySelectorAll('[data-gs]').forEach(x=>x.onclick=()=>{a=+x.dataset.gs;up()});el.querySelectorAll('[data-nv]').forEach(x=>x.onclick=()=>{b=+x.dataset.nv;up()});up()}};
+
+/* ---------- startpagina ---------- */
+function vStart(){return startStd({tag:'Duits · havo en vwo · klas 2–4 · naamvallen',titel:'Der Fall',p:'In Hotel Edelweiß is een diamanten halsketting gestolen. Jij bent Kommissar. De getuigen praten Duits, en wie wat deed, zie je pas aan de naamvallen. In vier levels leer je Nominativ, Akkusativ, Dativ, Genitiv en de voorzetsels. Daarna los je de zaak op.',spelKnop:'Naar de zaak',vb:'3HA-N',slug:'der-fall',terug:'Alle tools voor Duits',svg:`<svg viewBox="0 0 360 200" role="img" aria-label="vergrootglas boven de vier naamvallen" style="width:100%;max-width:420px"><rect x="10" y="10" width="340" height="180" rx="16" fill="var(--blue)"/>${['der','den','dem','des'].map((w,i)=>`<rect x="${30+i*78}" y="${120}" width="66" height="44" rx="10" fill="#fff" opacity=".92"/><text x="${63+i*78}" y="149" text-anchor="middle" style="font:800 20px var(--fh);fill:var(--blue)">${w}</text>`).join('')}<circle cx="150" cy="70" r="38" fill="none" stroke="var(--or)" stroke-width="9"/><path d="M178 98l40 40" stroke="var(--or)" stroke-width="12" stroke-linecap="round"/><text x="150" y="78" text-anchor="middle" style="font:800 22px var(--fh);fill:#fff">?</text><text x="250" y="60" style="font:800 22px var(--fh);fill:#fff">DER FALL</text></svg>`})}
+
+/* ---------- het spel ---------- */
+const VS={pre:'df',naam:'Der Fall',lang:'de',introKop:'Diebstahl im Hotel Edelweiß',eindKop:'Fall gelöst?',rondeKop:'Aussage',volgende:'Volgende getuige',kpiLab:['Lidwoorden goed','Vragen goed'],startKnop:'Verhoor de getuigen',
+ intro:`<p>Gisteravond is de diamanten halsketting van de gravin uit kamer 12 gestolen. Er zijn vier verdachten: <b>der Koch</b>, <b>der Portier</b>, <b>der Gärtner</b> en <b>die Sängerin</b>.</p><ol><li>Lees elke getuigenverklaring en kies bij elk gat het juiste woord (1 punt per gat).</li><li>Beantwoord daarna een vraag over wat er gebeurde (2 punten). Let op de naamvallen: die verraden wie wat deed.</li><li>Na zeven verklaringen wijs je de dader aan (5 punten).</li></ol>`,
+ terug:'Kies een gat dat je fout had. <b>Leg uit</b> welke naamval nodig was en hoe je dat had kunnen zien (functie of voorzetsel).',
+ ron:[
+ {tag:'Aussage 1',kop:'Die Sängerin',txt:`Um elf Uhr bin ich aus {0} Zimmer gekommen. Da habe ich {1} Portier im Flur gesehen. Er stand vor {2} Tür von Zimmer 12.`,g:[['meinem','meinen','mein'],['den','der','dem'],['der','die','den']],uitleg:'aus + Dativ · sehen: wen? → Akkusativ · stehen vor: wo? → Dativ.',v:{p:'Wat zag de zangeres om elf uur?',o:['de portier, bij de deur van kamer 12','de kok, in de keuken','de tuinman, in de kelder'],a:0,fb:'den Portier: hij werd gezien.'}},
+ {tag:'Aussage 2',kop:'Der Koch',txt:`{0} Gärtner hat {1} Portier um halb elf in {2} Keller geschickt. Er sollte Wein holen.`,g:[['Den','Der','Dem'],['der','den','dem'],['den','dem','der']],uitleg:'Den Gärtner = Akkusativ (lijdend voorwerp) · der Portier = Nominativ (onderwerp) · schicken in: wohin? → Akkusativ.',v:{p:'Wie stuurde wie naar de kelder?',o:['de portier stuurde de tuinman','de tuinman stuurde de portier','de kok stuurde de tuinman'],a:0,fb:'Den Gärtner staat vooraan, maar is het lijdend voorwerp. Der Portier is het onderwerp.'}},
+ {tag:'Aussage 3',kop:'Der Gärtner',txt:`Ich war von halb elf bis Mitternacht in {0} Keller. Ich habe {1} Wein lange gesucht. Niemand war bei mir, nur {2} Katze des Hotels.`,g:[['dem','den','das'],['den','der','dem'],['die','der','den']],uitleg:'sein in: wo? → Dativ · suchen: wen/was? → Akkusativ (der Wein) · die Katze is het onderwerp van een verkorte zin (Nominativ).',v:{p:'Waar was de tuinman tussen half elf en middernacht?',o:['in de kelder','in de tuin','in de gang'],a:0,fb:'in dem Keller: wo? → Dativ.'}},
+ {tag:'Aussage 4',kop:'Der Koch',txt:`Um Viertel nach elf habe ich {0} Sängerin einen Tee gegeben. Sie saß mit mir in {1} Küche. {2} Portier habe ich den ganzen Abend nicht gesehen.`,g:[['der','die','dem'],['der','die','den'],['Den','Der','Dem']],uitleg:'geben: wem? → Dativ (der Sängerin) · sitzen in: wo? → Dativ · sehen: wen? → Akkusativ (den Portier).',v:{p:'Wie gaf wie thee om kwart over elf?',o:['de kok gaf de zangeres thee','de zangeres gaf de kok thee','de portier gaf de kok thee'],a:0,fb:'der Sängerin is Dativ: zij kreeg de thee.'}},
+ {tag:'Spurensicherung',kop:'Die Polizei',txt:`Die Halskette lag um elf Uhr noch auf {0} Tisch in Zimmer 12. Um Viertel nach elf war sie weg. {1} Schlüssel von Zimmer 12 hat die Polizei in {2} Jacke des Kochs gefunden.`,g:[['dem','den','der'],['Den','Der','Dem'],['der','die','den']],uitleg:'liegen auf: wo? → Dativ · finden: wen/was? → Akkusativ (den Schlüssel) · in der Jacke: wo? → Dativ.',v:{p:'Wanneer verdween de ketting?',o:['tussen elf uur en kwart over elf','voor half elf','na middernacht'],a:0}},
+ {tag:'Aussage 5',kop:'Der Portier',txt:`Um elf Uhr bin ich in {0} Küche gegangen. Dort habe ich {1} Koch geholfen. Und die Jacke {2} Kochs hängt immer im Flur. Jeder kann sie nehmen!`,g:[['die','der','den'],['dem','den','der'],['des','der','dem']],uitleg:'gehen in: wohin? → Akkusativ (die Küche) · helfen + Dativ · die Jacke des Kochs: Genitiv.',v:{p:'Wat beweert de portier?',o:['dat hij om elf uur in de keuken was en de kok hielp','dat de kok hem om elf uur hielp','dat hij om elf uur in de gang stond'],a:0,fb:'dem Koch: de kok werd geholpen (Dativ).'}},
+ {tag:'Rezeption',kop:'Die Rezeptionistin',txt:`Die Gräfin hat um zehn Uhr {0} Halskette auf {1} Tisch gelegt. Dann ist sie mit {2} Bruder ins Theater gegangen. Sie kam erst um Mitternacht zurück.`,g:[['die','der','den'],['den','dem','der'],['ihrem','ihren','ihr']],uitleg:'legen: was? → Akkusativ · legen auf: wohin? → Akkusativ (den Tisch) · mit + Dativ.',v:{p:'Waar was de gravin om elf uur?',o:['in het theater, met haar broer','in kamer 12','in de keuken'],a:0}}],
+ finale:{kop:'Wer war es?',knop:'Wijs de dader aan',p:'Je hebt alle getuigen gehoord. Wie heeft de halsketting gestolen?',o:['der Portier','der Koch','der Gärtner','die Sängerin'],a:0,goed:'Fall gelöst!',fout:'Helaas, dat klopt niet.',uit:'De portier stond om elf uur bij kamer 12 (zangeres). Hij zegt dat hij in de keuken was, maar de kok heeft hem de hele avond niet gezien, en de kok zat om kwart over elf met de zangeres in de keuken. De tuinman zat in de kelder: daar had de portier hem zelf naartoe gestuurd. De sleutel zat in de jas van de kok, maar die jas hangt in de gang: iedereen kon hem pakken.'}};
+
+/* ---------- gedeeld verhaalspel: rondes met gaten + een vraag (Duits, Frans, Engels) ---------- */
+/* VS = {pre,naam,kop(g),intro,ron:[{kop,tag,txt,g:[[goed,fout,...]],v:{p,o,a,fb}}],finale:{p,o,a,uit}|null,kpiLab:[a,b],terug,lang} */
+let G=null;
+function shufV(a,R){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newGame(){const R=rng(hash((S.code||'')+VS.pre+(S.code?'':Date.now())));
+ G={i:0,phase:'intro',pt:0,gat:0,gatTot:0,vr:0,ron:VS.ron.map(r=>({r,ord:r.g.map(o=>shufV(o.map((_,j)=>j),R)),vord:shufV(r.v.o.map((_,j)=>j),R)})),fin:VS.finale?shufV(VS.finale.o.map((_,j)=>j),R):null,st:{sel:[]},log:[],max:VS.ron.reduce((s,r)=>s+r.g.length+2,0)+(VS.finale?5:0)}}
+function vGame(){if(!G)newGame();const g=G,N=g.ron.length;
+ const head=`<span class="tag">${VS.naam}</span><h2>${g.phase==='intro'?VS.introKop:g.phase==='eind'?VS.eindKop:g.phase==='fin'?VS.finale.kop:VS.rondeKop+' '+(g.i+1)+' van '+N}</h2><div class="kpis"><div class="kpi"><small>Punten</small><b>${g.pt}</b></div><div class="kpi"><small>${VS.kpiLab[0]}</small><b>${g.gat} van ${g.gatTot}</b></div><div class="kpi"><small>${VS.kpiLab[1]}</small><b>${g.vr}</b></div></div>`;
+ if(g.phase==='intro')return head+`<div class="card pop">${VS.intro}<button class="btn o" id="go">${VS.startKnop}</button></div>`;
+ if(g.phase==='fin'){const f=VS.finale,st=g.st;let h=`<div class="event pop"><p class="big2">${f.p}</p>`;
+  if(st.f==null)h+=`<div class="opts">${g.fin.map(j=>`<button class="opt" data-f="${j}">${f.o[j]}</button>`).join('')}</div>`;
+  else h+=`<div class="fb ${st.f===f.a?'':'f'}"><b>${st.f===f.a?f.goed:f.fout}</b> ${f.uit}</div><div style="margin-top:12px"><button class="btn o" id="nx">Naar de uitslag</button></div>`;
+  return head+h+'</div>'}
+ if(g.phase==='eind')return head+`<div class="card pop"><p class="big">${g.pt} van ${g.max} punten</p><div class="scroll"><table class="bron"><tr><th>${VS.rondeKop}</th><th class="r">Gaten goed</th><th>Vraag</th></tr>${g.log.map(l=>`<tr><td>${l.k}</td><td class="r">${l.g}</td><td>${l.v?'✔':'✘'}</td></tr>`).join('')}</table></div>
+ <h3>Terugblik</h3><p>${VS.terug}</p><textarea id="refl" aria-label="Terugblik"></textarea><div class="row" style="margin-top:12px"><button class="btn o" id="copy">Kopieer mijn resultaat</button><button class="btn ghost" id="again">Opnieuw</button><span id="cmsg" class="small"></span></div></div>`;
+ const x=g.ron[g.i],r=x.r,st=g.st;
+ const tx=r.txt.replace(/\{(\d+)\}/g,(m,d)=>{d=+d;if(st.chk){const ok=st.sel[d]===0;return`<b style="color:${ok?'var(--ok)':'var(--bad)'}">${r.g[d][st.sel[d]]}</b>${ok?'':` <span class="small">(${r.g[d][0]})</span>`}`}return`<select data-g="${d}" aria-label="Gat ${d+1}"><option value="">…</option>${x.ord[d].map(j=>`<option value="${j}" ${st.sel[d]===j?'selected':''}>${r.g[d][j]}</option>`).join('')}</select>`});
+ let h=`<div class="card pop" lang="${VS.lang}"><span class="tag">${r.tag}</span><h3 style="margin:.3em 0">${r.kop}</h3><p style="line-height:2.4;font-size:17px">${tx}</p>${st.chk&&r.uitleg?`<p class="small muted" lang="nl">${r.uitleg}</p>`:''}</div>`;
+ if(!st.chk)h+=`<div class="row" style="margin-top:12px"><button class="btn o" id="chk">Controleer</button><span id="msg" class="small"></span></div>`;
+ else{h+=`<div class="card" style="margin-top:12px"><p><b>${r.v.p}</b></p>`;
+  if(st.v==null)h+=`<div class="opts">${x.vord.map(j=>`<button class="opt" data-v="${j}">${r.v.o[j]}</button>`).join('')}</div>`;
+  else h+=`<div class="fb ${st.v===r.v.a?'':'f'}"><b>${st.v===r.v.a?'Goed!':'Niet goed.'}</b> ${r.v.fb||''}</div><div style="margin-top:12px"><button class="btn o" id="nx">${g.i<N-1?VS.volgende:(VS.finale?VS.finale.knop:'Naar de uitslag')}</button></div>`;
+  h+='</div>'}
+ return head+h}
+function bindGame(){const g=G;
+ if(g.phase==='intro'){$('#go').onclick=()=>{g.phase='ronde';g.st={sel:[]};route()};return}
+ if(g.phase==='eind'){$('#again').onclick=()=>{newGame();route()};$('#copy').onclick=()=>copyTxt(`${VS.naam}${S.code?' · klascode '+S.code:''}\nPunten: ${g.pt} van ${g.max}\n${VS.kpiLab[0]}: ${g.gat} van ${g.gatTot}\nTerugblik: ${$('#refl').value}`);return}
+ if(g.phase==='fin'){document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{g.st.f=+b.dataset.f;if(g.st.f===VS.finale.a){g.pt+=5;g.vr++}route()});if($('#nx'))$('#nx').onclick=()=>{g.phase='eind';route()};return}
+ const x=g.ron[g.i],r=x.r,st=g.st;
+ document.querySelectorAll('[data-g]').forEach(s=>s.onchange=()=>{st.sel[+s.dataset.g]=s.value===''?undefined:+s.value});
+ if($('#chk'))$('#chk').onclick=()=>{if(r.g.some((_,d)=>st.sel[d]==null)){$('#msg').textContent='Vul eerst alle gaten in.';return}st.chk=true;st.goed=r.g.filter((_,d)=>st.sel[d]===0).length;g.pt+=st.goed;g.gat+=st.goed;g.gatTot+=r.g.length;route()};
+ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{st.v=+b.dataset.v;const ok=st.v===r.v.a;if(ok){g.pt+=2;g.vr++}g.log.push({k:r.kop,g:st.goed+' van '+r.g.length,v:ok});route()});
+ if($('#nx'))$('#nx').onclick=()=>{g.i++;g.st={sel:[]};if(g.i>=g.ron.length)g.phase=VS.finale?'fin':'eind';route();window.scrollTo({top:0})}}
+function startStd(o){return`<div class="grid2 pop"><div><span class="tag">${o.tag}</span><h1>${o.titel}</h1><p>${o.p}</p>
+ <div class="row"><a class="btn o" href="#level-1">Begin bij level 1</a><a class="btn ghost" href="#spel">${o.spelKnop}</a></div><p class="small muted" style="margin-top:12px">${progTxt()}</p></div><div>${o.svg}</div></div>${levelCards()}
+ <div class="card" style="margin-top:20px"><h3>Klascode</h3><p class="small muted">Met een klascode krijgt de hele klas dezelfde volgorde van de antwoordopties${o.codeExtra||''}.</p><div class="row"><input id="code" type="text" placeholder="bijvoorbeeld ${o.vb}" value="${esc(S.code)}" aria-label="Klascode" style="max-width:220px"><button class="btn" id="codeBtn">Gebruiken</button><span id="codeMsg" class="small"></span></div>
+ <p class="small muted">${S.code?`Actief: <b>${esc(S.code)}</b>`:'Geen klascode.'}</p></div>
+ <p class="small muted" style="margin-top:18px">Alle verhalen zijn voor deze tool geschreven. Docent? De <a href="${o.slug}-docent.html">docentenhandleiding en de klascodemaker</a> staan op een aparte pagina (met wachtwoord). <a href="./">← ${o.terug}</a></p>`}
+function bindStart(){$('#codeBtn').onclick=()=>{const v=$('#code').value;if(!v.trim()){S={code:'',drempel:false};store.set(VS.pre+'-set',S);G=null;route();return}const c=parseCode(v);if(!c){$('#codeMsg').textContent='Deze code klopt niet. Vraag je docent.';return}S=c;store.set(VS.pre+'-set',S);G=null;route()}}
+
+
+/* ---------- level-engine (gedeeld door alle KlasTools) ---------- */
+const slider=(id,l,min,max,st,v)=>`<div class="sl"><label for="${id}">${l}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${st}" value="${v}"><output id="${id}o"></output></div>`;
+const val=id=>+document.getElementById(id).value;const setO=(id,t)=>{document.getElementById(id+'o').textContent=t};
+let P=store.get(CFG.pre+'-prog',{});const saveP=()=>store.set(CFG.pre+'-prog',P);
+function lvScore(n){const lv=L[n-1],p=P[n]||{};let t=0,s=0,done=0,tot=0;lv.steps.forEach((st,i)=>{if(st.t==='q'){tot++;if(p[i]!=null)done++;if(st.k==='o'){t++;s+=(p[i]?.s||0)}}});return{t,s,done,tot}}
+const locked=n=>S.drempel&&n>1&&(()=>{const x=lvScore(n-1);return x.s<x.t*2/3})();
+function renderNav(route){$('#nav').innerHTML=[`<a href="#start" class="${route==='start'?'on':''}">Start</a>`,...L.map(l=>{const x=lvScore(l.n);return`<a href="#level-${l.n}" class="lv ${route==='level-'+l.n?'on':''} ${x.done===x.tot?'done':''} ${locked(l.n)?'lock':''}" aria-label="Level ${l.n}" title="${l.titel}">${l.n}</a>`}),...CFG.games.map(g=>`<a href="#${g.h}" class="${route===g.h?'on':''}">${g.lab}</a>`)].join('')}
+let cur={lv:1,i:0};
+const levelCards=()=>`<div class="levels">${L.map(l=>{const x=lvScore(l.n);return`<a class="lvcard" href="#level-${l.n}"><span class="num">${l.n}</span><b>${l.titel}</b><span class="small muted">${l.doel}</span>${locked(l.n)?'<div class="lock">Eerst level '+(l.n-1)+' afronden</div>':''}<div class="bar"><i style="width:${x.tot?100*x.done/x.tot:0}%"></i></div></a>`}).join('')}</div>`;
+const progTxt=()=>{const tot=L.reduce((a,l)=>a+lvScore(l.n).done,0),all=L.reduce((a,l)=>a+lvScore(l.n).tot,0);return`Je hebt ${tot} van de ${all} vragen gemaakt. Je voortgang blijft alleen op deze laptop bewaard.`};
+function vLevel(n){const lv=L[n-1];if(locked(n))return`<div class="card"><h2>Level ${n} is nog op slot</h2><p>Je docent heeft een drempel ingesteld: maak eerst minstens twee derde van de oefenvragen van level ${n-1} goed.</p><a class="btn o" href="#level-${n-1}">Naar level ${n-1}</a></div>`;
+ if(cur.lv!==n)cur={lv:n,i:0};const p=P[n]||{},N=lv.steps.length;
+ const dots=lv.steps.map((st,i)=>{const r=p[i];const c=st.t==='q'&&r?(r.s>=1?'g':r.s>0?'':'f'):'';return`<button data-go="${i}" class="${i===cur.i?'cur':''} ${c}" aria-label="Stap ${i+1}">${i+1}</button>`}).join('')+`<button data-go="${N}" class="${cur.i===N?'cur':''}" aria-label="Afronding">✓</button>`;
+ return`<div class="pop"><span class="tag">Level ${n}</span><h2>${lv.titel}</h2><p class="muted" style="margin:0"><b>Leerdoel:</b> ${lv.doel}</p><div class="steps">${dots}</div><div class="card">${cur.i<N?vStep(lv,cur.i):vDone(n)}</div>
+ <div class="nav2"><button class="btn ghost" id="prev" ${cur.i===0?'disabled':''}>Vorige</button>${cur.i<N?'<button class="btn o" id="next">Volgende</button>':(n<L.length?`<a class="btn o" href="#level-${n+1}">Naar level ${n+1}</a>`:`<a class="btn o" href="#${CFG.games[0].h}">Naar het spel</a>`)}</div></div>`}
+const lab={uitleg:'Uitleg',voorbeeld:'Voorbeeld',verken:'Verkennen',r:'Redeneervraag',o:'Oefenvraag'};
+function vStep(lv,i){const st=lv.steps[i];if(st.t==='uitleg'||st.t==='voorbeeld')return`<span class="tag">${lab[st.t]}</span><h3>${st.h}</h3>${st.b}`;
+ if(st.t==='verken')return`<span class="tag">Verkennen</span><h3>${st.h||'Probeer het uit'}</h3><p class="muted">${st.x||'Verander de instellingen en controleer je antwoorden op de redeneervragen.'}</p><div id="widget"></div>`;
+ const q=st.q;return`<span class="tag ${st.ex?'ex':''}">${lab[st.k]}${st.ex?' · extra':''}</span><div>${q.p}</div><div>${vQ(q)}</div><div id="fb"></div>`}
+function vQ(q){if(q.type==='mc')return`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-o="${j}">${o}</button>`).join('')}</div>`;
+ if(q.type==='num')return`<div class="row" style="margin-top:12px">${q.pre?`<b>${q.pre}</b>`:''}<input id="ans" type="text" inputmode="decimal" style="max-width:160px" aria-label="Antwoord">${q.post?`<span class="muted">${q.post}</span>`:''}<button class="btn" id="chk">Controleer</button></div>`;
+ if(q.type==='gap')return`<p style="line-height:2.6">${q.txt.replace(/\{(\d)\}/g,(m,d)=>`<b>(${+d+1})</b> <select data-g="${d}" aria-label="Keuze ${+d+1}"><option value="">kies…</option>${q.g[d].o.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select>`)}</p><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='sort')return`<div class="sorts">${q.items.map((it,j)=>`<div class="sortrow"><span>${it[0]}</span><select data-s="${j}" aria-label="Indeling ${j+1}"><option value="">kies…</option>${q.cats.map((c,k)=>`<option value="${k}">${c}</option>`).join('')}</select></div>`).join('')}</div><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='order')return`<div style="display:grid;gap:8px;margin:12px 0"><div class="row"><span class="formula" style="margin:0">${q.start}</span></div>${q.a.map((_,j)=>`<div class="row"><b>→</b><select data-r="${j}" aria-label="Plek ${j+1}"><option value="">kies…</option>${q.i.map((it,k)=>`<option value="${k}">${it}</option>`).join('')}</select></div>`).join('')}<div class="row"><b>→</b><span class="formula" style="margin:0">${q.end}</span></div></div><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='self')return`<textarea id="ans" placeholder="Schrijf hier je antwoord" aria-label="Jouw antwoord"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="show">Bekijk het nakijkmodel</button></div>`}
+function vDone(n){const x=lvScore(n),ok=x.s>=x.t*2/3;return`<span class="tag">Afronding</span><h3>Level ${n} klaar?</h3><p class="big">${nf(x.s,x.s%1?1:0)} van ${x.t}</p><p>oefenvragen goed.</p><div class="fb ${ok?'':'n'}">${ok?'Goed gedaan! Ga door naar het volgende level.':`Advies: maak eerst minstens ${Math.ceil(x.t*2/3)} van de ${x.t} oefenvragen goed. Kijk nog eens naar de uitleg en de voorbeelden.`}</div><p class="small muted" style="margin-top:14px">Je kunt elke vraag opnieuw maken door op het nummer te klikken.</p>`}
+function rec(n,i,s){(P[n]=P[n]||{})[i]={s};saveP();renderNav('level-'+n);const b=document.querySelector(`.steps [data-go="${i}"]`);if(b){b.classList.remove('g','f');if(s>=1)b.classList.add('g');else if(s<=0)b.classList.add('f')}}
+function fb(ok,html,cls){$('#fb').innerHTML=`<div class="fb ${cls||(ok?'':'f')} pop"><b>${ok?'Goed!':'Niet goed.'}</b> ${html||''}</div>`}
+function bindLevel(n){const lv=L[n-1];if(!lv||locked(n))return;document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{cur.i=+b.dataset.go;route()});
+ const pv=$('#prev');if(pv)pv.onclick=()=>{cur.i--;route()};const nx=$('#next');if(nx)nx.onclick=()=>{cur.i++;route();window.scrollTo({top:0})};
+ if(cur.i>=lv.steps.length)return;const st=lv.steps[cur.i];if(st.t==='verken'){W[st.w]($('#widget'));return}if(st.t!=='q')return;const q=st.q,i=cur.i;
+ if(q.type==='mc')document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.o===q.a;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.o===q.a)x.classList.add('g')});if(!ok)b.classList.add('f');fb(ok,q.fb);rec(n,i,ok?1:0)});
+ if(q.type==='num'){const go=()=>{const v=parseNum($('#ans').value);if(isNaN(v)){$('#fb').innerHTML='<div class="fb n">Vul een getal in.</div>';return}const ok=Math.abs(v-q.a)<=(q.tol??.005);$('#chk').disabled=true;$('#ans').disabled=true;fb(ok,(ok?'':`Het juiste antwoord is <b>${q.pre||''}${nf(q.a,Number.isInteger(q.a)?0:String(q.a).split('.')[1].length)}</b>${q.post?' '+q.post:''}.`)+q.fb);rec(n,i,ok?1:0)};$('#chk').onclick=go;$('#ans').onkeydown=e=>{if(e.key==='Enter')go()}}
+ if(q.type==='gap')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-g]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Kies bij elk vakje een woord.</div>';return}let g=0;sel.forEach(s=>{const ok=+s.value===q.g[+s.dataset.g].a;if(ok)g++;s.style.borderColor=ok?'var(--ok)':'var(--bad)';s.disabled=true});const ok=g===sel.length;$('#chk').disabled=true;fb(ok,q.fb);rec(n,i,ok?1:0)};
+ if(q.type==='sort')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-s]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Deel elk onderdeel in.</div>';return}let g=0;sel.forEach(s=>{const ok=+s.value===q.items[+s.dataset.s][1];if(ok)g++;s.style.borderColor=ok?'var(--ok)':'var(--bad)';s.disabled=true});const ok=g===sel.length,sc=ok?1:g>=sel.length-1&&sel.length>3?.5:0;$('#chk').disabled=true;fb(ok,(ok?'':`${g} van de ${sel.length} goed. `)+q.fb,ok?'':sc?'n':'f');rec(n,i,sc)};
+ if(q.type==='order')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-r]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Kies voor elke plek een schakel.</div>';return}const ok=sel.every((s,j)=>+s.value===q.a[j]);sel.forEach((s,j)=>{s.disabled=true;s.style.borderColor=+s.value===q.a[j]?'var(--ok)':'var(--bad)'});$('#chk').disabled=true;fb(ok,q.fb);rec(n,i,ok?1:0)};
+ if(q.type==='self')$('#show').onclick=()=>{$('#show').disabled=true;$('#fb').innerHTML=`<div class="fb n pop"><b>Nakijkmodel</b><div>${q.m}</div><p style="margin:10px 0 6px"><b>Vergelijk met jouw antwoord. Hoeveel punten zou je jezelf geven?</b></p><div class="row"><button class="btn" data-sc="1">Alles goed</button><button class="btn ghost" data-sc=".5">Deels goed</button><button class="btn ghost" data-sc="0">Niet goed</button></div></div>`;
+  document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{rec(n,i,+b.dataset.sc);document.querySelectorAll('[data-sc]').forEach(x=>x.disabled=true);b.classList.remove('ghost');b.classList.add('o')})}}
+/* gebeurtenisvraag (spel) */
+function evQ(q){return`<p><b>${q.p}</b></p>${q.type==='num'?`<div class="row"><input id="eans" type="text" inputmode="decimal" style="max-width:150px" aria-label="Antwoord"><span>${q.post||''}</span><button class="btn o" id="echk">Controleer</button></div>`:`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-e="${j}">${o}</button>`).join('')}</div>`}`}
+function bindEvQ(q,done){document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>done(+b.dataset.e===q.a));if($('#echk'))$('#echk').onclick=()=>{const v=parseNum($('#eans').value);if(isNaN(v))return;done(Math.abs(v-q.a)<=(q.tol||.005))}}
+async function copyTxt(t){try{await navigator.clipboard.writeText(t);$('#cmsg').textContent='Gekopieerd!'}catch(e){$('#cmsg').textContent='Kopiëren lukt hier niet; maak een screenshot.'}}
+/* ---------- router ---------- */
+function route(){const h=(location.hash||'#start').slice(1),app=$('#app');let r=h;const m=h.match(/^level-(\d)$/);
+ if(m&&+m[1]>=1&&+m[1]<=L.length){const n=+m[1];app.innerHTML=vLevel(n);bindLevel(n)}
+ else if(CFG.games.some(g=>g.h===h)){const o=CFG.game(h);app.innerHTML=o.html;o.bind&&o.bind()}
+ else{r='start';app.innerHTML=CFG.vStart();CFG.bindStart()}renderNav(r)}
+window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0})});
+
+route();
+}
+</script>
+</body>
+</html>
