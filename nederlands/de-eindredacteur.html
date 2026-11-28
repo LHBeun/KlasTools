@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De Eindredacteur – Nederlands</title>
+<style>
+/* VOICE: precies en rustig, zoals een eindredacteur die elke zin nog één keer leest voor de krant naar de drukker gaat
+   IDEA: een krantenpagina vlak voor de deadline; de verbindingswoorden zijn eruit gevallen
+   PICTURE: kolommen tekst met gemarkeerde gaten, alinea's als blokken met pijlen ertussen
+   COLOUR and TYPE: inktzwart-blauw, krantenpapier, rood correctiepotlood als accent; systeemlettertypes (offline)
+   LAYOUT: kopband, één kaart per stap; in het spel één krantenartikel per ronde */
+:root{color-scheme:light dark;--fh:ui-rounded,"SF Pro Rounded","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--fb:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+--bg:light-dark(#f6f4ef,#12161d);--card:light-dark(#fff,#1b212b);--ink:light-dark(#18202b,#eef1f4);--soft:light-dark(#5a6372,#a7b0bc);--line:light-dark(#e2ddd3,#2f3845);
+--ok:light-dark(#1f8a5b,#4fcf93);--ok2:light-dark(#dff4ea,#1c3329);--bad:#d9483b;--bad2:light-dark(#fbe3e0,#3b2220);--blue:#1f2a3a;--or:#c8372d;--or2:light-dark(#f8e0dd,#3a2120);--sky:light-dark(#ecebe6,#22262d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);line-height:1.1;text-wrap:balance;margin:0 0 .4em}h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+header{background:var(--blue);color:#fff;padding:10px max(4vw,14px);border-bottom:5px solid var(--or)}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1240px;margin:auto}
+.logo{font:700 23px var(--fh);color:#fff;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:9px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover{background:#ffffff22}nav a.on{background:#fff;color:var(--blue)}
+nav .lv{width:40px;justify-content:center;padding:0;background:#ffffff1a}nav .lv.done{background:var(--or);color:#fff}nav .lv.lock{opacity:.45}nav .lv.v6{outline:2px dashed #ffffff55;outline-offset:-2px}
+main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(4vw,14px) 80px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.btn{font:700 16px var(--fb);border:0;border-radius:12px;padding:12px 20px;min-height:46px;cursor:pointer;background:var(--blue);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.btn.o{background:var(--or);color:#fff}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.opt:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.muted{color:var(--soft)}.small{font-size:14px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:20px}
+.lvcard{display:block;text-decoration:none;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+.lvcard:hover{border-color:var(--or)}.lvcard b{font:700 19px var(--fh);display:block}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;font:700 17px var(--fh);margin-bottom:6px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--ok)}
+.steps{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0 18px}
+.steps button{width:30px;height:30px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--soft);font:700 12px var(--fb);cursor:pointer;padding:0}
+.steps button.cur{border-color:var(--ink);color:var(--ink)}.steps button.g{background:var(--ok2);border-color:var(--ok);color:var(--ok)}.steps button.f{background:var(--bad2);border-color:var(--bad);color:var(--bad)}
+.tag{display:inline-block;font-weight:700;font-size:13px;padding:3px 11px;border-radius:999px;background:var(--sky);margin-bottom:10px}.tag.ex{background:var(--or2)}
+.calc{background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:12px 16px;margin:12px 0;font-variant-numeric:tabular-nums}.calc div{padding:3px 0}
+.formula{font-weight:700;background:var(--sky);border-radius:10px;padding:9px 14px;margin:8px 0;display:inline-block}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.92em;line-height:1.25}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px 1px}.frac>span:last-child{padding:1px 4px 0}
+.bron{border-collapse:collapse;margin:10px 0;min-width:240px}.bron caption{text-align:left;font-weight:700;padding-bottom:6px}
+.bron td,.bron th{border:1px solid var(--line);padding:6px 12px;text-align:left}.bron .r{text-align:right;white-space:nowrap}.bron tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+.opts{display:grid;gap:8px;margin:14px 0}
+.opt{text-align:left;font:600 16px var(--fb);padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:46px}
+.opt:hover:not(:disabled){border-color:var(--or)}.opt.g{border-color:var(--ok);background:var(--ok2)}.opt.f{border-color:var(--bad);background:var(--bad2)}.opt:disabled{cursor:default}
+input[type=text],select,textarea{font:600 16px var(--fb);padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+textarea{width:100%;min-height:90px;resize:vertical}
+.fb{margin-top:14px;padding:12px 16px;border-radius:12px;border-left:6px solid var(--ok);background:var(--ok2)}.fb.f{border-color:var(--bad);background:var(--bad2)}.fb.n{border-color:var(--or);background:var(--or2)}
+.cv{font-size:15px;border-left:3px solid var(--soft);padding-left:12px;margin:8px 0}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.sl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 96px;gap:12px;align-items:center;margin:8px 0}.sl output{font-weight:700;text-align:right;white-space:nowrap}
+@media(max-width:560px){.sl{grid-template-columns:minmax(0,1fr) 86px}.sl input{grid-column:1/-1;grid-row:2}}
+input[type=range]{width:100%;accent-color:var(--or);height:30px}
+.gr{width:100%;height:auto;display:block;max-width:560px}.gr text{font:12px var(--fb);fill:currentColor}
+.big{font:700 clamp(30px,4vw,44px) var(--fh);white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0 18px}
+.kpi{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px}.kpi small{display:block;color:var(--soft);font-weight:700}.kpi b{font:700 22px var(--fh);white-space:nowrap}
+.kpi.bad b{color:var(--bad)}.kpi.ok b{color:var(--ok)}
+.event{background:var(--blue);color:#fff;border-radius:20px;padding:clamp(18px,3vw,30px)}
+.event .tag{background:var(--or);color:#fff}.event .opt{background:#ffffff12;color:#fff;border-color:#ffffff30}.event .opt.g{background:#1f8a5b66;border-color:#4fcf93}.event .opt.f{background:#d9483b66;border-color:#ff8a7d}.event .fb{color:var(--ink)}
+.choice{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}.choice label{font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{font:700 15px var(--fb);padding:9px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:42px}.seg button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.hint{background:var(--or2);border-radius:12px;padding:10px 14px;margin:8px 0;font-weight:600}
+.stars{color:var(--or);letter-spacing:2px;white-space:nowrap}.lock{font-size:13px;font-weight:700;color:var(--bad)}
+.raming{background:var(--sky);border-radius:14px;padding:12px 16px;margin-top:12px}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .3s ease}@keyframes pop{from{transform:translateY(6px);opacity:0}}}
+@media(max-width:600px){table{font-size:13px}}
+.event .btn:not(.o){background:#fff;color:var(--blue);border:2px solid #fff}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.sorts{display:grid;gap:8px;margin:12px 0}.sortrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:8px 12px}
+@media(max-width:620px){.sortrow{grid-template-columns:minmax(0,1fr)}}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;margin:10px 0}.chk{background:var(--bg);border-radius:10px;padding:8px 12px;font-weight:600;cursor:pointer}
+.seg button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.big2{font:500 clamp(18px,2vw,22px)/1.5 var(--fb);margin:8px 0 12px}
+</style>
+</head>
+<body>
+<header><div class="top"><a class="logo" href="#start">De Eindredacteur</a><nav id="nav"></nav></div></header>
+<main id="app"></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const nf=(n,d)=>new Intl.NumberFormat('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
+const r2=n=>Math.round(n*100)/100;
+const p1=n=>(n<0?'−':'')+nf(Math.abs(n),1);
+const F=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parseNum(s){s=String(s).replace(/[€%\s]/g,'').replace('−','-');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return Number(s)}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const MC3=['stijgt','daalt','blijft gelijk'],MC3m=['stijgen','dalen','blijven gelijk'];
+const tbl=(cap,rows)=>`<div class="scroll"><table class="bron"><caption>${cap}</caption>${rows.map(r=>`<tr${r[2]?' class="sum"':''}><td>${r[0]}</td><td class="r">${r[1]}</td></tr>`).join('')}</table></div>`;
+const cv=items=>`<div class="cv"><b>Een juiste uitleg bevat:</b><br>${items.map(i=>'• '+i+' (1)').join('<br>')}</div>`;
+function graph(o){const W=340,H=240,L=46,R=14,T=14,B=38;const X=x=>L+(W-L-R)*(x-o.x[0])/(o.x[1]-o.x[0]),Y=y=>H-B-(H-T-B)*(y-o.y[0])/(o.y[1]-o.y[0]);
+ let s=`<svg class="gr" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria||'grafiek'}"><path d="M${L} ${T}V${H-B}H${W-R}" stroke="currentColor" opacity=".5" fill="none"/>`;
+ s+=`<text x="${W-R}" y="${H-8}" text-anchor="end">${o.xl}</text><text x="8" y="${T+4}">${o.yl}</text>`;
+ (o.ticks||[]).forEach(t=>{if(t.ax==='x')s+=`<text x="${X(t.v)}" y="${H-B+15}" text-anchor="middle" opacity=".75">${t.l}</text><path d="M${X(t.v)} ${H-B}v4" stroke="currentColor" opacity=".5"/>`;else s+=`<text x="${L-6}" y="${Y(t.v)+4}" text-anchor="end" opacity=".75">${t.l}</text><path d="M${L} ${Y(t.v)}h-4" stroke="currentColor" opacity=".5"/>`});
+ (o.lines||[]).forEach(l=>{const d=l.p.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('');s+=`<path d="${d}" stroke="${l.c}" stroke-width="${l.w||3}" fill="none" ${l.dash?'stroke-dasharray="5 5"':''} opacity="${l.op||1}"/>`;if(l.lab){const q=l.p[l.p.length-1];s+=`<text x="${Math.min(X(q[0])+4,W-30)}" y="${Math.max(Y(q[1])-6,T+10)}" fill="${l.c}" style="fill:${l.c};font-weight:700">${l.lab}</text>`}});
+ (o.pts||[]).forEach(q=>{s+=`<path d="M${X(q[0])} ${Y(q[1])}V${H-B}M${X(q[0])} ${Y(q[1])}H${L}" stroke="currentColor" stroke-dasharray="3 4" opacity=".45"/><circle cx="${X(q[0])}" cy="${Y(q[1])}" r="6" fill="#e8762c" stroke="#fff" stroke-width="2"/>`;if(q[2])s+=`<text x="${X(q[0])+9}" y="${Y(q[1])+16}" style="font-weight:700">${q[2]}</text>`});
+ return s+(o.extra?o.extra(X,Y):'')+'</svg>'}
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+
+/* ================= De Eindredacteur – tekstverbanden en signaalwoorden (Nederlands + mvt) ================= */
+const CFG={pre:'er',games:[{h:'spel',lab:'De Eindredacteur'}],vStart:()=>vStart(),bindStart:()=>bindStart(),game:h=>({html:vGame(),bind:bindGame})};
+let S=Object.assign({code:'',drempel:false,talen:null},store.get('er-set',{}));
+function parseCode(c){const m=String(c).trim().toUpperCase().match(/^([A-Z0-9]{1,10})-R(E?)(G?)(F?)(D?)$/);if(!m)return null;return{code:m[0],talen:{en:!!m[2],de:!!m[3],fr:!!m[4]},drempel:!!m[5]}}
+const box=(t,b)=>`<div class="calc"><div><b>${t}</b></div>${b}</div>`;
+const VB=['opsomming','tegenstelling','toegeving','oorzaak-gevolg','reden','doel-middel','voorwaarde','toelichting','vergelijking','conclusie','samenvatting','tijdsvolgorde'];
+const SW=[['opsomming','en, ook, bovendien, verder, ten eerste, daarnaast, tevens'],['tegenstelling','maar, echter, daarentegen, toch, integendeel, in plaats van'],['toegeving','hoewel, weliswaar … maar, ondanks, al, ook al'],['oorzaak-gevolg','doordat, daardoor, als gevolg van, het gevolg is'],['reden','omdat, want, daarom, immers, namelijk, aangezien'],['doel-middel','om … te, zodat, daartoe, met behulp van, opdat'],['voorwaarde','als, indien, mits, tenzij, op voorwaarde dat'],['toelichting','bijvoorbeeld, zoals, namelijk, zo, dat wil zeggen'],['vergelijking','net als, evenals, zoals, eveneens, op dezelfde manier'],['conclusie','dus, concluderend, daaruit volgt, dan ook'],['samenvatting','kortom, samenvattend, al met al, in het kort'],['tijdsvolgorde','eerst, daarna, vervolgens, toen, ten slotte, intussen']];
+const L=[
+{n:1,titel:'Signaalwoorden en verbanden',doel:'Je kunt met signaalwoorden het verband tussen zinnen en zinsdelen benoemen.',steps:[
+ {t:'uitleg',h:'Signaalwoorden wijzen de weg',b:`<p>Een <b>signaalwoord</b> laat zien welk <b>verband</b> er is tussen twee zinnen of zinsdelen. Wie de signaalwoorden ziet, begrijpt de opbouw van een tekst sneller.</p><div class="scroll"><table class="bron"><tr><th>verband</th><th>signaalwoorden</th></tr>${SW.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('')}</table></div>`},
+ {t:'uitleg',h:'Oorzaak of reden?',b:`<ul><li>Bij <b>oorzaak-gevolg</b> gebeurt iets vanzelf, zonder dat iemand kiest: <i>"Doordat het vroor, was de weg glad."</i></li><li>Bij een <b>reden</b> kiest iemand bewust: <i>"Omdat het glad was, bleef ik thuis."</i></li><li>Bij <b>toegeving</b> geef je iets toe, maar blijft je conclusie staan: <i>"Hoewel het glad was, ging ik toch."</i></li></ul><p>Let op: één woord kan meerdere verbanden aangeven. <i>Zoals</i> kan toelichting of vergelijking zijn, <i>namelijk</i> toelichting of reden. Kijk dus altijd naar de betekenis van de zinnen.</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: verbanden benoemen',b:`<p><i>"Steeds meer jongeren kopen tweedehands kleding. Het is goedkoper en bovendien beter voor het milieu. Toch blijft de kledingindustrie groeien."</i></p>${box('Analyse',`<div><b>bovendien</b> → opsomming: een tweede voordeel wordt toegevoegd</div><div><b>toch</b> → tegenstelling: je zou verwachten dat de industrie krimpt, maar ze groeit</div><div>tussen zin 1 en zin 2: <b>reden</b> (zonder signaalwoord): zin 2 geeft de redenen voor zin 1</div>`)}`},
+ {t:'verken',w:'v1',h:'De signaalwoordschakelaar',x:'Kies een signaalwoord en kijk wat er met de betekenis gebeurt.'},
+ {t:'q',k:'r',q:{type:'mc',p:`<i>"Het museum was gratis, ___ was het er niet druk."</i> Welk signaalwoord past het best?`,o:['toch','daardoor','bovendien','zodat'],a:0,fb:'Je verwacht dat het druk is als het gratis is: een tegenstelling.'}},
+ {t:'q',k:'r',q:{type:'mc',p:`Wat is het verschil tussen <i>"Doordat de trein uitviel, kwam ik te laat"</i> en <i>"Omdat de trein uitviel, nam ik de fiets"</i>?`,o:['de eerste zin geeft een oorzaak, de tweede een reden voor een keuze','de eerste zin geeft een reden, de tweede een oorzaak','beide zinnen geven een toegeving','er is geen verschil'],a:0,fb:'Te laat komen overkomt je; de fiets nemen kies je.'}},
+ {t:'q',k:'o',q:{type:'sort',p:'Welk verband geeft het signaalwoord aan?',cats:['opsomming','tegenstelling','toegeving','doel-middel','voorwaarde'],items:[['bovendien',0],['echter',1],['hoewel',2],['zodat',3],['tenzij',4],['daarentegen',1],['mits',4],['weliswaar',2],['tevens',0]],fb:'Bij twijfel: maak een voorbeeldzin met het woord.'}},
+ {t:'q',k:'o',q:{type:'gap',txt:`De bibliotheek gaat op zondag open, {0} meer mensen er kunnen studeren. {1} moet er extra personeel komen. {2} de gemeente extra geld geeft, gaat het plan niet door. {3} is de bibliotheek blij met het plan.`,g:[{o:['zodat','hoewel','tenzij'],a:0},{o:['Daarvoor','Toch','Kortom'],a:0},{o:['Tenzij','Als','Omdat'],a:0},{o:['Al met al','Bijvoorbeeld','Echter'],a:0}],fb:'zodat (doel) · daarvoor (doel-middel) · tenzij (voorwaarde: alleen met extra geld gaat het plan door; met "als" krijg je precies het omgekeerde) · al met al (samenvatting).'}},
+ {t:'q',k:'o',q:{type:'mc',p:`<i>"Veel dieren zijn 's nachts actief. Uilen jagen bijvoorbeeld in het donker."</i> Welk verband bestaat er tussen de twee zinnen?`,o:['toelichting','oorzaak-gevolg','conclusie','tegenstelling'],a:0,fb:'De tweede zin geeft een voorbeeld bij de eerste.'}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:`Extra. <i>"De verkoop van elektrische auto's steeg vorig jaar sterk. Er kwamen subsidies, en de prijzen daalden. Toch rijdt nog maar een klein deel van de Nederlanders elektrisch."</i><br><b>Geef</b> het verband tussen zin 1 en zin 2 en het verband tussen zin 1 en zin 3. Licht je antwoorden toe.`,m:`zin 1 – zin 2: <b>oorzaak-gevolg</b>: de subsidies en de lagere prijzen zijn de oorzaak van de gestegen verkoop (geen signaalwoord, wel te testen met "doordat"). zin 1 – zin 3: <b>tegenstelling</b>: "toch" geeft aan dat je na de sterke stijging iets anders zou verwachten. ${cv(['zin 1 – zin 2: oorzaak-gevolg met toelichting','zin 1 – zin 3: tegenstelling met toelichting'])}`}}]},
+
+{n:2,titel:'Verbanden zonder signaalwoord en verwijswoorden',doel:'Je kunt een verband herkennen dat niet met een signaalwoord is aangegeven en je kunt bepalen waarnaar een verwijswoord verwijst.',steps:[
+ {t:'uitleg',h:'Het signaalwoord ontbreekt',b:`<p>Vaak staat er <b>geen</b> signaalwoord. Je kunt het verband dan vinden met de <b>invultest</b>: zet tussen de zinnen een signaalwoord dat past, zonder dat de betekenis verandert.</p><p><i>"Het concert werd afgelast. De zanger was ziek."</i> → <i>"… afgelast, <b>want</b> de zanger was ziek"</i>: een reden (of oorzaak).</p>`},
+ {t:'uitleg',h:'Verwijswoorden',b:`<p>Een <b>verwijswoord</b> verwijst naar iets wat eerder (of later) in de tekst staat: <i>hij, zij, het, dit, dat, deze, die, daar, daarmee, hiervan, zo'n, zulke</i>. Op het examen vraagt men vaak: <i>"Waarnaar verwijst 'dit' in regel 12?"</i></p><p>Een verwijswoord kan naar een woord verwijzen, maar ook naar een hele zin of een gedachte. Test: vervang het verwijswoord door je antwoord. Klopt de zin dan nog?</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: verwijzing en verband',b:`<p><i>"De gemeente heeft de ijsbaan dit jaar niet opgebouwd. Dat leverde veel boze reacties op. Ze wil er nu een oplossing voor vinden."</i></p>${box('Analyse',`<div><b>Dat</b> → het niet opbouwen van de ijsbaan (een hele gedachte, niet alleen "ijsbaan")</div><div><b>Ze</b> → de gemeente</div><div><b>er … voor</b> → de boze reacties (of: het probleem dat er geen ijsbaan is)</div><div>zin 1 – zin 2: oorzaak-gevolg ("daardoor" past)</div>`)}`},
+ {t:'q',k:'r',q:{type:'mc',p:`<i>"Er staan weinig bomen in de nieuwbouwwijk. In de zomer wordt het er erg warm."</i> Welk signaalwoord past tussen de zinnen zonder dat de betekenis verandert?`,o:['daardoor','toch','bijvoorbeeld','tenzij'],a:0,fb:'Weinig bomen is de oorzaak van de warmte.'}},
+ {t:'q',k:'r',q:{type:'mc',p:`<i>"Veel leerlingen eten 's ochtends niets. Dat is jammer, want een ontbijt helpt bij het concentreren."</i> Waarnaar verwijst <i>"Dat"</i>?`,o:['het feit dat veel leerlingen \'s ochtends niets eten','de leerlingen','het ontbijt','het concentreren'],a:0,fb:'"Dat" verwijst naar de hele gedachte uit de eerste zin.'}},
+ {t:'q',k:'o',q:{type:'sort',p:'Welk verband bestaat er tussen de twee zinnen? (Er staat geen signaalwoord.)',cats:['oorzaak-gevolg','tegenstelling','toelichting','conclusie'],items:[['"De dijk brak door. Het hele dorp liep onder water."',0],['"Mijn broer houdt van drukte. Ik zoek liever de rust op."',1],['"Er zijn veel soorten pasta. Denk aan spaghetti, penne en lasagne."',2],['"Alle drie de proeven mislukten. De methode werkt niet."',3],['"Het stormde de hele nacht. De volgende ochtend lagen er overal takken."',0],['"Vroeger reed de bus elk kwartier. Nu komt hij maar één keer per uur."',1]],fb:'Gebruik de invultest: daardoor · maar · bijvoorbeeld · dus.'}},
+ {t:'q',k:'o',q:{type:'mc',p:`<i>"De school wil leerlingen laten meebeslissen over het nieuwe rooster. Daarvoor komt er in maart een enquête."</i> Waarnaar verwijst <i>"Daarvoor"</i>?`,o:['het laten meebeslissen van leerlingen over het rooster','de school','het nieuwe rooster','maart'],a:0,fb:'De enquête is het middel om leerlingen mee te laten beslissen (doel-middel).'}},
+ {t:'q',k:'o',q:{type:'self',p:`<i>"Sommige mensen denken dat je van chocola puistjes krijgt. Onderzoekers hebben daar nooit bewijs voor gevonden."</i><br><b>Geef</b> het verband tussen de twee zinnen en <b>geef aan</b> waarnaar "daar" verwijst.`,m:`Verband: <b>tegenstelling</b> ("maar" past): wat mensen denken, wordt niet bevestigd door onderzoek. "daar" verwijst naar de gedachte dat je van chocola puistjes krijgt. ${cv(['tegenstelling','"daar" = dat je van chocola puistjes krijgt'])}`}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:`Extra. Schrijf twee zinnen over je eigen school met daartussen een <b>toegeving</b>, eerst met een signaalwoord en daarna zonder. Leg uit hoe een lezer het verband ook zonder signaalwoord kan zien.`,m:`Bijvoorbeeld: "Hoewel ons gebouw oud is, voelen leerlingen zich er thuis." Zonder: "Ons gebouw is oud. Leerlingen voelen zich er thuis." De lezer ziet het verband doordat de tweede zin iets positiefs zegt na iets negatiefs: je verwacht het tegenovergestelde. ${cv(['een toegeving met signaalwoord','dezelfde zinnen zonder signaalwoord met uitleg'])}`}}]},
+
+{n:3,titel:'Verbanden tussen alinea\'s',doel:'Je kunt de functie van een alinea benoemen en het verband tussen alinea\'s geven, zoals op het centraal examen.',steps:[
+ {t:'uitleg',h:'Alinea\'s hebben een functie',b:`<p>Een tekst bestaat uit alinea's die elk een rol spelen. Veelgebruikte functies:</p><ul><li><b>inleiding</b>: het onderwerp wordt geïntroduceerd, vaak met een <b>aanleiding</b> (een actuele gebeurtenis) of een <b>probleemstelling</b>;</li><li><b>uitwerking</b>: een gedachte wordt verder uitgelegd, met voorbeelden of oorzaken;</li><li><b>tegenargument</b> en <b>weerlegging</b>: de schrijver noemt wat anderen vinden en reageert daarop;</li><li><b>conclusie</b>, <b>samenvatting</b> of <b>advies</b>: aan het eind.</li></ul><p>Tussen alinea's bestaan dezelfde verbanden als tussen zinnen: tegenstelling, toelichting, oorzaak-gevolg, enzovoort. Vaak staat het signaalwoord in de eerste zin van de nieuwe alinea.</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: drie alinea\'s',b:`<div class="calc"><div>(1) Steeds meer gemeenten verbieden het afsteken van vuurwerk door particulieren.</div><div>(2) Voorstanders wijzen op de vele gewonden en de schade. Ook dieren hebben veel last van de knallen.</div><div>(3) Toch zijn er ook bezwaren. Vuurwerk hoort voor veel mensen bij oud en nieuw, en handhaven is lastig.</div></div>${box('Analyse',`<div>alinea 1: inleiding (aanleiding: een actuele ontwikkeling)</div><div>alinea 2: uitwerking: argumenten van voorstanders ("ook" = opsomming binnen de alinea)</div><div>verband tussen alinea 2 en 3: <b>tegenstelling</b> ("toch")</div>`)}`},
+ {t:'q',k:'r',q:{type:'mc',p:`Een alinea begint met <i>"Een voorbeeld hiervan is …"</i>. Welk verband heeft deze alinea waarschijnlijk met de vorige?`,o:['toelichting','tegenstelling','conclusie','voorwaarde'],a:0,fb:'De alinea licht de vorige toe met een voorbeeld.'}},
+ {t:'q',k:'r',q:{type:'mc',p:`Een schrijver schrijft: <i>"Sommigen zullen zeggen dat dit te duur is. Maar de kosten vallen mee als je ze over tien jaar verdeelt."</i> Wat doet de schrijver hier?`,o:['een tegenargument noemen en weerleggen','een conclusie trekken','een voorbeeld geven','een probleemstelling geven'],a:0,fb:'Eerst het tegenargument, dan de weerlegging.'}},
+ {t:'q',k:'o',q:{type:'mc',p:`<div class="calc"><div>(1) Vorige week sloot de laatste bank in ons dorp haar deuren.</div><div>(2) Voor ouderen is dat een probleem. Zij doen hun bankzaken vaak nog aan de balie.</div><div>(3) Dat komt doordat veel ouderen niet goed met internetbankieren overweg kunnen.</div><div>(4) Kortom: als de bank verdwijnt, moet er een andere vorm van hulp komen.</div></div>Welke functie heeft alinea 1?`,o:['aanleiding','weerlegging','conclusie','toelichting'],a:0,fb:'Een actuele gebeurtenis die de aanleiding vormt voor de tekst.'}},
+ {t:'q',k:'o',q:{type:'mc',p:`In dezelfde tekst: welk verband bestaat er tussen alinea 2 en alinea 3?`,o:['alinea 3 geeft de oorzaak van wat in alinea 2 staat','alinea 3 vormt een tegenstelling met alinea 2','alinea 3 is een conclusie uit alinea 2','alinea 3 geeft een voorbeeld bij alinea 2'],a:0,fb:'"Dat komt doordat" geeft een oorzaak.'}},
+ {t:'q',k:'o',q:{type:'mc',p:`In dezelfde tekst: welke functie heeft alinea 4?`,o:['conclusie met advies','tegenargument','aanleiding','uitwerking'],a:0,fb:'"Kortom" en een oplossing: een conclusie met een advies.'}},
+ {t:'q',k:'o',q:{type:'order',p:'Zet de alinea\'s van deze tekst over een groen schoolplein in een logische volgorde.',start:'(begin)',end:'(einde)',i:['Daarom moet onze school het plein vergroenen.','Een groen plein is bovendien beter voor de biodiversiteit.','Op warme dagen wordt ons stenen schoolplein bloedheet.','Volgens onderzoekers kan een groen plein tot vier graden koeler zijn.','Een groen plein is goedkoper dan een stenen plein.'],a:[2,3,1,0],fb:'aanleiding/probleem → uitwerking (onderzoek) → extra argument (bovendien) → conclusie (daarom).'}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:`Extra. Een examenvraag luidt: <i>"Welk verband bestaat er tussen alinea 5 en alinea 6? A Alinea 6 bevat een conclusie uit alinea 5. B Alinea 6 bevat een tegenargument bij alinea 5. C Alinea 6 bevat een toelichting op alinea 5."</i><br><b>Leg uit</b> hoe je zo'n vraag systematisch aanpakt.`,m:`Lees de laatste zinnen van alinea 5 en de eerste zinnen van alinea 6. Zoek een signaalwoord; staat er geen, gebruik dan de invultest met de signaalwoorden die bij de antwoorden horen ("dus", "maar", "bijvoorbeeld"). Kies het antwoord waarbij de betekenis van de tekst niet verandert. ${cv(['overgang tussen de alinea\'s lezen','signaalwoord zoeken of invultest per antwoordmogelijkheid'])}`}}]},
+
+{n:4,titel:'Signaalwoorden in Engels, Duits en Frans',doel:'Je kunt in Engelse, Duitse en Franse teksten signaalwoorden herkennen en het verband benoemen.',steps:[
+ {t:'uitleg',h:'Dezelfde verbanden, andere woorden',b:`<p>Bij de leesexamens van Engels, Duits en Frans gaat het vaak om dezelfde verbanden. Ken je de signaalwoorden, dan begrijp je de opbouw zonder elk woord te kennen.</p><div class="scroll"><table class="bron"><tr><th>verband</th><th>Engels</th><th>Duits</th><th>Frans</th></tr>
+ <tr><td><b>opsomming</b></td><td>and, also, moreover, furthermore</td><td>und, auch, außerdem, zudem</td><td>et, aussi, de plus, en outre</td></tr>
+ <tr><td><b>tegenstelling</b></td><td>but, however, on the other hand</td><td>aber, jedoch, dagegen, sondern</td><td>mais, cependant, pourtant, par contre</td></tr>
+ <tr><td><b>toegeving</b></td><td>although, even though, despite</td><td>obwohl, trotz, trotzdem</td><td>bien que, malgré, quand même</td></tr>
+ <tr><td><b>reden/oorzaak</b></td><td>because, since, as, due to</td><td>weil, da, denn, wegen</td><td>parce que, car, puisque, à cause de, grâce à</td></tr>
+ <tr><td><b>gevolg/conclusie</b></td><td>so, therefore, thus</td><td>deshalb, deswegen, daher, also</td><td>donc, alors, c'est pourquoi</td></tr>
+ <tr><td><b>doel</b></td><td>to, in order to, so that</td><td>um … zu, damit</td><td>pour, afin de, afin que</td></tr>
+ <tr><td><b>voorwaarde</b></td><td>if, unless, provided that</td><td>wenn, falls</td><td>si, à condition que</td></tr>
+ <tr><td><b>toelichting</b></td><td>for example, such as</td><td>zum Beispiel, wie</td><td>par exemple, comme</td></tr>
+ <tr><td><b>samenvatting</b></td><td>in short, to sum up</td><td>kurz gesagt, zusammenfassend</td><td>en résumé, bref</td></tr></table></div>`},
+ {t:'uitleg',h:'Pas op voor valse vrienden',b:`<ul><li>Duits <b>also</b> betekent <b>dus</b>, niet "ook" (dat is <i>auch</i>).</li><li>Frans <b>car</b> betekent <b>want</b>.</li><li>Engels <b>since</b> kan "sinds" betekenen (tijd), maar ook "omdat" (reden).</li><li>Duits <b>sondern</b> gebruik je na een ontkenning: <i>nicht …, sondern …</i> (niet …, maar …).</li><li>Frans <b>grâce à</b> (dankzij) en <b>à cause de</b> (door, met een negatief gevolg) geven beide een oorzaak.</li></ul>`},
+ {t:'voorbeeld',h:'Voorbeeld: drie talen',b:`${box('Engels',`<div><i>"The museum is free; <b>however</b>, you have to book a ticket online."</i> → tegenstelling</div>`)}${box('Duits',`<div><i>"Es regnete, <b>also</b> blieben wir zu Hause."</i> → gevolg/conclusie (dus)</div>`)}${box('Frans',`<div><i>"<b>Bien qu'</b>il soit fatigué, il continue à travailler."</i> → toegeving (hoewel)</div>`)}`},
+ {t:'q',k:'r',q:{type:'mc',p:`Duits: <i>"Lena hat viel gelernt, <b>trotzdem</b> war die Prüfung schwer."</i> Welk verband geeft "trotzdem" aan?`,o:['toegeving (toch)','reden (omdat)','opsomming (ook)','doel (om te)'],a:0,fb:'trotzdem = toch / desondanks.'}},
+ {t:'q',k:'r',q:{type:'mc',p:`Engels: <i>"<b>Since</b> the shop was closed, we went home."</i> Wat betekent "since" hier?`,o:['omdat','sinds','hoewel','tenzij'],a:0,fb:'Hier geeft "since" de reden: de winkel was dicht.'}},
+ {t:'q',k:'o',q:{type:'sort',p:'Welk verband geeft het signaalwoord aan?',cats:['opsomming','tegenstelling','toegeving','reden','gevolg/conclusie'],items:[['moreover (Engels)',0],['however (Engels)',1],['obwohl (Duits)',2],['weil (Duits)',3],['donc (Frans)',4],['cependant (Frans)',1],['car (Frans)',3],['also (Duits)',4],['malgré (Frans)',2],['außerdem (Duits)',0]],fb:'Let op de valse vrienden "also" en "car".'}},
+ {t:'q',k:'o',q:{type:'gap',txt:`<i>We wanted to go to the beach, {0} it started to rain. We stayed at home {1} watched a film. {2} the weather, it was a nice day.</i>`,g:[{o:['but','because','so that'],a:0},{o:['and','although','unless'],a:0},{o:['Despite','Because','Therefore'],a:0}],fb:'but (tegenstelling) · and (opsomming) · despite (toegeving).'}},
+ {t:'q',k:'o',q:{type:'gap',txt:`<i>Je ne vais pas au cinéma, {0} je dois travailler. {1}, je viendrai samedi, {2} tu veux bien.</i>`,g:[{o:['car','donc','malgré'],a:0},{o:['Par contre','Par exemple','Parce que'],a:0},{o:['si','bien que','afin de'],a:0}],fb:'car (want) · par contre (daarentegen) · si (als).'}},
+ {t:'q',k:'o',q:{type:'mc',p:`Duits: <i>"Ich fahre mit dem Rad zur Schule, <b>um</b> fit zu bleiben."</i> Welk verband geeft "um … zu" aan?`,o:['doel-middel','tegenstelling','tijdsvolgorde','voorwaarde'],a:0,fb:'um … zu = om … te.'}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:`Extra. Lees de Engelse zinnen: <i>"Many teenagers say they read less than their parents did. Surveys, however, show that young people read a lot online. Therefore, the claim that teenagers do not read may be too simple."</i><br><b>Geef</b> de functie van zin 2 en zin 3 ten opzichte van zin 1.`,m:`Zin 2: <b>tegenstelling</b> ("however"): onderzoek spreekt de bewering uit zin 1 (deels) tegen. Zin 3: <b>conclusie</b> ("therefore"): uit de tegenstelling volgt dat de bewering te eenvoudig is. ${cv(['zin 2: tegenstelling','zin 3: conclusie'])}`}}]}
+];
+
+/* ---------- verken-widget ---------- */
+const SWI={zinnen:[['Lars had niet geleerd','hij haalde een onvoldoende'],['Lars had niet geleerd','hij haalde een voldoende']],
+ w:[['dus','conclusie/gevolg',[0,1]],['maar','tegenstelling',[1,0]],['toch','tegenstelling',[1,0]],['bovendien','opsomming',[2,2]],['want','reden',[1,1]]],
+ oord:['logisch','niet logisch','vreemd: er is geen tweede, gelijksoortig punt']};
+const W={
+v1(el){el.innerHTML=`<div class="seg" role="group" aria-label="Kies de zin">${SWI.zinnen.map((z,i)=>`<button data-z="${i}">zin ${i+1}</button>`).join('')}</div><div class="seg" role="group" aria-label="Kies het signaalwoord" style="margin-top:8px">${SWI.w.map((w,i)=>`<button data-w="${i}">${w[0]}</button>`).join('')}</div><div id="out" class="card" style="margin-top:12px"></div>`;
+ let z=0,w=0;const up=()=>{el.querySelectorAll('[data-z]').forEach(b=>b.classList.toggle('on',+b.dataset.z===z));el.querySelectorAll('[data-w]').forEach(b=>b.classList.toggle('on',+b.dataset.w===w));const s=SWI.w[w],o=s[2][z];
+  $('#out').innerHTML=`<p class="big2">"${SWI.zinnen[z][0]}, <b style="color:var(--or)">${s[0]}</b> ${SWI.zinnen[z][1]}."</p><p><b>Verband:</b> ${s[1]}</p><p><b>Oordeel:</b> <span style="color:${o===0?'var(--ok)':'var(--bad)'}">${SWI.oord[o]}</span>${s[0]==='want'?' – "want" geeft een reden: het tweede deel zou de reden van het eerste moeten zijn, en dat klopt niet.':''}</p>`};
+ el.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{z=+b.dataset.z;up()});el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{w=+b.dataset.w;up()});up()}};
+
+/* ---------- startpagina ---------- */
+function krant(){return`<svg viewBox="0 0 360 210" role="img" aria-label="krantenpagina met gaten waar signaalwoorden ontbreken" style="width:100%;max-width:420px"><rect x="20" y="10" width="320" height="190" rx="10" fill="light-dark(#fbfaf6,#232831)" stroke="var(--line)"/><text x="40" y="44" style="font:800 22px Georgia,serif;fill:var(--ink)">DE EINDREDACTEUR</text><path d="M40 54h280" stroke="var(--ink)" stroke-width="2"/>${[0,1].map(c=>[0,1,2,3,4,5,6].map(r=>{const x=40+c*145,y=74+r*16,gap=(r*3+c)%4===1;return gap?`<rect x="${x}" y="${y-6}" width="40" height="11" rx="3" fill="none" stroke="var(--or)" stroke-width="2" stroke-dasharray="4 3"/><rect x="${x+46}" y="${y-4}" width="${84}" height="6" rx="3" fill="var(--soft)" opacity=".45"/>`:`<rect x="${x}" y="${y-4}" width="130" height="6" rx="3" fill="var(--soft)" opacity=".45"/>`}).join('')).join('')}<text x="255" y="196" style="font:700 15px var(--fh);fill:var(--or)" transform="rotate(-8 255 196)">daarom?</text></svg>`}
+function vStart(){const t=S.talen||{en:true,de:true,fr:true};return`<div class="grid2 pop"><div><span class="tag">Nederlands · havo en vwo · leesvaardigheid (ook voor Engels, Duits en Frans)</span><h1>De Eindredacteur</h1><p>Vlak voor de deadline zijn uit de artikelen van de krant alle verbindingswoorden verdwenen. Jij bent de eindredacteur: zet ze terug en controleer of de opbouw klopt. In vier levels leer je signaalwoorden en verbanden herkennen, verbanden zonder signaalwoord vinden, de functie van alinea's benoemen en signaalwoorden in Engels, Duits en Frans gebruiken.</p>
+ <div class="row"><a class="btn o" href="#level-1">Begin bij level 1</a><a class="btn ghost" href="#spel">Naar de redactie</a></div><p class="small muted" style="margin-top:12px">${progTxt()}</p></div><div>${krant()}</div></div>${levelCards()}
+ <div class="card" style="margin-top:20px"><h3>Talen in de krant</h3>${S.code?`<p class="small muted">Je docent heeft de talen gekozen met de klascode.</p>`:`<div class="checks"><label class="chk"><input type="checkbox" checked disabled> Nederlands</label><label class="chk"><input type="checkbox" id="t-en" ${t.en?'checked':''}> Engels</label><label class="chk"><input type="checkbox" id="t-de" ${t.de?'checked':''}> Duits</label><label class="chk"><input type="checkbox" id="t-fr" ${t.fr?'checked':''}> Frans</label></div>`}
+ <h3>Klascode</h3><p class="small muted">Met een klascode krijgt de hele klas dezelfde artikelen, talen en antwoordvolgorde.</p><div class="row"><input id="code" type="text" placeholder="bijvoorbeeld 4VB-REGF" value="${esc(S.code)}" aria-label="Klascode" style="max-width:220px"><button class="btn" id="codeBtn">Gebruiken</button><span id="codeMsg" class="small"></span></div>
+ <p class="small muted">${S.code?`Actief: <b>${esc(S.code)}</b>`:'Geen klascode.'}</p></div>
+ <p class="small muted" style="margin-top:18px">Alle artikelen zijn voor deze tool geschreven. Docent? De <a href="de-eindredacteur-docent.html">docentenhandleiding en de klascodemaker</a> staan op een aparte pagina (met wachtwoord). <a href="./">← Alle tools voor Nederlands</a></p>`}
+function bindStart(){['en','de','fr'].forEach(k=>{const c=$('#t-'+k);if(c)c.onchange=()=>{S.talen=Object.assign({en:true,de:true,fr:true},S.talen,{[k]:c.checked});store.set('er-set',S);G=null}});
+ $('#codeBtn').onclick=()=>{const v=$('#code').value;if(!v.trim()){S={code:'',drempel:false,talen:null};store.set('er-set',S);G=null;route();return}const c=parseCode(v);if(!c){$('#codeMsg').textContent='Deze code klopt niet. Vraag je docent.';return}S=c;store.set('er-set',S);G=null;route()}}
+
+/* ---------- het spel ---------- */
+const ART=[
+ {taal:'nl',kop:'Schoolplein Waalschool wordt groen',txt:`De gemeente wil het schoolplein van de Waalschool vergroenen. {0} komen er bomen, plantenbakken en een moestuin. {1} wordt een deel van de tegels weggehaald, {2} regenwater beter in de grond kan zakken. Niet iedereen is enthousiast. Sommige ouders vinden de plannen {3} te duur. {4} de gemeente het grootste deel betaalt, moet de school zelf ook 20 000 euro bijdragen. De directeur vindt dat bedrag het waard: "Een groen plein is in de zomer koeler. {5} spelen kinderen er langer buiten."`,
+  g:[['Zo','Toch','Kortom'],['Bovendien','Daarentegen','Tenzij'],['zodat','hoewel','want'],['echter','daardoor','bijvoorbeeld'],['Hoewel','Omdat','Zodat'],['Daardoor','Bovendien','Toch']],
+  v:{p:'Welk verband bestaat er tussen de zin "Niet iedereen is enthousiast" en het begin van het artikel?',o:['tegenstelling','oorzaak-gevolg','toelichting','conclusie'],a:0}},
+ {taal:'nl',kop:'Schermen houden jongeren wakker',txt:`Jongeren slapen gemiddeld korter dan tien jaar geleden. Onderzoekers wijzen vooral naar het gebruik van schermen in bed. Het blauwe licht van een scherm remt {0} de aanmaak van melatonine, een stof die je slaperig maakt. {1} blijven jongeren 's avonds langer wakker. {2} houden spannende berichten het brein actief. {3} je je telefoon een uur voor het slapengaan weglegt, val je gemiddeld twintig minuten eerder in slaap. {4}: wie beter wil slapen, houdt het scherm uit de slaapkamer.`,
+  g:[['namelijk','echter','tenzij'],['Daardoor','Hoewel','Daarentegen'],['Daarnaast','Daardoor','Kortom'],['Als','Hoewel','Omdat'],['Kortom','Bijvoorbeeld','Bovendien']],
+  v:{p:'Welke functie heeft de laatste zin van het artikel?',o:['conclusie met advies','voorbeeld','tegenargument','aanleiding'],a:0}},
+ {taal:'en',kop:'Plastic-free week a success',txt:`Last month, our school organised a plastic-free week. Students brought reusable bottles, {0} the canteen stopped selling drinks in plastic. The results were impressive: the amount of waste fell by half. {1}, not everyone was happy. Some students complained that the new bottles were expensive. {2} the extra costs, most students want to repeat the experiment. The school will {3} organise a second plastic-free week in spring. {4}, a small change can make a big difference.`,
+  g:[['and','although','unless'],['However','Therefore','For example'],['Despite','Because of','Unless'],['therefore','however','instead'],['In short','For instance','Moreover']],
+  v:{p:'Welk verband geeft "Despite the extra costs" aan?',o:['toegeving','reden','doel-middel','opsomming'],a:0}},
+ {taal:'de',kop:'Neue Fahrradstraße in der Innenstadt',txt:`In unserer Stadt soll eine neue Fahrradstraße entstehen. Radfahrer haben dort Vorrang, {0} Autos dürfen nur langsam fahren. Viele Eltern begrüßen den Plan, {1} ihre Kinder dann sicherer zur Schule fahren können. Die Geschäftsleute sind {2} skeptisch: Sie fürchten weniger Kunden. {3} die Stadt neue Parkplätze in der Nähe verspricht, bleiben sie besorgt. Im März entscheidet der Gemeinderat. {4} wird der Plan vielleicht noch geändert.`,
+  g:[['und','obwohl','deshalb'],['weil','obwohl','trotzdem'],['jedoch','deshalb','zum Beispiel'],['Obwohl','Weil','Damit'],['Bis dahin','Obwohl','Zum Beispiel']],
+  v:{p:'Welk verband geeft "weil" aan in de zin over de ouders?',o:['reden','tegenstelling','toegeving','voorwaarde'],a:0}},
+ {taal:'fr',kop:'La cantine bio, un succès',txt:`Depuis septembre, la cantine de notre collège sert des repas bio. Les élèves mangent plus de légumes {0} les menus sont plus variés. {1}, les repas coûtent un peu plus cher. {2} ce prix plus élevé, la plupart des parents sont satisfaits. La cantine achète {3} ses produits chez des agriculteurs de la région, {4} réduire le transport. {5}, la cantine bio est un succès.`,
+  g:[['et','mais','donc'],['Cependant','Donc','Par exemple'],['Malgré','Grâce à','Parce que'],['aussi','cependant','donc'],['afin de','bien que','parce que'],['En résumé','Par contre','Par exemple']],
+  v:{p:'Welk verband geeft "afin de" aan?',o:['doel-middel','oorzaak-gevolg','toegeving','samenvatting'],a:0}}];
+const TAAL={nl:'Nederlands',en:'Engels',de:'Duits',fr:'Frans'};
+let G=null;
+function shuf(a,R){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newGame(){const seedStr=(S.code||'')+'er'+(S.code?'':Date.now());const R=rng(hash(seedStr));const t=Object.assign({en:true,de:true,fr:true},S.talen||{});
+ const arts=ART.filter(a=>a.taal==='nl'||t[a.taal]).map(a=>({a,ord:a.g.map(o=>shuf(o.map((_,j)=>j),R)),vord:shuf(a.v.o.map((_,j)=>j),R)}));
+ G={i:0,phase:'intro',pt:0,max:arts.reduce((s,x)=>s+x.a.g.length+2,0),fout:0,arts,st:{},log:[]}}
+function vGame(){if(!G)newGame();const g=G;
+ const head=`<span class="tag">De Eindredacteur</span><h2>${g.phase==='intro'?'De krant moet vanavond naar de drukker':g.phase==='eind'?'De krant ligt bij de drukker':'Artikel '+(g.i+1)+' van '+g.arts.length}</h2><div class="kpis"><div class="kpi"><small>Punten</small><b>${g.pt}</b></div><div class="kpi"><small>Fouten in de krant</small><b>${g.fout}</b></div><div class="kpi"><small>Artikelen klaar</small><b>${g.phase==='eind'?g.arts.length:g.i} van ${g.arts.length}</b></div></div>`;
+ if(g.phase==='intro')return head+`<div class="card pop"><p>Je krijgt ${g.arts.length} artikelen (${[...new Set(g.arts.map(x=>TAAL[x.a.taal]))].join(', ')}). Bij elk artikel:</p><ol><li>Kies bij elk gat het signaalwoord dat het verband het best weergeeft (1 punt per gat).</li><li>Beantwoord daarna één vraag over het verband in de tekst (2 punten).</li></ol><p>Lees eerst het hele artikel voordat je kiest. Fouten die je laat staan, komen in de krant.</p><button class="btn o" id="go">Begin met redigeren</button></div>`;
+ if(g.phase==='eind')return head+`<div class="card pop"><p class="big">${g.pt} van ${g.max} punten</p><div class="scroll"><table class="bron"><tr><th>Artikel</th><th>Taal</th><th class="r">Gaten goed</th><th>Verbandvraag</th></tr>${g.log.map(l=>`<tr><td>${l.k}</td><td>${l.t}</td><td class="r">${l.g}</td><td>${l.v?'✔':'✘'}</td></tr>`).join('')}</table></div>
+ <h3>Terugblik</h3><p>Kies een gat dat je fout had. <b>Leg uit</b> welk verband er nodig was en waarom het woord dat jij koos niet paste.</p><textarea id="refl" aria-label="Terugblik"></textarea><div class="row" style="margin-top:12px"><button class="btn o" id="copy">Kopieer mijn resultaat</button><button class="btn ghost" id="again">Opnieuw</button><span id="cmsg" class="small"></span></div></div>`;
+ const x=g.arts[g.i],a=x.a,st=g.st;
+ const tx=a.txt.replace(/\{(\d)\}/g,(m,d)=>{d=+d;if(st.chk){const ok=st.sel[d]===0;return`<b style="color:${ok?'var(--ok)':'var(--bad)'}">${a.g[d][st.sel[d]]}</b>${ok?'':` <span class="small">(${a.g[d][0]})</span>`}`}return`<select data-g="${d}" aria-label="Gat ${d+1}"><option value="">…</option>${x.ord[d].map(j=>`<option value="${j}" ${st.sel&&st.sel[d]===j?'selected':''}>${a.g[d][j]}</option>`).join('')}</select>`});
+ let h=`<div class="card pop" lang="${a.taal}"><span class="tag">${TAAL[a.taal]}</span><h3 style="font-family:Georgia,serif;font-size:24px;margin:.3em 0">${a.kop}</h3><p style="line-height:2.4;font-family:Georgia,serif;font-size:17px">${tx}</p></div>`;
+ if(!st.chk)h+=`<div class="row" style="margin-top:12px"><button class="btn o" id="chk">Controleer de gaten</button><span id="msg" class="small"></span></div>`;
+ else{h+=`<div class="fb ${st.goed===a.g.length?'':'n'}" style="margin-top:12px"><b>${st.goed} van ${a.g.length} gaten goed.</b></div><div class="card" style="margin-top:12px"><p><b>${a.v.p}</b></p>`;
+  if(st.v==null)h+=`<div class="opts">${x.vord.map(j=>`<button class="opt" data-v="${j}">${a.v.o[j]}</button>`).join('')}</div>`;
+  else h+=`<div class="fb ${st.v===a.v.a?'':'f'}"><b>${st.v===a.v.a?'Goed!':'Niet goed.'}</b> Het juiste antwoord is: ${a.v.o[a.v.a]}.</div><div style="margin-top:12px"><button class="btn o" id="nx">${g.i<g.arts.length-1?'Volgend artikel':'Naar de drukker'}</button></div>`;
+  h+='</div>'}
+ return head+h}
+function bindGame(){const g=G;
+ if(g.phase==='intro'){$('#go').onclick=()=>{g.phase='ronde';g.st={sel:[]};route()};return}
+ if(g.phase==='eind'){$('#again').onclick=()=>{newGame();route()};$('#copy').onclick=()=>copyTxt(`De Eindredacteur${S.code?' · klascode '+S.code:''}\nPunten: ${g.pt} van ${g.max}\nFouten in de krant: ${g.fout}\nTerugblik: ${$('#refl').value}`);return}
+ const x=g.arts[g.i],a=x.a,st=g.st;
+ document.querySelectorAll('[data-g]').forEach(s=>s.onchange=()=>{st.sel[+s.dataset.g]=s.value===''?undefined:+s.value});
+ if($('#chk'))$('#chk').onclick=()=>{if(a.g.some((_,d)=>st.sel[d]==null)){$('#msg').textContent='Vul eerst alle gaten in.';return}st.chk=true;st.goed=a.g.filter((_,d)=>st.sel[d]===0).length;g.pt+=st.goed;g.fout+=a.g.length-st.goed;route()};
+ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{st.v=+b.dataset.v;const ok=st.v===a.v.a;if(ok)g.pt+=2;g.log.push({k:a.kop,t:TAAL[a.taal],g:st.goed+' van '+a.g.length,v:ok});route()});
+ if($('#nx'))$('#nx').onclick=()=>{g.i++;g.st={sel:[]};if(g.i>=g.arts.length)g.phase='eind';route();window.scrollTo({top:0})}}
+
+
+/* ---------- level-engine (gedeeld door alle KlasTools) ---------- */
+const slider=(id,l,min,max,st,v)=>`<div class="sl"><label for="${id}">${l}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${st}" value="${v}"><output id="${id}o"></output></div>`;
+const val=id=>+document.getElementById(id).value;const setO=(id,t)=>{document.getElementById(id+'o').textContent=t};
+let P=store.get(CFG.pre+'-prog',{});const saveP=()=>store.set(CFG.pre+'-prog',P);
+function lvScore(n){const lv=L[n-1],p=P[n]||{};let t=0,s=0,done=0,tot=0;lv.steps.forEach((st,i)=>{if(st.t==='q'){tot++;if(p[i]!=null)done++;if(st.k==='o'){t++;s+=(p[i]?.s||0)}}});return{t,s,done,tot}}
+const locked=n=>S.drempel&&n>1&&(()=>{const x=lvScore(n-1);return x.s<x.t*2/3})();
+function renderNav(route){$('#nav').innerHTML=[`<a href="#start" class="${route==='start'?'on':''}">Start</a>`,...L.map(l=>{const x=lvScore(l.n);return`<a href="#level-${l.n}" class="lv ${route==='level-'+l.n?'on':''} ${x.done===x.tot?'done':''} ${locked(l.n)?'lock':''}" aria-label="Level ${l.n}" title="${l.titel}">${l.n}</a>`}),...CFG.games.map(g=>`<a href="#${g.h}" class="${route===g.h?'on':''}">${g.lab}</a>`)].join('')}
+let cur={lv:1,i:0};
+const levelCards=()=>`<div class="levels">${L.map(l=>{const x=lvScore(l.n);return`<a class="lvcard" href="#level-${l.n}"><span class="num">${l.n}</span><b>${l.titel}</b><span class="small muted">${l.doel}</span>${locked(l.n)?'<div class="lock">Eerst level '+(l.n-1)+' afronden</div>':''}<div class="bar"><i style="width:${x.tot?100*x.done/x.tot:0}%"></i></div></a>`}).join('')}</div>`;
+const progTxt=()=>{const tot=L.reduce((a,l)=>a+lvScore(l.n).done,0),all=L.reduce((a,l)=>a+lvScore(l.n).tot,0);return`Je hebt ${tot} van de ${all} vragen gemaakt. Je voortgang blijft alleen op deze laptop bewaard.`};
+function vLevel(n){const lv=L[n-1];if(locked(n))return`<div class="card"><h2>Level ${n} is nog op slot</h2><p>Je docent heeft een drempel ingesteld: maak eerst minstens twee derde van de oefenvragen van level ${n-1} goed.</p><a class="btn o" href="#level-${n-1}">Naar level ${n-1}</a></div>`;
+ if(cur.lv!==n)cur={lv:n,i:0};const p=P[n]||{},N=lv.steps.length;
+ const dots=lv.steps.map((st,i)=>{const r=p[i];const c=st.t==='q'&&r?(r.s>=1?'g':r.s>0?'':'f'):'';return`<button data-go="${i}" class="${i===cur.i?'cur':''} ${c}" aria-label="Stap ${i+1}">${i+1}</button>`}).join('')+`<button data-go="${N}" class="${cur.i===N?'cur':''}" aria-label="Afronding">✓</button>`;
+ return`<div class="pop"><span class="tag">Level ${n}</span><h2>${lv.titel}</h2><p class="muted" style="margin:0"><b>Leerdoel:</b> ${lv.doel}</p><div class="steps">${dots}</div><div class="card">${cur.i<N?vStep(lv,cur.i):vDone(n)}</div>
+ <div class="nav2"><button class="btn ghost" id="prev" ${cur.i===0?'disabled':''}>Vorige</button>${cur.i<N?'<button class="btn o" id="next">Volgende</button>':(n<L.length?`<a class="btn o" href="#level-${n+1}">Naar level ${n+1}</a>`:`<a class="btn o" href="#${CFG.games[0].h}">Naar het spel</a>`)}</div></div>`}
+const lab={uitleg:'Uitleg',voorbeeld:'Voorbeeld',verken:'Verkennen',r:'Redeneervraag',o:'Oefenvraag'};
+function vStep(lv,i){const st=lv.steps[i];if(st.t==='uitleg'||st.t==='voorbeeld')return`<span class="tag">${lab[st.t]}</span><h3>${st.h}</h3>${st.b}`;
+ if(st.t==='verken')return`<span class="tag">Verkennen</span><h3>${st.h||'Probeer het uit'}</h3><p class="muted">${st.x||'Verander de instellingen en controleer je antwoorden op de redeneervragen.'}</p><div id="widget"></div>`;
+ const q=st.q;return`<span class="tag ${st.ex?'ex':''}">${lab[st.k]}${st.ex?' · extra':''}</span><div>${q.p}</div><div>${vQ(q)}</div><div id="fb"></div>`}
+function vQ(q){if(q.type==='mc')return`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-o="${j}">${o}</button>`).join('')}</div>`;
+ if(q.type==='num')return`<div class="row" style="margin-top:12px">${q.pre?`<b>${q.pre}</b>`:''}<input id="ans" type="text" inputmode="decimal" style="max-width:160px" aria-label="Antwoord">${q.post?`<span class="muted">${q.post}</span>`:''}<button class="btn" id="chk">Controleer</button></div>`;
+ if(q.type==='gap')return`<p style="line-height:2.6">${q.txt.replace(/\{(\d)\}/g,(m,d)=>`<b>(${+d+1})</b> <select data-g="${d}" aria-label="Keuze ${+d+1}"><option value="">kies…</option>${q.g[d].o.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select>`)}</p><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='sort')return`<div class="sorts">${q.items.map((it,j)=>`<div class="sortrow"><span>${it[0]}</span><select data-s="${j}" aria-label="Indeling ${j+1}"><option value="">kies…</option>${q.cats.map((c,k)=>`<option value="${k}">${c}</option>`).join('')}</select></div>`).join('')}</div><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='order')return`<div style="display:grid;gap:8px;margin:12px 0"><div class="row"><span class="formula" style="margin:0">${q.start}</span></div>${q.a.map((_,j)=>`<div class="row"><b>→</b><select data-r="${j}" aria-label="Plek ${j+1}"><option value="">kies…</option>${q.i.map((it,k)=>`<option value="${k}">${it}</option>`).join('')}</select></div>`).join('')}<div class="row"><b>→</b><span class="formula" style="margin:0">${q.end}</span></div></div><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='self')return`<textarea id="ans" placeholder="Schrijf hier je antwoord" aria-label="Jouw antwoord"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="show">Bekijk het nakijkmodel</button></div>`}
+function vDone(n){const x=lvScore(n),ok=x.s>=x.t*2/3;return`<span class="tag">Afronding</span><h3>Level ${n} klaar?</h3><p class="big">${nf(x.s,x.s%1?1:0)} van ${x.t}</p><p>oefenvragen goed.</p><div class="fb ${ok?'':'n'}">${ok?'Goed gedaan! Ga door naar het volgende level.':`Advies: maak eerst minstens ${Math.ceil(x.t*2/3)} van de ${x.t} oefenvragen goed. Kijk nog eens naar de uitleg en de voorbeelden.`}</div><p class="small muted" style="margin-top:14px">Je kunt elke vraag opnieuw maken door op het nummer te klikken.</p>`}
+function rec(n,i,s){(P[n]=P[n]||{})[i]={s};saveP();renderNav('level-'+n);const b=document.querySelector(`.steps [data-go="${i}"]`);if(b){b.classList.remove('g','f');if(s>=1)b.classList.add('g');else if(s<=0)b.classList.add('f')}}
+function fb(ok,html,cls){$('#fb').innerHTML=`<div class="fb ${cls||(ok?'':'f')} pop"><b>${ok?'Goed!':'Niet goed.'}</b> ${html||''}</div>`}
+function bindLevel(n){const lv=L[n-1];if(!lv||locked(n))return;document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{cur.i=+b.dataset.go;route()});
+ const pv=$('#prev');if(pv)pv.onclick=()=>{cur.i--;route()};const nx=$('#next');if(nx)nx.onclick=()=>{cur.i++;route();window.scrollTo({top:0})};
+ if(cur.i>=lv.steps.length)return;const st=lv.steps[cur.i];if(st.t==='verken'){W[st.w]($('#widget'));return}if(st.t!=='q')return;const q=st.q,i=cur.i;
+ if(q.type==='mc')document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.o===q.a;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.o===q.a)x.classList.add('g')});if(!ok)b.classList.add('f');fb(ok,q.fb);rec(n,i,ok?1:0)});
+ if(q.type==='num'){const go=()=>{const v=parseNum($('#ans').value);if(isNaN(v)){$('#fb').innerHTML='<div class="fb n">Vul een getal in.</div>';return}const ok=Math.abs(v-q.a)<=(q.tol??.005);$('#chk').disabled=true;$('#ans').disabled=true;fb(ok,(ok?'':`Het juiste antwoord is <b>${q.pre||''}${nf(q.a,Number.isInteger(q.a)?0:String(q.a).split('.')[1].length)}</b>${q.post?' '+q.post:''}.`)+q.fb);rec(n,i,ok?1:0)};$('#chk').onclick=go;$('#ans').onkeydown=e=>{if(e.key==='Enter')go()}}
+ if(q.type==='gap')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-g]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Kies bij elk vakje een woord.</div>';return}let g=0;sel.forEach(s=>{const ok=+s.value===q.g[+s.dataset.g].a;if(ok)g++;s.style.borderColor=ok?'var(--ok)':'var(--bad)';s.disabled=true});const ok=g===sel.length;$('#chk').disabled=true;fb(ok,q.fb);rec(n,i,ok?1:0)};
+ if(q.type==='sort')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-s]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Deel elk onderdeel in.</div>';return}let g=0;sel.forEach(s=>{const ok=+s.value===q.items[+s.dataset.s][1];if(ok)g++;s.style.borderColor=ok?'var(--ok)':'var(--bad)';s.disabled=true});const ok=g===sel.length,sc=ok?1:g>=sel.length-1&&sel.length>3?.5:0;$('#chk').disabled=true;fb(ok,(ok?'':`${g} van de ${sel.length} goed. `)+q.fb,ok?'':sc?'n':'f');rec(n,i,sc)};
+ if(q.type==='order')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-r]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Kies voor elke plek een schakel.</div>';return}const ok=sel.every((s,j)=>+s.value===q.a[j]);sel.forEach((s,j)=>{s.disabled=true;s.style.borderColor=+s.value===q.a[j]?'var(--ok)':'var(--bad)'});$('#chk').disabled=true;fb(ok,q.fb);rec(n,i,ok?1:0)};
+ if(q.type==='self')$('#show').onclick=()=>{$('#show').disabled=true;$('#fb').innerHTML=`<div class="fb n pop"><b>Nakijkmodel</b><div>${q.m}</div><p style="margin:10px 0 6px"><b>Vergelijk met jouw antwoord. Hoeveel punten zou je jezelf geven?</b></p><div class="row"><button class="btn" data-sc="1">Alles goed</button><button class="btn ghost" data-sc=".5">Deels goed</button><button class="btn ghost" data-sc="0">Niet goed</button></div></div>`;
+  document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{rec(n,i,+b.dataset.sc);document.querySelectorAll('[data-sc]').forEach(x=>x.disabled=true);b.classList.remove('ghost');b.classList.add('o')})}}
+/* gebeurtenisvraag (spel) */
+function evQ(q){return`<p><b>${q.p}</b></p>${q.type==='num'?`<div class="row"><input id="eans" type="text" inputmode="decimal" style="max-width:150px" aria-label="Antwoord"><span>${q.post||''}</span><button class="btn o" id="echk">Controleer</button></div>`:`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-e="${j}">${o}</button>`).join('')}</div>`}`}
+function bindEvQ(q,done){document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>done(+b.dataset.e===q.a));if($('#echk'))$('#echk').onclick=()=>{const v=parseNum($('#eans').value);if(isNaN(v))return;done(Math.abs(v-q.a)<=(q.tol||.005))}}
+async function copyTxt(t){try{await navigator.clipboard.writeText(t);$('#cmsg').textContent='Gekopieerd!'}catch(e){$('#cmsg').textContent='Kopiëren lukt hier niet; maak een screenshot.'}}
+/* ---------- router ---------- */
+function route(){const h=(location.hash||'#start').slice(1),app=$('#app');let r=h;const m=h.match(/^level-(\d)$/);
+ if(m&&+m[1]>=1&&+m[1]<=L.length){const n=+m[1];app.innerHTML=vLevel(n);bindLevel(n)}
+ else if(CFG.games.some(g=>g.h===h)){const o=CFG.game(h);app.innerHTML=o.html;o.bind&&o.bind()}
+ else{r='start';app.innerHTML=CFG.vStart();CFG.bindStart()}renderNav(r)}
+window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0})});
+
+route();
+}
+</script>
+</body>
+</html>
