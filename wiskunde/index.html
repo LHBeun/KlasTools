@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KlasTools – Wiskunde</title>
+<style>
+/* VOICE: rustig en zakelijk; vakpagina voor collega's
+   IDEA: hetzelfde schoolbord als de startpagina, nu in de vakkleur van wiskunde
+   PICTURE: per tool een grote kaart met een kleine illustratie en twee duidelijke knoppen
+   COLOUR and TYPE: eigen vakkleur op antraciet; systeemlettertypes (offline)
+   LAYOUT: kop met kruimelpad, toolkaarten, daarna een vooruitblik */
+:root{color-scheme:light dark;--fh:ui-rounded,"SF Pro Rounded","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--fb:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+--bg:light-dark(#f3f1ec,#13171b);--card:light-dark(#fff,#1d2329);--ink:light-dark(#1c2127,#eef0f1);--soft:light-dark(#5b626c,#a8afb7);--line:light-dark(#e1ddd4,#313941);--mus:#f4a259;--mus2:light-dark(#fde8d6,#3a2a1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+.head{background:var(--mus);color:#1c2127;padding:clamp(26px,4vw,52px) max(5vw,16px)}
+.in{max-width:1100px;margin:auto}.crumb{font-weight:700;font-size:15px}.crumb a{color:inherit}
+.head h1{font-size:clamp(36px,5vw,54px);font-weight:800;margin-top:8px}.head p{max-width:62ch;margin:0}
+main{padding:clamp(24px,4vw,48px) max(5vw,16px) 70px}
+.tool{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:26px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);align-items:center}
+@media(max-width:640px){.tool{grid-template-columns:minmax(0,1fr)}.tool svg{max-width:220px}}
+.tool svg{width:100%;height:auto}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.meta span{font-size:13.5px;font-weight:700;background:var(--mus2);padding:3px 11px;border-radius:999px;white-space:nowrap}
+.tool h2{font-size:30px}.tool p{margin:0 0 10px}.soft{color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:800 16px var(--fb);text-decoration:none;border-radius:14px;padding:12px 20px;min-height:48px;background:#1c2127;color:#fff}
+.btn.y{background:var(--mus);color:#1c2127}.btn:focus-visible{outline:3px solid #e04a3b;outline-offset:2px}
+.soon{margin-top:22px;border:2px dashed var(--line);border-radius:22px;padding:20px 24px}.soon h3{font-size:20px}
+footer{color:var(--soft);font-size:14px;text-align:center;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<div class="head"><div class="in"><div class="crumb"><a href="../">KlasTools</a> / Wiskunde</div><h1>Wiskunde</h1><p>Tools voor wiskunde A en B, gericht op het centraal examen en niet gebonden aan een lesmethode. Elke tool heeft een ingebouwd GR-paneel; de vragen volgen de examenregels ("Bereken" met GR, "Bereken exact" zonder).</p></div></div>
+<main><div class="in">
+<article class="tool" style="margin-top:0">
+ <svg viewBox="0 0 220 150" role="img" aria-label="De Algenbloei"><rect x="10" y="10" width="200" height="130" rx="14" fill="#1b3a5c"/><path d="M24.0 126.8 L33.0 126.2 L42.0 125.5 L51.0 124.5 L60.0 123.1 L69.0 121.2 L78.0 118.6 L87.0 115.2 L96.0 110.7 L105.0 105.1 L114.0 98.3 L123.0 90.5 L132.0 82.0 L141.0 73.3 L150.0 64.8 L159.0 57.1 L168.0 50.4 L177.0 44.9 L186.0 40.5 L195.0 37.2" stroke="#3aa36b" stroke-width="4" fill="none"/><circle cx="24" cy="126.8" r="3" fill="#7fd3a5"/><circle cx="42" cy="125.6" r="3" fill="#7fd3a5"/><circle cx="60" cy="123.4" r="3" fill="#7fd3a5"/><circle cx="78" cy="119.1" r="3" fill="#7fd3a5"/><circle cx="96" cy="111.6" r="3" fill="#7fd3a5"/><circle cx="114" cy="99.8" r="3" fill="#7fd3a5"/><text x="24" y="32" font-family="ui-rounded,Segoe UI,system-ui,sans-serif" font-weight="800" font-size="13" fill="#f3f1ea">De Algenbloei</text></svg>
+ <div><h2>De Algenbloei</h2><div class="meta"><span>wiskunde A</span><span>havo en vwo</span><span>groeimodellen</span><span>± 3 lessen</span></div><p>Lineaire, exponentiële en logistische groei, verdubbelings- en halveringstijd en het kiezen van een model. In het spel voorspelt de leerling als wiskundige van de gemeente hoe een algenbloei zich ontwikkelt; gaandeweg blijkt dat exponentiële groei niet eindeloos doorgaat.</p><p class="soft">Klascode: dezelfde metingen voor de hele klas.</p>
+ <div class="btns"><a class="btn y" href="algenbloei.html">Speel de tool</a><a class="btn" href="algenbloei-docent.html">🔒 Docentenhandleiding</a></div></div>
+</article>
+<article class="tool" style="margin-top:20px">
+ <svg viewBox="0 0 220 150" role="img" aria-label="Functiedetective"><rect x="10" y="10" width="200" height="130" rx="14" fill="#2b2350"/><path d="M20 85H200M110 40V135" stroke="#f3f1ea" opacity=".3"/><path d="M24.0 125.0 L33.0 109.1 L42.0 95.0 L51.0 82.7 L60.0 72.0 L69.0 63.2 L78.0 56.1 L87.0 50.7 L96.0 47.1 L105.0 45.3 L114.0 45.2 L123.0 46.8 L132.0 50.2 L141.0 55.4 L150.0 62.3 L159.0 71.0 L168.0 81.4 L177.0 93.6 L186.0 107.5 L195.0 123.2" stroke="#e05a5a" stroke-width="6" opacity=".6" fill="none"/><path d="M24.0 125.0 L33.0 109.1 L42.0 95.0 L51.0 82.7 L60.0 72.0 L69.0 63.2 L78.0 56.1 L87.0 50.7 L96.0 47.1 L105.0 45.3 L114.0 45.2 L123.0 46.8 L132.0 50.2 L141.0 55.4 L150.0 62.3 L159.0 71.0 L168.0 81.4 L177.0 93.6 L186.0 107.5 L195.0 123.2" stroke="#c39be0" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/><text x="24" y="32" font-family="ui-rounded,Segoe UI,system-ui,sans-serif" font-weight="800" font-size="13" fill="#f3f1ea">Functiedetective</text></svg>
+ <div><h2>Functiedetective</h2><div class="meta"><span>wiskunde B</span><span>4 havo en 4 vwo</span><span>functies en transformaties</span><span>losse levels per hoofdstuk</span></div><p>Lijnen en parabolen, transformaties, wortel- en exponentiële functies, gebroken functies en sinusoïden. In het spel krijgt de leerling acht grafieken als "bewijsstuk" en zoekt de formule: eerst de soort functie, dan de parameters.</p><p class="soft">Klascode: dezelfde zaken voor de hele klas.</p>
+ <div class="btns"><a class="btn y" href="functiedetective.html">Speel de tool</a><a class="btn" href="functiedetective-docent.html">🔒 Docentenhandleiding</a></div></div>
+</article>
+<article class="tool" style="margin-top:20px">
+ <svg viewBox="0 0 220 150" role="img" aria-label="Durf of Stop"><rect x="10" y="10" width="200" height="130" rx="14" fill="#1d2b4f"/><rect x="30" y="122" width="12" height="6" rx="2" fill="#8fb4e8"/><rect x="46" y="103" width="12" height="25" rx="2" fill="#8fb4e8"/><rect x="62" y="80" width="12" height="48" rx="2" fill="#8fb4e8"/><rect x="78" y="66" width="12" height="62" rx="2" fill="#8fb4e8"/><rect x="94" y="72" width="12" height="56" rx="2" fill="#8fb4e8"/><rect x="110" y="90" width="12" height="38" rx="2" fill="#d4a017"/><rect x="126" y="108" width="12" height="20" rx="2" fill="#d4a017"/><rect x="142" y="120" width="12" height="8" rx="2" fill="#d4a017"/><rect x="158" y="125" width="12" height="3" rx="2" fill="#d4a017"/><rect x="174" y="127" width="12" height="1" rx="2" fill="#d4a017"/><rect x="190" y="127.5" width="12" height="0.5" rx="2" fill="#d4a017"/><text x="24" y="32" font-family="ui-rounded,Segoe UI,system-ui,sans-serif" font-weight="800" font-size="13" fill="#f3f1ea">Durf of Stop</text></svg>
+ <div><h2>Durf of Stop</h2><div class="meta"><span>wiskunde A</span><span>havo en vwo</span><span>kansrekening</span><span>± 3 lessen</span></div><p>Kansbomen, permutaties en combinaties, verwachtingswaarde, binomiale en normale verdeling. In de spelshow kiest de leerling acht keer tussen een zeker bedrag en een gok, na eerst de verwachtingswaarde te berekenen. Gespeeld wordt om punten, niet om geld.</p><p class="soft">Klascode: dezelfde uitkomsten voor de hele klas.</p>
+ <div class="btns"><a class="btn y" href="durf-of-stop.html">Speel de tool</a><a class="btn" href="durf-of-stop-docent.html">🔒 Docentenhandleiding</a></div></div>
+</article>
+<div class="soon"><h3>Commentaar welkom</h3><p class="soft">Deze tool is nieuw. Speel hem, lees de docentenhandleiding en laat weten wat er beter kan: inhoud, niveau, begrippen of spelregels.</p></div>
+</div></main>
+<footer>KlasTools · gemaakt door L.H. Beun</footer>
+</body>
+</html>

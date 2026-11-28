@@ -73,6 +73,7 @@ input[type=range]{width:100%;accent-color:var(--or);height:30px}
 .raming{background:var(--sky);border-radius:14px;padding:12px 16px;margin-top:12px}
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .3s ease}@keyframes pop{from{transform:translateY(6px);opacity:0}}}
 @media(max-width:600px){table{font-size:13px}}
+.event .btn:not(.o){background:#fff;color:var(--blue);border:2px solid #fff}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
 .sorts{display:grid;gap:8px;margin:12px 0}.sortrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:8px 12px}
 @media(max-width:620px){.sortrow{grid-template-columns:minmax(0,1fr)}}
@@ -313,6 +314,7 @@ function bindGame(){const g=G;
  document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{ev.dose=+b.dataset.u;g.s.J+=ev.dose*12;route()});
  if($('#suiker'))$('#suiker').onclick=()=>{g.s.Df+=1.5;g.suiker++;$('#suiker').disabled=true;$('#suiker').textContent='Druivensuiker genomen'};
  if($('#verder'))$('#verder').onclick=()=>{next();window.scrollTo({top:0})}}
+
 
 /* ---------- level-engine (gedeeld door alle KlasTools) ---------- */
 const slider=(id,l,min,max,st,v)=>`<div class="sl"><label for="${id}">${l}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${st}" value="${v}"><output id="${id}o"></output></div>`;
