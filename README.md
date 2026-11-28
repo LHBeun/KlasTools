@@ -8,6 +8,8 @@ Online: https://lhbeun.github.io/KlasTools/
 - `economie/index.html`: overzicht van de economietools
 - `economie/wrap-en-roll.html`: de tool voor leerlingen (open)
 - `economie/wrap-en-roll-docent.html`: docentenhandleiding (versleuteld)
+- `science/index.html`: overzicht van de sciencetools
+- `science/zuivelfabriek.html`, `science/kwekerij.html`: fabrieksspellen voor klas 2 (docentenhandleidingen volgen)
 
 ## Docentmateriaal versleutelen
 De docentenhandleidingen staan versleuteld in de repo. De onversleutelde versies staan in `docent-bron/` (zelfde mappenstructuur). Die map staat in `.gitignore` en komt **nooit** in de repo; bewaar hem lokaal.
