@@ -392,8 +392,9 @@ l6(el){el.innerHTML=slider('w','Aantal werkenden',1,4,1,2)+slider('q','Productie
 /* ---------- eindspel ---------- */
 function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
-const STAND={markt:{n:'Markt',huur:350,b:600,bf:1},bedrijf:{n:'Bedrijventerrein',huur:200,b:420,bf:.6},festival:{n:'Festival',huur:650,b:1000,bf:.85}};
-const vraagF=(stand,p,bio)=>bio?STAND[stand].b*STAND[stand].bf*(8/p)**1.6:STAND[stand].b*(7/p)**1.6;
+// e = prijsgevoeligheid, sp = onzekerheid van de drukte (±), pct = standgeld als deel van de omzet
+const STAND={markt:{n:'Markt',huur:350,b:600,bf:1,e:2.8,sp:.1,pct:0},bedrijf:{n:'Bedrijventerrein',huur:150,b:330,bf:.6,e:1.8,sp:.03,pct:0},festival:{n:'Festival',huur:600,b:1150,bf:.85,e:2.4,sp:.45,pct:.1}};
+const vraagF=(stand,p,bio)=>{const S=STAND[stand];return bio?S.b*S.bf*(8/p)**S.e:S.b*(7/p)**S.e};
 const EV=[
 {id:'huur',d:4,t:'De huur gaat omhoog',x:'De gemeente verhoogt de huur van alle standplaatsen met €100 per week.',q:{type:'mc',p:'Wat gebeurt er met de vaste kosten per wrap als je afzet gelijk blijft?',o:MC3m,a:0},
  ok:'De vaste kosten per wrap stijgen, want de vaste kosten worden over evenveel wraps verdeeld. Jij weet dat en onderhandelt de verhoging terug naar €50 per week.',nok:'De vaste kosten per wrap stijgen: hogere vaste kosten over evenveel wraps. De huur gaat met €100 per week omhoog.',f:(g,c)=>{g.huurExtra+=c?50:100}},
@@ -432,7 +433,7 @@ function newGame(mode){const seedStr=(S.code||'')+mode+(S.code?'':Date.now());co
 const unl=k=>G.mode==='vrij'||(k==='h'&&G.week>=3)||(k==='stand'&&G.week>=4)||(k==='bio'&&S.bio&&G.week>=5);
 const ikp=()=>(G.bio?3.4:2.8)+(G.wk&&G.wk.oudePrijs?0:G.inkoopExtra);
 const cap=()=>{let c=(1+G.h)*350*(G.school?1.1:1)*(G.bak?1.15:1);if(G.wk.ziek&&G.h>=1)c-=350*(1-G.wk.ziek)*(G.school?1.1:1)*(G.bak?1.15:1);return Math.round(c)};
-function startWeek(){G.wk={mult:1,een:[],hint:'',ziek:0,ev:G.evs[G.week-1],noise:.95+G.R()*.1,answered:false,offer:null,free:false};G.phase=G.wk.ev?'event':'keuze'}
+function startWeek(){G.wk={mult:1,een:[],hint:'',ziek:0,ev:G.evs[G.week-1],noise:2*G.R()-1,answered:false,offer:null,free:false};G.phase=G.wk.ev?'event':'keuze'}
 function vGame(mode){if(!G||G.mode!==mode)newGame(mode);
  if(mode==='vrij'&&!S.vrij&&!gameDone())return`<div class="card"><h2>Vrij spelen</h2><p>Vrij spelen gaat open als je het eindspel hebt uitgespeeld. Je docent kan het ook meteen openzetten met de klascode.</p><a class="btn y" style="text-decoration:none" href="#spel">Naar het eindspel</a></div>`;
  const head=`<span class="tag">${mode==='vrij'?'Vrij spelen':'Eindspel'}</span><h2>${G.phase==='eind'?'Eindrapport':'Week '+Math.min(G.week,G.N)+' van '+G.N}</h2>
@@ -447,15 +448,16 @@ function vEvent(){const e=G.wk.ev,w=G.wk;const quiz=G.mode==='spel';
 function answerEvent(c){const w=G.wk;w.answered=true;w.correct=c;if(G.mode==='spel'){const s=G.st[w.ev.d];s[1]++;if(c)s[0]++}w.ev.f(G,c);
  if(w.offer==='bak'&&G.bak)w.offer=null;if(w.offer==='school'&&G.school)w.offer=null;route()}
 function vKeuze(){const w=G.wk,st=STAND[G.stand],bioOn=unl('bio');
- const mo=`<tr><th>verkoopprijs (excl. btw)</th><th class="r">verwacht aantal klanten</th></tr>`+[6,7,8].map(p=>`<tr><td>gewone wrap voor ${eur2(p)}</td><td class="r">${Math.round(vraagF(G.stand,p,false)*G.conc/10)*10} klanten</td></tr>`).join('')+(bioOn?[7,8,9].map(p=>`<tr><td>biowrap voor ${eur2(p)}</td><td class="r">${Math.round(vraagF(G.stand,p,true)*G.conc*G.bioT/10)*10} klanten</td></tr>`).join(''):'');
+ const rng=d=>{const lo=Math.round(d*(1-st.sp)/10)*10,hi=Math.round(d*(1+st.sp)/10)*10;return lo===hi?`${lo} klanten`:`${lo} tot ${hi} klanten`};
+ const mo=`<tr><th>verkoopprijs (excl. btw)</th><th class="r">verwacht aantal klanten</th></tr>`+[6,7,8].map(p=>`<tr><td>gewone wrap voor ${eur2(p)}</td><td class="r">${rng(vraagF(G.stand,p,false)*G.conc)}</td></tr>`).join('')+(bioOn?[7,8,9].map(p=>`<tr><td>biowrap voor ${eur2(p)}</td><td class="r">${rng(vraagF(G.stand,p,true)*G.conc*G.bioT)}</td></tr>`).join(''):'');
  return`<div class="pop">${w.hint?`<div class="hint">${w.hint}</div>`:''}<div class="grid2" style="align-items:start"><div class="choices">
  <div class="choice"><label for="gp">Verkoopprijs per wrap (excl. btw)</label><div class="row"><b>€</b><input id="gp" type="number" min="4" max="12" step="0.1" value="${G.prijs.toFixed(2)}" style="max-width:120px"></div><p class="small muted" id="gpi"></p></div>
  <div class="choice"><label for="gi">Inkoop deze week</label><div class="row"><input id="gi" type="number" min="0" max="2000" step="10" value="${G.inkoop}" style="max-width:120px"><span>wraps</span></div><p class="small muted" id="gik"></p></div>
  ${bioOn?`<div class="choice"><label>Ingrediënten</label><div class="seg" id="gb"><button data-v="0" class="${G.bio?'':'on'}">gewoon</button><button data-v="1" class="${G.bio?'on':''}">biologisch</button></div></div>`:''}
  ${unl('h')?`<div class="choice"><label>Hulpkrachten (€400 per week per persoon)</label><div class="seg" id="gh">${[0,1,2].map(h=>`<button data-v="${h}" class="${G.h===h?'on':''}">${h}</button>`).join('')}</div></div>`:''}
- ${unl('stand')?`<div class="choice"><label>Standplaats</label><div class="seg" id="gs">${Object.entries(STAND).map(([k,v])=>`<button data-v="${k}" class="${G.stand===k?'on':''}">${v.n} (€${v.huur+G.huurExtra})</button>`).join('')}</div></div>`:''}
- </div><div class="card"><h3>Bron: marktonderzoek ${st.n}</h3><p class="small muted">Verwacht aantal klanten per week bij een gewone week, zonder gebeurtenissen. De prijzen zijn <b>exclusief btw</b>.</p><div class="scroll"><table class="bron">${mo}</table></div>
- <p class="small" id="gcap"></p><p class="small muted">Huur standplaats: ${eur(st.huur+G.huurExtra)} per week · verzekering €50 · afschrijving truck €100${G.bak?' · afschrijving bakplaat €25':''} · verpakking en gas ${eur2(G.varK)} per wrap.</p></div></div>
+ ${unl('stand')?`<div class="choice"><label>Standplaats</label><div class="seg" id="gs">${Object.entries(STAND).map(([k,v])=>`<button data-v="${k}" class="${G.stand===k?'on':''}">${v.n} (€${v.huur+G.huurExtra}${v.pct?' + '+Math.round(v.pct*100)+'%':''})</button>`).join('')}</div></div>`:''}
+ </div><div class="card"><h3>Bron: marktonderzoek ${st.n}</h3><p class="small muted">Verwacht aantal klanten per week bij een gewone week, zonder gebeurtenissen. De prijzen zijn <b>exclusief btw</b>. ${st.sp>=.3?'Op het festival hangt de drukte sterk af van het weer en het programma.':st.sp<=.05?'Op het bedrijventerrein komen elke week ongeveer dezelfde klanten.':'Op de markt schommelt de drukte een beetje.'}</p><div class="scroll"><table class="bron">${mo}</table></div>
+ <p class="small" id="gcap"></p><p class="small muted">Huur standplaats: ${eur(st.huur+G.huurExtra)} per week${st.pct?` + standgeld ${Math.round(st.pct*100)}% van de omzet`:''} · verzekering €50 · afschrijving truck €100${G.bak?' · afschrijving bakplaat €25':''} · verpakking en gas ${eur2(G.varK)} per wrap.</p></div></div>
  <div id="bioq"></div><div class="nav2"><span></span><button class="btn y" id="open">Open de truck voor week ${G.week}</button></div></div>`}
 function bindKeuze(){const up=()=>{const p=parseNum($('#gp').value)||0;$('#gpi').innerHTML=`Op het menubord: ${eur2(p*(1+G.btw))} inclusief ${Math.round(G.btw*100)}% btw`;
   const i=parseInt($('#gi').value)||0;$('#gik').textContent=`Inkoopprijs ${eur2(ikp())} per wrap · totaal ${eur(i*ikp())}`;$('#gcap').innerHTML=`Met ${1+G.h} ${G.h?'werkenden':'werkende'} kun je deze week maximaal <b>${cap()} wraps</b> maken.`};
@@ -469,10 +471,10 @@ function alertBox(t){$('#bioq').innerHTML=`<div class="fb f">${t}</div>`}
 function bioVraag(){const bw=r2(G.prijs-ikp());$('#bioq').innerHTML=`<div class="card pop" style="margin-top:14px"><h3>Eerst even rekenen</h3><p>Je kiest voor het eerst biologische ingrediënten (inkoopprijs ${eur2(ikp())} per wrap). <b>Bereken</b> je brutowinst per wrap bij een verkoopprijs van ${eur2(G.prijs)}.</p><div class="row"><b>€</b><input id="bans" type="text" inputmode="decimal" style="max-width:140px" aria-label="Brutowinst per wrap"><button class="btn" id="bchk">Controleer</button></div><div id="bfb"></div></div>`;
  $('#bchk').onclick=()=>{const v=parseNum($('#bans').value);if(isNaN(v))return;const c=Math.abs(v-bw)<=.005;G.st[3][1]++;if(c)G.st[3][0]++;G.bioChecked=true;
   $('#bfb').innerHTML=`<div class="fb ${c?'':'f'}"><b>${c?'Goed!':'Niet goed.'}</b> ${eur2(G.prijs)} − ${eur2(ikp())} = ${eur2(bw)}. Bij een gewone wrap voor dezelfde prijs was dat ${eur2(G.prijs-2.8-G.inkoopExtra)}.</div><button class="btn y" id="bgo" style="margin-top:10px">Open de truck</button>`;$('#bgo').onclick=runWeek;$('#bchk').disabled=true}}
-function runWeek(){const w=G.wk,p=G.prijs,ik=ikp();let vraag=Math.round(vraagF(G.stand,p,G.bio)*(G.bio?G.bioT:1)*G.conc*w.mult*w.noise);const c=cap();
+function runWeek(){const w=G.wk,p=G.prijs,ik=ikp();let vraag=Math.round(vraagF(G.stand,p,G.bio)*(G.bio?G.bioT:1)*G.conc*w.mult*(1+w.noise*STAND[G.stand].sp));const c=cap();
  const afzet=Math.min(vraag,G.inkoop,c);const om=r2(afzet*p),iw=r2(afzet*ik),bw=r2(om-iw);
  const k=[['Huur standplaats',STAND[G.stand].huur+G.huurExtra],['Verzekering',50],['Afschrijving truck',100]];
- if(G.bak&&G.week>G.bakFree)k.push(['Afschrijving bakplaat',25]);if(G.h)k.push(['Loon hulpkrachten',400*G.h]);k.push(['Verpakking en gas',r2(afzet*G.varK)]);
+ if(G.bak&&G.week>G.bakFree)k.push(['Afschrijving bakplaat',25]);if(G.h)k.push(['Loon hulpkrachten',400*G.h]);k.push(['Verpakking en gas',r2(afzet*G.varK)]);if(STAND[G.stand].pct)k.push([`Standgeld festival (${Math.round(STAND[G.stand].pct*100)}% van de omzet)`,r2(om*STAND[G.stand].pct)]);
  if(G.inkoop>afzet)k.push(['Weggegooide ingrediënten',r2((G.inkoop-afzet)*ik)]);w.een.forEach(e=>k.push(e));
  const bk=r2(k.reduce((a,x)=>a+x[1],0)),nw=r2(bw-bk);G.kas=r2(G.kas+nw);
  const mis=vraag-afzet,why=mis>0?(afzet===G.inkoop?'je ingrediënten waren op':'je kon niet sneller werken'):'';
