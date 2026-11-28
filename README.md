@@ -12,6 +12,7 @@ Online: https://lhbeun.github.io/KlasTools/
 - `science/zuivelfabriek.html`, `science/kwekerij.html`: fabrieksspellen voor klas 2 (docentenhandleidingen: science/*-docent.html, versleuteld)
 
 - `aardrijkskunde/de-nieuwe-wijk.html`: De Nieuwe Wijk, inrichting van een wijk (havo 4–5, domein E); handleiding `de-nieuwe-wijk-docent.html` (versleuteld)
+- `aardrijkskunde/het-waterschap.html` en `aardrijkskunde/aan-de-rand-van-de-woestijn.html`: water in Nederland en woestijnvorming in de Sahel (havo/vwo); handleidingen versleuteld
 - `maatschappijleer/een-land-kiest.html`: Een land kiest, verkiezingen en staatsvormen in een fictief land (4 havo/vwo, domein C); handleiding `een-land-kiest-docent.html` (versleuteld)
 - `geschiedenis/de-tijdreiziger.html`: De Tijdreiziger, tijdvakken en kenmerkende aspecten (havo/vwo, onderbouwversie via klascode); handleiding `de-tijdreiziger-docent.html` (versleuteld)
 - `biologie/lichaam-in-balans.html`: Het Lichaam in Balans, regeling en homeostase (havo/vwo, onderbouwversie via klascode); handleiding `lichaam-in-balans-docent.html` (versleuteld)
