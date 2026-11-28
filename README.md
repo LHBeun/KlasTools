@@ -1,2 +1,23 @@
 # KlasTools
-Digitale Tools voor in de klas: diverse vakken inclusief docenthandleiding
+Digitale tools voor in de klas, voor diverse vakken, inclusief docentenhandleiding.
+
+Online: https://lhbeun.github.io/KlasTools/
+
+## Structuur
+- `index.html`: startpagina met vaktegels (Scheikunde en Natuurkunde linken naar Chemistrytools en PhysicsTools)
+- `economie/index.html`: overzicht van de economietools
+- `economie/wrap-en-roll.html`: de tool voor leerlingen (open)
+- `economie/wrap-en-roll-docent.html`: docentenhandleiding (versleuteld)
+
+## Docentmateriaal versleutelen
+De docentenhandleidingen staan versleuteld in de repo. De onversleutelde versies staan in `docent-bron/` (zelfde mappenstructuur). Die map staat in `.gitignore` en komt **nooit** in de repo; bewaar hem lokaal.
+
+Nieuw wachtwoord of handleiding aangepast:
+
+```
+node versleutel.mjs NieuwWachtwoord
+```
+
+Het script versleutelt elk bestand in `docent-bron/` naar dezelfde plek in de repo (AES-GCM, sleutel via PBKDF2). Daarna committen en pushen. De pagina's ontsleutelen in de browser; dat werkt alleen via de online link (https).
+
+Gemaakt door L.H. Beun.
