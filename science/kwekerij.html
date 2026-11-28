@@ -187,7 +187,7 @@ table.kas tr.tot td{border-top:1.5px solid var(--inkt);font-weight:700}
     <div class="sub" id="sub"></div>
     <nav id="nav"></nav>
     <div class="voet">
-      <button data-a="code">Opslagcode</button>
+      <button data-a="code">Bewaarcode</button>
       <button data-a="beamer">Beamerstand</button>
       <button data-a="wis">Opnieuw beginnen</button>
     </div>
@@ -251,13 +251,13 @@ function intro(){
   return `<div class="kicker">Fabrieksspel · ${SC.kort}</div><h2>${SC.titel}</h2>${SC.intro}
   <div class="ld"><b>Leerdoelen</b><ol>${SC.ld.map(x=>`<li>${x}</li>`).join('')}</ol></div>
   <h3>Zo werkt het spel</h3><ol>
-   <li>Elke ronde is één productiebatch. Je krijgt een <b>bestelling</b> met eisen.</li>
+   <li>Elke ronde maak je één bestelling klaar. Je krijgt een <b>bestelling</b> met eisen.</li>
    <li>Lees eerst de <b>uitleg en het voorbeeld</b>. Daar staat precies hoe je het aanpakt.</li>
-   <li>Je neemt <b>beslissingen</b> (hoeveel grondstof, welke temperatuur, welke methode).</li>
-   <li>Bij de <b>rekenpoort</b> reken je uit wat je fabriek gaat doen. Pas als je berekening klopt, kun je de batch starten.</li>
-   <li>Na de batch lees je de <b>metingen</b> en je <b>kasboek</b>. Soms volgen er nog vragen over het resultaat.</li>
+   <li>Je kiest zelf: hoeveel grondstof, welke temperatuur, welke methode.</li>
+   <li>Bij de <b>rekenstap</b> reken je uit wat je fabriek gaat doen. Pas als je berekening klopt, kun je de productie starten.</li>
+   <li>Daarna zie je de <b>metingen</b> en je <b>geldoverzicht</b>. Soms volgen er nog vragen over het resultaat.</li>
    <li>Ronden met ★ zijn extra uitdagingen. Een ronde nog eens spelen met een nieuwe bestelling mag altijd.</li></ol>
-  <p>Je voortgang wordt op deze laptop bewaard. Werk je de volgende les op een andere laptop? Noteer dan je <b>opslagcode</b> (knop links onderin).</p>
+  <p>Je voortgang wordt op deze laptop bewaard. Werk je de volgende les op een andere laptop? Noteer dan je <b>bewaarcode</b> (knop links onderin).</p>
   <button class="btn" data-a="ronde" data-v="${eerste<0?0:eerste}">${eerste>0?'Verder met ronde '+(eerste+1):'Start ronde 1'}</button>`}
 function uitleg(R){
   let h=`<div class="ld"><b>Leerdoel${R.ld.length>1?'en':''} van deze ronde</b>${R.ld.map(i=>`<div>${SC.ld[i]}</div>`).join('')}</div>${R.uitleg}`;
@@ -269,19 +269,19 @@ function fabriek(R,r){
   if(r.klaar)h+=`<div class="klaarbanner">Deze ronde is klaar.</div>`;
   h+=`<div class="kader proces"><div class="opdkop">Bestelling</div>${R.bestelling(p,S)}</div>`;
   const bb=()=>kz.length?besl(kz,r):'';
-  const pb=()=>po.length?`<h3>Rekenpoort</h3><p class="poortinfo">${pe?'Reken eerst uit wat je nodig hebt. Daarna neem je je beslissing.':'Reken uit wat je fabriek gaat doen. Pas als je berekening klopt, kun je de batch starten.'}</p>${stappen(po,r.ps,'p',R.fade&&!r.tussen&&r.ps<po.length,r)}`:'';
+  const pb=()=>po.length?`<h3>Rekenstap</h3><p class="poortinfo">${pe?'Reken eerst uit wat je nodig hebt. Daarna neem je je beslissing.':'Reken uit wat je fabriek gaat doen. Pas als je berekening klopt, kun je de productie starten.'}</p>${stappen(po,r.ps,'p',R.fade&&!r.tussen&&r.ps<po.length,r)}`:'';
   if(pe){h+=pb();if(r.ps>=po.length)h+=bb()}else{h+=bb();if(r.vast)h+=pb()}
-  if(!r.res){if(r.vast&&r.ps>=po.length)h+=`<div class="startrij"><button class="btn groot" data-a="batch">Start de batch ▶</button></div>`;return h}
-  if(Date.now()-(r.t0||0)<1200){setTimeout(render,1250);return h+`<div class="bezig"><div class="balk"></div><span>De batch draait…</span></div>`}
+  if(!r.res){if(r.vast&&r.ps>=po.length)h+=`<div class="startrij"><button class="btn groot" data-a="batch">Start de productie ▶</button></div>`;return h}
+  if(Date.now()-(r.t0||0)<1200){setTimeout(render,1250);return h+`<div class="bezig"><div class="balk"></div><span>De productie draait…</span></div>`}
   const res=r.res;
-  h+=`<div class="resultaat"><div class="opdkop">Resultaat van de batch</div>${res.html||''}<div class="badge ${res.ok?'ok':'nok'}">${res.msg}</div>${kasTabel(res.regels)}</div>`;
+  h+=`<div class="resultaat"><div class="opdkop">Resultaat van deze ronde</div>${res.html||''}<div class="badge ${res.ok?'ok':'nok'}">${res.msg}</div>${kasTabel(res.regels)}</div>`;
   const na=naL(R,r);
   if(na.length)h+=`<h3>Vragen over je resultaat</h3>${stappen(na,r.ns,'n',false,r)}`;
-  if(r.klaar){h+=`<div class="startrij">${S.ri<SC.rondes.length-1?`<button class="btn" data-a="ronde" data-v="${S.ri+1}">Volgende ronde →</button>`:''}<button class="btn g" data-a="opnieuw">Nog een batch met een nieuwe bestelling</button></div>`}
+  if(r.klaar){h+=`<div class="startrij">${S.ri<SC.rondes.length-1?`<button class="btn" data-a="ronde" data-v="${S.ri+1}">Volgende ronde →</button>`:''}<button class="btn g" data-a="opnieuw">Nog een keer, met een nieuwe bestelling</button></div>`}
   return h}
 function toon(x,v){if(x.t==='kies')return v==null?'—':(x.opties[v].t||x.opties[v]);return nl(v)+' '+(x.u||'')}
 function besl(kz,r){
-  let h=`<div class="besl"><div class="opdkop">Jouw beslissingen</div>`;
+  let h=`<div class="besl"><div class="opdkop">Jouw keuzes</div>`;
   kz.forEach(x=>{const v=r.K[x.id];
     if(r.vast){h+=`<div class="bkeus"><span>${x.label}</span><b>${toon(x,v)}</b></div>`;return}
     h+=`<div class="bvraag">${x.label}</div>`;
@@ -291,7 +291,7 @@ function besl(kz,r){
     else if(x.t==='kies')h+=`<div class="opties">${x.opties.map((o,j)=>`<button class="optie ${v===j?'aan':''}" data-a="kk" data-k="${x.id}" data-v="${j}">${o.t||o}</button>`).join('')}</div>`;
     if(x.info)h+=`<div class="binfo">${x.info}</div>`});
   if(r.vast){if(!r.res)h+=`<button class="btn g klein" data-a="wijzig">Beslissingen wijzigen</button>`}
-  else h+=`<div class="rij"><button class="btn" data-a="vast">Leg beslissingen vast</button></div>`;
+  else h+=`<div class="rij"><button class="btn" data-a="vast">Leg je keuzes vast</button></div>`;
   if(r.kfb)h+=`<div class="fb hint">${r.kfb}</div>`;
   return h+'</div>'}
 function stappen(L,done,pre,fade,r){
@@ -308,13 +308,13 @@ function stap(s,i,done,pre){
   h+='</div>';if(cur.fb)h+=`<div class="fb ${cur.fb[0]}">${cur.fb[1]}</div>`;
   return h+'</div></div>'}
 function kasTabel(L){if(!L||!L.length)return'';const tot=L.reduce((a,x)=>a+x[1],0);
-  return `<table class="kas">${L.map(x=>`<tr><td>${x[0]}</td><td class="${x[1]<0?'min':'plus'}">${eur(x[1])}</td></tr>`).join('')}<tr class="tot"><td>Resultaat van deze batch</td><td class="${tot<0?'min':'plus'}">${eur(tot)}</td></tr></table>`}
+  return `<table class="kas">${L.map(x=>`<tr><td>${x[0]}</td><td class="${x[1]<0?'min':'plus'}">${eur(x[1])}</td></tr>`).join('')}<tr class="tot"><td>Winst of verlies deze ronde</td><td class="${tot<0?'min':'plus'}">${eur(tot)}</td></tr></table>`}
 function simkol(i){
   const r=i>=0?rs(i):null;
   let h=`<div class="simkop"><b>Jouw fabriek</b><span>${i>=0?'ronde '+(i+1):'overzicht'}</span></div><div class="doek">${SC.schema(i,r,S)}</div>
   <div class="saldo"><small>Kassa</small><b class="${S.geld<0?'min':''}">${eur(S.geld)}</b></div>`;
   const L=S.log.slice(-5).reverse();
-  if(L.length)h+=`<div class="vak kasboek"><h4>Kasboek</h4>${L.map(x=>{const t=x.regels.reduce((a,y)=>a+y[1],0);return `<div class="kbrij"><span>Ronde ${x.ronde}${x.extra?' · '+x.extra:''}</span><b class="${t<0?'min':'plus'}">${eur(t)}</b></div>`}).join('')}</div>`;
+  if(L.length)h+=`<div class="vak kasboek"><h4>Geldoverzicht</h4>${L.map(x=>{const t=x.regels.reduce((a,y)=>a+y[1],0);return `<div class="kbrij"><span>Ronde ${x.ronde}${x.extra?' · '+x.extra:''}</span><b class="${t<0?'min':'plus'}">${eur(t)}</b></div>`}).join('')}</div>`;
   if(SC.legenda)h+=`<div class="legenda">${SC.legenda}</div>`;
   return h}
 /* ---------- opslagcode ---------- */
@@ -323,7 +323,7 @@ function codeMaak(){let m=0;SC.rondes.forEach((_,i)=>{if(gedaan(i))m|=1<<i});con
 function codeLees(c){c=String(c).trim().toUpperCase().replace(/\s/g,'');const d=c.split('-');if(d.length!==4||d[0]!==SC.code)return false;
   const b=d.slice(0,3).join('-');if(hash(b)!==d[3])return false;const m=parseInt(d[1],36),geld=parseInt(d[2],10);if(isNaN(m)||isNaN(geld))return false;
   S.r={};SC.rondes.forEach((_,i)=>{if(m&(1<<i)){S.r[i]=nieuw(i);S.r[i].ooit=true}});S.geld=geld;S.log=[];S.ri=-1;save();return true}
-function codeView(){return `<div class="kicker">Opslagcode</div><h2>Verder op een andere laptop</h2>
+function codeView(){return `<div class="kicker">Bewaarcode</div><h2>Verder op een andere laptop</h2>
   <p>Schrijf deze code op. Op een andere laptop typ je hem hieronder in; je afgeronde rondes en je kassa komen dan terug.</p>
   <div class="codevak">${codeMaak()}</div>
   <h3>Code invoeren</h3><div class="rij"><input class="in" id="codein" placeholder="${SC.code}-…" value="${esc(T.code||'')}"><button class="btn" data-a="codelaad">Laad code</button></div>${T.codefb?`<div class="fb ${T.codefb[0]}">${T.codefb[1]}</div>`:''}`}
@@ -426,13 +426,13 @@ const rondes=[
 /* 2 */{k:'Fotosynthese en de kas',t:'Wat heeft een plant nodig?',ld:[0,1],
  uitleg:`<p>Planten maken hun eigen voedsel. Dat heet <b>fotosynthese</b>. Uit koolstofdioxide (uit de lucht) en water (uit de bodem) maakt de plant glucose en zuurstof. De energie daarvoor komt van <b>licht</b>.</p>
  <div class="kader">koolstofdioxide + water → glucose + zuurstof &nbsp;&nbsp;<i>(licht als energiebron)</i></div>
- <p>Met de glucose groeit de plant: hij maakt er bijvoorbeeld cellulose voor stengels en bladeren van. De zuurstof gaat de lucht in.</p>
- <p>Ook de <b>temperatuur</b> moet goed zijn: in de plant werken enzymen, en die werken het best bij een bepaalde temperatuur.</p>
+ <p>Met de glucose groeit de plant: hij maakt er bijvoorbeeld cellulose van: de stevige stof in stengels en bladeren. De zuurstof gaat de lucht in.</p>
+ <p>Ook de <b>temperatuur</b> moet goed zijn: in de plant werken stofjes (enzymen) die het best werken bij een bepaalde temperatuur.</p>
  <p>Belangrijk: de groei wordt bepaald door de factor die het <b>laagst</b> staat. Meer licht helpt niet als het te koud is. Dat heet de <b>beperkende factor</b>.</p>`,
- vb:{v:'Een emmer heeft duigen (planken) van verschillende hoogte. Tot hoe hoog kun je hem vullen?',s:['Het water loopt eruit bij de laagste duig.','Een hogere duig toevoegen helpt niets zolang de laagste niet hoger wordt.','Zo werkt het ook bij planten: de laagste factor bepaalt de groei.']},
+ vb:{v:'Een emmer heeft planken (duigen) van verschillende hoogte. Tot hoe hoog kun je hem vullen?',s:['Het water loopt eruit bij de laagste plank.','Een hogere plank toevoegen helpt niets zolang de laagste niet hoger wordt.','Zo werkt het ook bij planten: de laagste factor bepaalt de groei.']},
  gen:()=>({}),
- keuzes:[{id:'u',t:'schuif',label:'Hoeveel uur extra lamplicht per dag?',min:0,max:8,step:1,def:0,u:'uur',info:'Het is winter: zonder lampen krijgen de planten maar 30% van het licht dat ze nodig hebben. Elk uur lamplicht kost € 40,00.'},
-  {id:'T',t:'schuif',label:'Temperatuur in de kas',min:8,max:30,step:1,def:12,u:'°C',info:'Buiten is het 8 °C. Elke graad verwarmen kost € 15,00.'}],
+ keuzes:[{id:'u',t:'schuif',label:'Hoeveel uur extra lamplicht per dag?',min:0,max:8,step:1,def:0,u:'uur',info:'Het is winter: zonder lampen krijgen de planten maar 30% van het licht dat ze nodig hebben. Elk uur lamplicht geeft 10% licht extra en kost € 40,00.'},
+  {id:'T',t:'schuif',label:'Temperatuur in de kas',min:8,max:30,step:1,def:12,u:'°C',info:'Buiten is het 8 °C. Tomaten groeien het best tussen 20 en 24 °C. Elke graad verwarmen kost € 15,00.'}],
  bestelling:()=>`Je kweekt tomaten in de winter. Hoe harder de planten groeien, hoe meer je oogst (maximaal ${eur(1000)}). Stel de lampen en de verwarming in. Er wordt (nog) geen extra CO₂ in de kas gebracht.`,
  run:(p,K)=>{const G=GEWAS[0],F=factoren(K.u,K.T,400,G),gr=Math.min(...F.map(x=>x[1])),bep=F.find(x=>x[1]===gr)[0];
   return{groei:gr,bep,html:balk(F)+meet([['groei',pc(gr,0)]]),ok:gr>=65,msg:(gr>=65?'Goede groei. ':'De planten groeien langzaam. ')+'Kijk in de balken welke factor de groei beperkt.'+(bep==='CO₂'?' Aan CO₂ kun je in deze ronde nog niets doen; daarover gaat ronde 4.':''),
@@ -440,20 +440,20 @@ const rondes=[
  na:(p,K,res)=>[Object.assign(k('Welke stoffen heeft een plant nodig voor fotosynthese?',['koolstofdioxide en water','zuurstof en glucose','zuurstof en water','glucose en koolstofdioxide'],0),{fo:{1:'Glucose en zuurstof zijn juist de stoffen die ontstaan.',2:'Zuurstof ontstaat bij fotosynthese; de plant gebruikt het hier niet.',3:'Glucose maakt de plant zelf.'}}),
   k('Welke factor was in jouw kas de beperkende factor?',['licht','temperatuur','CO₂','water'],['licht','temperatuur','CO₂'].indexOf(res.bep),'Kijk naar de rode balk.')]},
 
-/* 3 */{k:'Voeding mengen',t:'Een voedingsoplossing maken',ld:[3],poortEerst:true,
- uitleg:`<p>Planten nemen met het water ook voedingsstoffen (mineralen) op. Een kweker koopt een geconcentreerde <b>stamoplossing</b> en verdunt die met water.</p>
- <p>Op de fles staat de verhouding, bijvoorbeeld <b>1 : 100</b>. Dat betekent: 1 liter stamoplossing op elke 100 liter water.</p>
- <div class="kader">liters stamoplossing = ${fr('liters water','100')} (bij 1 : 100)</div>
- <ul><li>Te veel stamoplossing: de wortels "verbranden" en de plant verdroogt.</li><li>Te weinig: de plant krijgt gele bladeren door een tekort aan voeding.</li></ul>`,
- vb:{v:'Op de fles staat 1 : 50. De watertank bevat 200 liter water. Hoeveel liter stamoplossing voeg je toe?',s:[`Per 50 liter water: 1 liter stamoplossing.`,`${fr('200 L','50')} = 4 L stamoplossing.`,'Controle: 4 L op 200 L is hetzelfde als 1 L op 50 L.']},
+/* 3 */{k:'Voeding mengen',t:'Voedingswater maken',ld:[3],poortEerst:true,
+ uitleg:`<p>Planten nemen met het water ook voedingsstoffen (mineralen) op. Een kweker koopt een fles sterke <b>plantenvoeding</b> en mengt die met water.</p>
+ <p>Op de fles staat de verhouding, bijvoorbeeld <b>1 : 100</b>. Dat betekent: 1 liter plantenvoeding op elke 100 liter water.</p>
+ <div class="kader">liters plantenvoeding = ${fr('liters water','100')} (bij 1 : 100)</div>
+ <ul><li>Te veel plantenvoeding: de wortels "verbranden" en de plant verdroogt.</li><li>Te weinig: de plant krijgt gele bladeren door een tekort aan voeding.</li></ul>`,
+ vb:{v:'Op de fles staat 1 : 50. De watertank bevat 200 liter water. Hoeveel liter plantenvoeding voeg je toe?',s:[`Per 50 liter water: 1 liter plantenvoeding.`,`${fr('200 L','50')} = 4 L plantenvoeding.`,'Controle: 4 L op 200 L is hetzelfde als 1 L op 50 L.']},
  gen:R=>({v:R.pick([80,100,200,250]),w:R.pick([400,600,800,1000,1200])}),
- bestelling:p=>`Op de fles staat: <b>1 : ${p.v}</b>. De watertank bevat <b>${p.w} liter water</b>. Stamoplossing kost ${eur(4)} per liter.`,
- poort:p=>[g('Bereken hoeveel liter stamoplossing je nodig hebt.',p.w/p.v,{u:'L',abs:.01,fout:[[p.w*p.v,'Je vermenigvuldigde. Er gaat maar 1 liter stamoplossing op elke '+p.v+' liter water: deel.'],[p.v/p.w,'Je deelde andersom.']]})],
- keuzes:[{id:'s',t:'getal',label:'Hoeveel liter stamoplossing voeg je toe?',min:0,max:100,u:'L'}],
+ bestelling:p=>`Op de fles staat: <b>1 : ${p.v}</b>. De watertank bevat <b>${p.w} liter water</b>. Plantenvoeding kost ${eur(4)} per liter.`,
+ poort:p=>[g('Bereken hoeveel liter plantenvoeding je nodig hebt.',p.w/p.v,{u:'L',abs:.01,fout:[[p.w*p.v,'Je vermenigvuldigde. Er gaat maar 1 liter plantenvoeding op elke '+p.v+' liter water: deel.'],[p.v/p.w,'Je deelde andersom.']]})],
+ keuzes:[{id:'s',t:'getal',label:'Hoeveel liter plantenvoeding voeg je toe?',min:0,max:100,u:'L'}],
  run:(p,K)=>{const goed=p.w/p.v,f=K.s/goed,ok=f>=.97&&f<=1.03;return{html:meet([['jouw verhouding','1 : '+(K.s>0?nl(p.w/K.s,0):'∞')],['gevraagd','1 : '+p.v]]),ok,
   msg:ok?'Goede voeding: de planten blijven groen en gezond.':f>1?'Te sterk: de wortels verbranden en een deel van de planten verdroogt.':'Te slap: de planten krijgen gele bladeren door een tekort aan voeding.',
-  regels:[[`Stamoplossing ${nl(K.s)} L × ${eur(4)}`,-4*K.s],['Oogst',ok?400:220]]}},
- na:(p,K,res)=>{const s=p.w/p.v;return[g('Bereken hoeveel procent van de totale voedingsoplossing uit stamoplossing bestaat.',s/(s+p.w)*100,{u:'%',abs:.01,h:'Het geheel is water plus stamoplossing.',fout:[[s/p.w*100,'Het geheel is het water plus de stamoplossing.']]})]}},
+  regels:[[`Plantenvoeding ${nl(K.s)} L × ${eur(4)}`,-4*K.s],['Oogst',ok?400:220]]}},
+ na:(p,K,res)=>{const s=p.w/p.v;return[g('Bereken hoeveel procent van het totale voedingswater uit plantenvoeding bestaat.',s/(s+p.w)*100,{u:'%',abs:.01,h:'Het geheel is water plus plantenvoeding.',fout:[[s/p.w*100,'Het geheel is het water plus de plantenvoeding.']]})]}},
 
 /* 4 */{k:'CO₂ bijdoseren',t:'Extra CO₂ in de kas',ld:[0,1],
  uitleg:`<p>Koolstofdioxide is een <b>grondstof</b> voor fotosynthese. Buitenlucht bevat ongeveer 420 ppm CO₂ (ppm: deeltjes per miljoen deeltjes lucht). Als licht en temperatuur goed zijn, is CO₂ vaak de beperkende factor.</p>
@@ -472,20 +472,20 @@ const rondes=[
 /* 5 */{k:'Oogst en kwaliteit',t:'Uitval berekenen en verklaren',ld:[2],poortEerst:true,
  uitleg:`<p>Bij de oogst wordt elke tomaat gecontroleerd. Tomaten die niet goed zijn, worden <b>afgekeurd</b>. Het <b>uitvalpercentage</b> zegt hoeveel procent er is afgekeurd:</p>
  <div class="kader">uitvalpercentage = ${fr('aantal afgekeurd','aantal geoogst')} × 100%</div>
- <p>De veiling accepteert een partij met hoogstens 5% uitval. De oorzaak van de uitval vind je door goed waar te nemen:</p>
+ <p>De veiling koopt je oogst alleen als er niet meer dan 5% is afgekeurd. De oorzaak van de uitval vind je door goed waar te nemen:</p>
  <table class="regels"><tr><th>waarneming</th><th>mogelijke oorzaak</th></tr><tr><td>schimmel op de vruchten</td><td>de kas is te vochtig</td></tr><tr><td>kleine, bleke vruchten</td><td>te weinig licht</td></tr><tr><td>gebarsten vruchten</td><td>onregelmatig water geven</td></tr><tr><td>gele bladeren</td><td>tekort aan voeding</td></tr></table>`,
- vb:{v:'Van 400 paprika’s worden er 14 afgekeurd. Mag de partij naar de veiling?',s:[`uitvalpercentage = ${fr('14','400')} × 100% = 3,5%.`,'3,5% is minder dan 5%: de partij mag naar de veiling.']},
+ vb:{v:'Van 400 paprika’s worden er 14 afgekeurd. Mogen de paprika’s naar de veiling?',s:[`uitvalpercentage = ${fr('14','400')} × 100% = 3,5%.`,'3,5% is minder dan 5%: de paprika’s mogen naar de veiling.']},
  gen:R=>({n:R.pick([600,800,900,1200]),a:R.int(18,70),o:R.int(0,2)}),
  bestelling:p=>`Je oogst <b>${p.n} tomaten</b>. Er worden er <b>${p.a}</b> afgekeurd. Bij de afgekeurde tomaten neem je vooral dit waar: <b>${['schimmel op de vruchten','kleine, bleke vruchten','gebarsten vruchten'][p.o]}</b>.`,
- poort:p=>[g('Bereken het uitvalpercentage.',p.a/p.n*100,{u:'%',abs:.05,fout:[[p.n/p.a*100,'Je deelde andersom: afgekeurd gedeeld door geoogst.'],[p.a/(p.n-p.a)*100,'Het geheel is alles wat je oogstte, inclusief de afgekeurde tomaten.']]}),
-  k('Mag de partij naar de veiling?',['Ja, de uitval is hoogstens 5%.','Nee, de uitval is meer dan 5%.'],p.a/p.n*100<=5?0:1)],
- run:p=>{const u=p.a/p.n*100,ok=u<=5;return{html:meet([['uitval',pc(u)]]),ok,msg:ok?'De partij gaat naar de veiling.':'De partij wordt als tweede klas verkocht, voor een lagere prijs.',regels:[['Verkoop tomaten',ok?.4*(p.n-p.a):.2*(p.n-p.a)]]}},
+ poort:p=>[g('Bereken het uitvalpercentage.',p.a/p.n*100,{u:'%',abs:.05,fout:[[p.n/p.a*100,'Je deelde andersom: afgekeurd gedeeld door geoogst.'],[p.a/(p.n-p.a)*100,'Het geheel is alles wat je oogstte, ook de afgekeurde tomaten.']]}),
+  k('Mogen de tomaten naar de veiling?',['Ja, de uitval is hoogstens 5%.','Nee, de uitval is meer dan 5%.'],p.a/p.n*100<=5?0:1)],
+ run:p=>{const u=p.a/p.n*100,ok=u<=5;return{html:meet([['uitval',pc(u)]]),ok,msg:ok?'De tomaten gaan naar de veiling.':'De tomaten worden als tweede klas verkocht, voor een lagere prijs.',regels:[['Verkoop tomaten',ok?.4*(p.n-p.a):.2*(p.n-p.a)]]}},
  na:p=>[Object.assign(k('Wat is de meest waarschijnlijke oorzaak van de uitval?',['De kas is te vochtig.','Er is te weinig licht.','Er wordt onregelmatig water gegeven.','Er is een tekort aan voeding.'],p.o),{h:'Zoek je waarneming op in de tabel in de uitleg.'})]},
 
 /* 6 */{k:'Eigen gewas',t:'Kies je eigen gewas',ld:[1,4],ster:true,
  uitleg:`<p>Elk gewas heeft andere eisen. Je kiest zelf wat je kweekt en stelt de kas daarop in.</p>
- <table class="regels"><tr><th>gewas</th><th>beste temperatuur</th><th>licht nodig</th><th>opbrengst bij 100% groei</th></tr>
- <tr><td>tomaat</td><td>20–24 °C</td><td>veel</td><td>€ 1.200,00</td></tr><tr><td>aardbei</td><td>16–20 °C</td><td>gemiddeld</td><td>€ 1.100,00</td></tr><tr><td>tulp</td><td>14–18 °C</td><td>weinig</td><td>€ 900,00</td></tr></table>
+ <table class="regels"><tr><th>gewas</th><th>beste temperatuur</th><th>lamplicht nodig in de winter</th><th>opbrengst bij 100% groei</th></tr>
+ <tr><td>tomaat</td><td>20–24 °C</td><td>7 uur</td><td>€ 1.200,00</td></tr><tr><td>aardbei</td><td>16–20 °C</td><td>5 uur</td><td>€ 1.100,00</td></tr><tr><td>tulp</td><td>14–18 °C</td><td>2 uur</td><td>€ 900,00</td></tr></table>
  <p>De kosten blijven gelijk: lamplicht € 40,00 per uur, verwarmen € 15,00 per graad boven 8 °C, CO₂ € 0,50 per ppm boven 400. Zoek de instelling met de meeste winst.</p>`,
  keuzes:[{id:'g',t:'kies',chips:1,label:'Welk gewas kweek je?',opties:GEWAS.map(x=>x.t)},
   {id:'u',t:'schuif',label:'Uren extra lamplicht per dag',min:0,max:8,step:1,def:0,u:'uur'},
@@ -498,12 +498,12 @@ const rondes=[
 ];
 
 FAB.start({key:'fabriek-kweker-v1',code:'KW',titel:'Kwekerij',kort:'Kwekerij · klas 2',sub:'Fabrieksspel · science klas 2',start:500,
- intro:`<p>Jij runt een kwekerij met een grote kas. Je zaait, stelt het licht, de temperatuur en de CO₂ in de kas in, mengt voeding voor de planten en controleert de oogst.</p>`,
+ intro:`<p>Jij bent de baas van een kwekerij met een grote kas. Je zaait, stelt het licht, de temperatuur en de CO₂ in de kas in, mengt voeding voor de planten en controleert de oogst.</p>`,
  ld:['Je kunt in woorden beschrijven welke stoffen een plant nodig heeft voor fotosynthese, en welke stoffen er ontstaan.',
   'Je kunt uitleggen dat de factor die het laagst staat de groei bepaalt (de beperkende factor).',
   'Je kunt een kiemingspercentage en een uitvalpercentage berekenen, en terugrekenen hoeveel zaden je nodig hebt.',
-  'Je kunt een voedingsoplossing in de juiste verhouding maken.',
-  '★ Je kunt de kosten van licht, warmte en CO₂ afwegen tegen de opbrengst.'],
+  'Je kunt voedingswater in de juiste verhouding maken.',
+  '★ Je kunt de kosten van licht, warmte en CO₂ vergelijken met wat je eraan verdient.'],
  schema,rondes});
 })();
 
