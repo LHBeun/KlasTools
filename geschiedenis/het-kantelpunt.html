@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Het Kantelpunt – geschiedenis</title>
+<style>
+/* VOICE: ernstig maar toegankelijk, zoals een buitenlandse correspondent die opschrijft wat hij ziet gebeuren
+   IDEA: een democratie die stap voor stap kantelt; elk bericht een kleine verschuiving
+   PICTURE: een weegschaal tussen stem en macht, krantenberichten met datum
+   COLOUR and TYPE: diep inktgrijs, waarschuwend rood accent; systeemlettertypes (offline)
+   LAYOUT: kopband, één kaart per stap; in het spel één bericht per kaart */
+:root{color-scheme:light dark;--fh:ui-rounded,"SF Pro Rounded","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--fb:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+--bg:light-dark(#f6f4ef,#12161d);--card:light-dark(#fff,#1b212b);--ink:light-dark(#18202b,#eef1f4);--soft:light-dark(#5a6372,#a7b0bc);--line:light-dark(#e2ddd3,#2f3845);
+--ok:light-dark(#1f8a5b,#4fcf93);--ok2:light-dark(#dff4ea,#1c3329);--bad:#d9483b;--bad2:light-dark(#fbe3e0,#3b2220);--blue:#2c2b33;--or:#c4412f;--or2:light-dark(#f8dfda,#3a211d);--sky:light-dark(#ecebef,#24232a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);line-height:1.1;text-wrap:balance;margin:0 0 .4em}h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+header{background:var(--blue);color:#fff;padding:10px max(4vw,14px);border-bottom:5px solid var(--or)}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1240px;margin:auto}
+.logo{font:700 23px var(--fh);color:#fff;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:9px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover{background:#ffffff22}nav a.on{background:#fff;color:var(--blue)}
+nav .lv{width:40px;justify-content:center;padding:0;background:#ffffff1a}nav .lv.done{background:var(--or);color:#fff}nav .lv.lock{opacity:.45}nav .lv.v6{outline:2px dashed #ffffff55;outline-offset:-2px}
+main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(4vw,14px) 80px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.btn{font:700 16px var(--fb);border:0;border-radius:12px;padding:12px 20px;min-height:46px;cursor:pointer;background:var(--blue);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.btn.o{background:var(--or);color:#fff}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.opt:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.muted{color:var(--soft)}.small{font-size:14px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:20px}
+.lvcard{display:block;text-decoration:none;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+.lvcard:hover{border-color:var(--or)}.lvcard b{font:700 19px var(--fh);display:block}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;font:700 17px var(--fh);margin-bottom:6px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--ok)}
+.steps{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0 18px}
+.steps button{width:30px;height:30px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--soft);font:700 12px var(--fb);cursor:pointer;padding:0}
+.steps button.cur{border-color:var(--ink);color:var(--ink)}.steps button.g{background:var(--ok2);border-color:var(--ok);color:var(--ok)}.steps button.f{background:var(--bad2);border-color:var(--bad);color:var(--bad)}
+.tag{display:inline-block;font-weight:700;font-size:13px;padding:3px 11px;border-radius:999px;background:var(--sky);margin-bottom:10px}.tag.ex{background:var(--or2)}
+.calc{background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:12px 16px;margin:12px 0;font-variant-numeric:tabular-nums}.calc div{padding:3px 0}
+.formula{font-weight:700;background:var(--sky);border-radius:10px;padding:9px 14px;margin:8px 0;display:inline-block}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.92em;line-height:1.25}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px 1px}.frac>span:last-child{padding:1px 4px 0}
+.bron{border-collapse:collapse;margin:10px 0;min-width:240px}.bron caption{text-align:left;font-weight:700;padding-bottom:6px}
+.bron td,.bron th{border:1px solid var(--line);padding:6px 12px;text-align:left}.bron .r{text-align:right;white-space:nowrap}.bron tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+.opts{display:grid;gap:8px;margin:14px 0}
+.opt{text-align:left;font:600 16px var(--fb);padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:46px}
+.opt:hover:not(:disabled){border-color:var(--or)}.opt.g{border-color:var(--ok);background:var(--ok2)}.opt.f{border-color:var(--bad);background:var(--bad2)}.opt:disabled{cursor:default}
+input[type=text],select,textarea{font:600 16px var(--fb);padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+textarea{width:100%;min-height:90px;resize:vertical}
+.fb{margin-top:14px;padding:12px 16px;border-radius:12px;border-left:6px solid var(--ok);background:var(--ok2)}.fb.f{border-color:var(--bad);background:var(--bad2)}.fb.n{border-color:var(--or);background:var(--or2)}
+.cv{font-size:15px;border-left:3px solid var(--soft);padding-left:12px;margin:8px 0}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.sl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 96px;gap:12px;align-items:center;margin:8px 0}.sl output{font-weight:700;text-align:right;white-space:nowrap}
+@media(max-width:560px){.sl{grid-template-columns:minmax(0,1fr) 86px}.sl input{grid-column:1/-1;grid-row:2}}
+input[type=range]{width:100%;accent-color:var(--or);height:30px}
+.gr{width:100%;height:auto;display:block;max-width:560px}.gr text{font:12px var(--fb);fill:currentColor}
+.big{font:700 clamp(30px,4vw,44px) var(--fh);white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0 18px}
+.kpi{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px}.kpi small{display:block;color:var(--soft);font-weight:700}.kpi b{font:700 22px var(--fh);white-space:nowrap}
+.kpi.bad b{color:var(--bad)}.kpi.ok b{color:var(--ok)}
+.event{background:var(--blue);color:#fff;border-radius:20px;padding:clamp(18px,3vw,30px)}
+.event .tag{background:var(--or);color:#fff}.event .opt{background:#ffffff12;color:#fff;border-color:#ffffff30}.event .opt.g{background:#1f8a5b66;border-color:#4fcf93}.event .opt.f{background:#d9483b66;border-color:#ff8a7d}.event .fb{color:var(--ink)}
+.choice{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}.choice label{font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{font:700 15px var(--fb);padding:9px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:42px}.seg button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.hint{background:var(--or2);border-radius:12px;padding:10px 14px;margin:8px 0;font-weight:600}
+.stars{color:var(--or);letter-spacing:2px;white-space:nowrap}.lock{font-size:13px;font-weight:700;color:var(--bad)}
+.raming{background:var(--sky);border-radius:14px;padding:12px 16px;margin-top:12px}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .3s ease}@keyframes pop{from{transform:translateY(6px);opacity:0}}}
+@media(max-width:600px){table{font-size:13px}}
+.event .btn:not(.o){background:#fff;color:var(--blue);border:2px solid #fff}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.sorts{display:grid;gap:8px;margin:12px 0}.sortrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:8px 12px}
+@media(max-width:620px){.sortrow{grid-template-columns:minmax(0,1fr)}}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;margin:10px 0}.chk{background:var(--bg);border-radius:10px;padding:8px 12px;font-weight:600;cursor:pointer}
+.seg button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.big2{font:500 clamp(18px,2vw,22px)/1.5 var(--fb);margin:8px 0 12px}
+</style>
+</head>
+<body>
+<header><div class="top"><a class="logo" href="#start">Het Kantelpunt</a><nav id="nav"></nav></div></header>
+<main id="app"></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const nf=(n,d)=>new Intl.NumberFormat('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
+const r2=n=>Math.round(n*100)/100;
+const p1=n=>(n<0?'−':'')+nf(Math.abs(n),1);
+const F=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parseNum(s){s=String(s).replace(/[€%\s]/g,'').replace('−','-');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return Number(s)}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const MC3=['stijgt','daalt','blijft gelijk'],MC3m=['stijgen','dalen','blijven gelijk'];
+const tbl=(cap,rows)=>`<div class="scroll"><table class="bron"><caption>${cap}</caption>${rows.map(r=>`<tr${r[2]?' class="sum"':''}><td>${r[0]}</td><td class="r">${r[1]}</td></tr>`).join('')}</table></div>`;
+const cv=items=>`<div class="cv"><b>Een juiste uitleg bevat:</b><br>${items.map(i=>'• '+i+' (1)').join('<br>')}</div>`;
+function graph(o){const W=340,H=240,L=46,R=14,T=14,B=38;const X=x=>L+(W-L-R)*(x-o.x[0])/(o.x[1]-o.x[0]),Y=y=>H-B-(H-T-B)*(y-o.y[0])/(o.y[1]-o.y[0]);
+ let s=`<svg class="gr" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria||'grafiek'}"><path d="M${L} ${T}V${H-B}H${W-R}" stroke="currentColor" opacity=".5" fill="none"/>`;
+ s+=`<text x="${W-R}" y="${H-8}" text-anchor="end">${o.xl}</text><text x="8" y="${T+4}">${o.yl}</text>`;
+ (o.ticks||[]).forEach(t=>{if(t.ax==='x')s+=`<text x="${X(t.v)}" y="${H-B+15}" text-anchor="middle" opacity=".75">${t.l}</text><path d="M${X(t.v)} ${H-B}v4" stroke="currentColor" opacity=".5"/>`;else s+=`<text x="${L-6}" y="${Y(t.v)+4}" text-anchor="end" opacity=".75">${t.l}</text><path d="M${L} ${Y(t.v)}h-4" stroke="currentColor" opacity=".5"/>`});
+ (o.lines||[]).forEach(l=>{const d=l.p.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('');s+=`<path d="${d}" stroke="${l.c}" stroke-width="${l.w||3}" fill="none" ${l.dash?'stroke-dasharray="5 5"':''} opacity="${l.op||1}"/>`;if(l.lab){const q=l.p[l.p.length-1];s+=`<text x="${Math.min(X(q[0])+4,W-30)}" y="${Math.max(Y(q[1])-6,T+10)}" fill="${l.c}" style="fill:${l.c};font-weight:700">${l.lab}</text>`}});
+ (o.pts||[]).forEach(q=>{s+=`<path d="M${X(q[0])} ${Y(q[1])}V${H-B}M${X(q[0])} ${Y(q[1])}H${L}" stroke="currentColor" stroke-dasharray="3 4" opacity=".45"/><circle cx="${X(q[0])}" cy="${Y(q[1])}" r="6" fill="#e8762c" stroke="#fff" stroke-width="2"/>`;if(q[2])s+=`<text x="${X(q[0])+9}" y="${Y(q[1])+16}" style="font-weight:700">${q[2]}</text>`});
+ return s+(o.extra?o.extra(X,Y):'')+'</svg>'}
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+
+/* ================= Het Kantelpunt – staatsvormen, totalitaire staten en propaganda (geschiedenis) ================= */
+const CFG={pre:'kp',games:[{h:'spel',lab:'Het Kantelpunt'}],vStart:()=>vStart(),bindStart:()=>bindStart(),game:h=>({html:vGame(),bind:bindGame})};
+let S=Object.assign({code:'',drempel:false},store.get('kp-set',{}));
+function parseCode(c){const m=String(c).trim().toUpperCase().match(/^([A-Z0-9]{1,10})-K(D?)$/);if(!m)return null;return{code:m[0],drempel:!!m[2]}}
+const box=(t,b)=>`<div class="calc"><div><b>${t}</b></div>${b}</div>`;
+const tab=(kop,rows)=>`<div class="scroll"><table class="bron"><tr>${kop.map(k=>`<th>${k}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join('')}</tr>`).join('')}</table></div>`;
+const bron=(t,b)=>`<div class="bronkader" style="border-left:5px solid var(--or);background:var(--sky);padding:10px 14px;border-radius:10px;margin:8px 0"><b>${t}</b><br>${b}</div>`;
+const TECH=['vijandbeeld of zondebok','persoonsverheerlijking','angst zaaien','eenvoudige leus en beloften','verdraaien en verzwijgen','jeugd en massaorganisatie'];
+const L=[
+{n:1,titel:'Staatsvormen',doel:'Je kunt staatsvormen onderscheiden aan de hand van wie de macht heeft en hoe die macht beperkt wordt.',steps:[
+ {t:'uitleg',h:'Wie heeft de macht?',b:`${tab(['staatsvorm','kenmerk','voorbeeld'],[['absolute monarchie','de vorst heeft alle macht, zonder grondwet of parlement dat hem beperkt','Frankrijk onder Lodewijk XIV'],['constitutionele monarchie','een koning(in), maar de macht ligt vast in een grondwet; ministers zijn verantwoordelijk','Nederland na 1848'],['republiek','geen erfelijk staatshoofd; het staatshoofd wordt gekozen of benoemd','Verenigde Staten'],['parlementaire democratie','het volk kiest een parlement dat de regering controleert','Nederland vandaag'],['dictatuur','één persoon of partij heeft alle macht, zonder vrije verkiezingen','Spanje onder Franco']])}<p>Let op: een land kan tegelijk een monarchie én een democratie zijn (Nederland), of een republiek én een dictatuur.</p>`},
+ {t:'uitleg',h:'Bouwstenen van een democratische rechtsstaat',b:`<ul><li><b>vrije en geheime verkiezingen</b>, met meerdere partijen;</li><li><b>machtenscheiding</b> (Montesquieu): wetgevende, uitvoerende en rechterlijke macht zijn gescheiden en controleren elkaar;</li><li><b>grondrechten</b>: vrijheid van meningsuiting, pers, vergadering en godsdienst;</li><li><b>rechtsstaat</b>: ook de regering moet zich aan de wet houden, en er zijn onafhankelijke rechters.</li></ul>`},
+ {t:'voorbeeld',h:'Voorbeeld: een staatsvorm bepalen',b:`${box('Nederland in 1848',`<div>de koning blijft staatshoofd → monarchie</div><div>de grondwet beperkt zijn macht en ministers zijn verantwoordelijk tegenover het parlement → constitutionele monarchie</div><div>de Tweede Kamer wordt rechtstreeks gekozen (toen alleen door rijke mannen) → een stap op weg naar parlementaire democratie</div>`)}`},
+ {t:'q',k:'r',q:{type:'mc',p:'Een land heeft een gekozen president, maar er mag maar één partij meedoen aan de verkiezingen. Welke uitspraak is juist?',o:['het is een republiek, maar geen democratie','het is een democratie, want er zijn verkiezingen','het is een absolute monarchie'],a:0}},
+ {t:'q',k:'o',q:{type:'sort',p:'Welk bouwsteen van de democratische rechtsstaat wordt hier beschermd?',cats:['vrije verkiezingen','machtenscheiding','grondrechten'],items:[['een rechter kan een besluit van de regering ongedaan maken',1],['een krant mag kritiek op de minister-president publiceren',2],['meerdere partijen doen mee en de stemming is geheim',0],['het parlement kan een minister wegsturen',1],['mensen mogen demonstreren tegen een wet',2],['iedereen van 18 jaar en ouder mag stemmen',0]],fb:'Verkiezingen: wie kiest wie · machtenscheiding: machten controleren elkaar · grondrechten: vrijheden van burgers.'}},
+ {t:'q',k:'o',q:{type:'mc',p:'Waarom is machtenscheiding belangrijk?',o:['zodat niemand alle macht heeft en de machten elkaar kunnen controleren','zodat de regering sneller besluiten kan nemen','zodat het staatshoofd erfelijk blijft'],a:0}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. <b>Leg uit</b> dat Nederland tegelijk een monarchie en een democratie is.',m:`Monarchie: het staatshoofd is een koning, die zijn functie erft. Democratie: de macht ligt bij het gekozen parlement en de regering die het vertrouwen van het parlement nodig heeft; de koning heeft geen politieke macht (de ministers zijn verantwoordelijk). ${cv(['erfelijk staatshoofd → monarchie','macht bij gekozen parlement, ministeriële verantwoordelijkheid → democratie'])}`}}]},
+
+{n:2,titel:'Totalitaire staten',doel:'Je kunt de kenmerken van een totalitaire staat noemen en herkennen in nazi-Duitsland en de Sovjet-Unie onder Stalin.',steps:[
+ {t:'uitleg',h:'Totale controle',b:`<p>Een <b>totalitaire staat</b> wil niet alleen de politiek, maar het <b>hele leven</b> van mensen beheersen. Kenmerken:</p><ul><li>één partij en één leider, vaak met een <b>persoonsverheerlijking</b>;</li><li>een <b>ideologie</b> die alles verklaart (communisme, nationaalsocialisme);</li><li><b>propaganda</b> via alle media, die de staat beheerst;</li><li><b>terreur</b>: geheime politie, kampen, vervolging van tegenstanders;</li><li>controle over economie, onderwijs en vrije tijd, met <b>massaorganisaties</b> zoals jeugdbewegingen.</li></ul><p>Bij het examenprogramma hoort het kenmerkend aspect <i>"het in praktijk brengen van de totalitaire ideologieën communisme en fascisme/nationaalsocialisme"</i> (tijdvak 9).</p>`},
+ {t:'uitleg',h:'Totalitair of autoritair?',b:`<p>Een <b>autoritaire</b> staat is ook een dictatuur, maar wil vooral de politieke macht houden. Mensen hebben er vaak nog een privéleven, zolang ze zich niet met politiek bemoeien. Een <b>totalitaire</b> staat wil ook je gedachten, je vrije tijd en je kinderen.</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: twee totalitaire staten',b:`${tab(['kenmerk','nazi-Duitsland (1933–1945)','Sovjet-Unie onder Stalin'],[['leider','Hitler (Führer)','Stalin'],['ideologie','nationaalsocialisme, rassenleer','communisme'],['terreur','Gestapo, concentratiekampen','geheime politie (NKVD), werkkampen (goelag)'],['massaorganisatie','Hitlerjugend','Komsomol (communistische jeugd)'],['economie','particuliere bedrijven, maar gestuurd door de staat','alles van de staat, vijfjarenplannen']])}`},
+ {t:'q',k:'r',q:{type:'mc',p:'Een regime verbiedt oppositiepartijen, maar laat de kerken, sportclubs en jeugdverenigingen met rust. Welk type dictatuur past daar het best bij?',o:['autoritair','totalitair','dat is geen dictatuur'],a:0}},
+ {t:'q',k:'o',q:{type:'sort',p:'Bij welk kenmerk van een totalitaire staat hoort dit voorbeeld?',cats:['terreur','propaganda','massaorganisatie','één leider'],items:[['de Hitlerjugend',2],['de goelag',0],['de Volksempfänger, een goedkope radio',1],['portretten van Stalin in elk klaslokaal',3],['de Gestapo',0],['de Komsomol',2],['films van Leni Riefenstahl over partijdagen',1]],fb:'Jeugdbewegingen zijn massaorganisaties; geheime politie en kampen zijn terreur.'}},
+ {t:'q',k:'o',q:{type:'mc',p:'Waarom richtten totalitaire regimes jeugdbewegingen op?',o:['om kinderen al jong de ideologie bij te brengen en ouders te omzeilen','om de werkloosheid te verlagen','om de sportprestaties te verbeteren'],a:0}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. <b>Leg uit</b> waarom terreur en propaganda in een totalitaire staat samen nodig zijn.',m:`Propaganda probeert mensen te overtuigen van de ideologie en de leider; terreur zorgt ervoor dat wie niet overtuigd is, zwijgt of verdwijnt. Samen zorgen ze ervoor dat er geen openlijke tegenspraak meer is. ${cv(['propaganda: overtuigen','terreur: angst en uitschakelen van tegenstanders'])}`}}]},
+
+{n:3,titel:'Propagandatechnieken',doel:'Je kunt propagandatechnieken herkennen in teksten en beelden.',steps:[
+ {t:'uitleg',h:'Hoe propaganda werkt',b:`<p><b>Propaganda</b> is eenzijdige informatie die mensen een bepaalde mening of bepaald gedrag wil laten aannemen. Veelgebruikte technieken:</p><ul>${TECH.map((t,i)=>`<li><b>${t}</b>: ${['er is een groep die de schuld krijgt van alle problemen ("zij tegen wij")','de leider wordt neergezet als vader, held of redder','mensen bang maken, zodat ze bescherming zoeken bij het regime','korte zinnen die eindeloos herhaald worden, en grote beloften','wat niet past, wordt weggelaten of anders uitgelegd','kinderen en grote groepen worden georganiseerd, met uniformen, liederen en symbolen'][i]}</li>`).join('')}</ul><p>Middelen: affiches, kranten, radio, film, massabijeenkomsten en tegenwoordig ook sociale media.</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: een affiche ontleden',b:`${bron('Bron (nagemaakt): affiche, 1936','Een grote, lachende leider tilt een meisje op. Op de achtergrond rijen fabrieken en korenvelden. Tekst: "Werk en brood voor iedereen — dankzij Hem!"')}${box('Analyse',`<div>de leider als vader en weldoener → persoonsverheerlijking</div><div>"werk en brood voor iedereen" → belofte en eenvoudige leus</div><div>verzwegen: wie er niet bij hoort, en wat er met tegenstanders gebeurt</div>`)}`},
+ {t:'q',k:'r',q:{type:'mc',p:'Een poster toont een rat met een hoed en de tekst: "Zij vreten ons land leeg." Welke techniek is dit?',o:['vijandbeeld of zondebok','persoonsverheerlijking','jeugd en massaorganisatie'],a:0}},
+ {t:'q',k:'o',q:{type:'sort',p:'Welke propagandatechniek herken je?',cats:TECH.slice(0,4),items:[['"Onze leider waakt dag en nacht over jullie."',1],['"De buitenlandse bankiers zijn schuldig aan de crisis."',0],['"Zonder sterke hand vallen de communisten ons morgen aan!"',2],['"Eén volk, één rijk, één leider!"',3],['"Hij is de zon van ons volk."',1],['"De vijand staat al aan de grens; wees waakzaam."',2],['"Wie niet voor ons is, is een verrader van het vaderland."',0]],fb:'Let op wie er centraal staat: een vijand, de leider, een gevaar of een leus.'}},
+ {t:'q',k:'o',q:{type:'mc',p:'Een regeringskrant meldt een overwinning, maar zwijgt over de duizenden gesneuvelde soldaten. Welke techniek is dit?',o:['verdraaien en verzwijgen','persoonsverheerlijking','eenvoudige leus'],a:0}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. Ook in een democratie gebruiken politieke partijen leuzen en beloften. <b>Leg uit</b> wat het verschil is met propaganda in een totalitaire staat.',m:`In een democratie zijn er veel partijen en vrije media: andere geluiden zijn ook te horen en kiezers kunnen vergelijken. In een totalitaire staat heeft het regime een monopolie op informatie: er is geen tegenspraak toegestaan en propaganda wordt gecombineerd met censuur en terreur. ${cv(['democratie: concurrentie van meningen en vrije pers','totalitair: monopolie, censuur en geen tegenspraak'])}`}}]},
+
+{n:4,titel:'Propaganda als bron',doel:'Je kunt bij een propagandabron maker, doel en publiek bepalen en uitleggen waarvoor de bron bruikbaar is.',steps:[
+ {t:'uitleg',h:'Betrouwbaar of bruikbaar?',b:`<p>Een propagandabron is <b>niet betrouwbaar</b> als beeld van hoe het werkelijk was. Maar hij is wel <b>bruikbaar</b>: hij laat zien wat het regime wilde dat mensen dachten en welke technieken het gebruikte.</p><p>Stel bij elke bron drie vragen:</p><ol><li><b>Maker</b>: wie heeft de bron gemaakt? (de <b>standplaatsgebondenheid</b> van de maker)</li><li><b>Doel</b>: wat wilde de maker bereiken?</li><li><b>Publiek</b>: voor wie was de bron bedoeld?</li></ol>`},
+ {t:'voorbeeld',h:'Voorbeeld: een radiotoespraak',b:`${bron('Bron (nagemaakt): radiotoespraak van de minister van Propaganda, 1938','"Ons volk is nog nooit zo gelukkig geweest. De fabrieken draaien, de werkloosheid is verdwenen. Alleen onze vijanden in het buitenland gunnen ons dit niet."')}${box('Analyse',`<div>maker: de minister van Propaganda; doel: steun voor het regime vergroten; publiek: de eigen bevolking</div><div>niet betrouwbaar voor de vraag "Hoe gelukkig waren mensen?"</div><div>wel bruikbaar voor de vraag "Hoe probeerde het regime steun te krijgen?" (geluk, succes, een vijand van buiten)</div>`)}`},
+ {t:'q',k:'r',q:{type:'mc',p:'Voor welke onderzoeksvraag is een nazi-affiche het meest bruikbaar?',o:['Welk beeld wilde het regime geven van de Führer?','Hoeveel mensen steunden Hitler echt?','Hoe was het leven in een concentratiekamp?'],a:0}},
+ {t:'q',k:'o',q:{type:'mc',p:`${bron('Bron (nagemaakt): brief van een arbeider aan zijn broer, 1937','"In de krant staat elke dag dat het goed gaat, maar wij werken twaalf uur per dag en het brood wordt steeds duurder. Ik zeg dit tegen niemand, je weet nooit wie er luistert."')}Waarvoor is deze bron het meest bruikbaar?`,o:['om te laten zien dat de propaganda niet overeenkwam met wat sommige mensen meemaakten, en dat er angst was','om te bewijzen dat alle arbeiders tegen het regime waren','om de officiële werkloosheidscijfers te weten'],a:0,fb:'Eén brief zegt niets over alle arbeiders, maar laat wel een ervaring en angst zien.'}},
+ {t:'q',k:'o',q:{type:'sort',p:'Is de bron betrouwbaar voor de vraag: "Hoe stond de bevolking tegenover het regime?"',cats:['weinig betrouwbaar: propaganda','bruikbaar, met kanttekeningen'],items:[['een filmjournaal van het regime met juichende menigtes',0],['een dagboek van een scholier dat pas na de oorlog gevonden is',1],['een rapport van de geheime politie over "stemming onder de bevolking"',1],['een affiche "Het hele volk staat achter de leider"',0],['een uitslag van een "verkiezing" met 99% ja-stemmen',0]],fb:'Interne rapporten en dagboeken zijn niet voor publiek gemaakt; propaganda wel.'}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. Een geheime politierapport uit 1938 meldt dat "veel arbeiders mopperen over de prijzen". <b>Leg uit</b> waarom dit rapport voor de vraag naar de stemming onder de bevolking betrouwbaarder kan zijn dan een krant van het regime.',m:`Het rapport was niet bedoeld voor het publiek, maar voor de leiding, die wilde weten wat er echt speelde. De maker had dus minder reden om het mooier voor te stellen. De krant was propaganda voor de bevolking. Kanttekening: ook de geheime politie kon overdrijven of selectief zijn. ${cv(['intern doel: de leiding informeren','krant: propaganda gericht op de bevolking'])}`}}]}
+];
+
+/* ---------- startpagina ---------- */
+function vStart(){return`<div class="grid2 pop"><div><span class="tag">Geschiedenis · havo en vwo · staatsvormen, totalitaire staten en propaganda</span><h1>Het Kantelpunt</h1><p>Hoe verandert een democratie in een dictatuur? Meestal niet in één dag, maar stap voor stap. In vier levels leer je staatsvormen onderscheiden, de kenmerken van totalitaire staten, propagandatechnieken en hoe je propaganda als bron gebruikt. Daarna volg je als journalist het (verzonnen) land Valdria, en zoek je het kantelpunt.</p>
+ <div class="row"><a class="btn o" href="#level-1">Begin bij level 1</a><a class="btn ghost" href="#spel">Naar Valdria</a></div><p class="small muted" style="margin-top:12px">${progTxt()}</p></div>
+ <div><svg viewBox="0 0 360 200" role="img" aria-label="weegschaal die van democratie naar dictatuur kantelt" style="width:100%;max-width:420px"><rect x="10" y="10" width="340" height="180" rx="16" fill="var(--blue)"/><path d="M180 50v110M150 160h60" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M80 70L280 110" stroke="var(--or)" stroke-width="7" stroke-linecap="round"/><path d="M80 70l-26 44h52z" fill="#fff" opacity=".9"/><path d="M280 110l-26 44h52z" fill="#fff" opacity=".9"/><text x="80" y="134" text-anchor="middle" style="font:800 13px var(--fh);fill:var(--blue)">stem</text><text x="280" y="174" text-anchor="middle" style="font:800 13px var(--fh);fill:var(--blue)">macht</text></svg></div></div>${levelCards()}
+ <div class="card" style="margin-top:20px"><h3>Klascode</h3><p class="small muted">Met een klascode krijgt de hele klas dezelfde volgorde van de antwoordopties.</p><div class="row"><input id="code" type="text" placeholder="bijvoorbeeld 4VA-K" value="${esc(S.code)}" aria-label="Klascode" style="max-width:220px"><button class="btn" id="codeBtn">Gebruiken</button><span id="codeMsg" class="small"></span></div><p class="small muted">${S.code?`Actief: <b>${esc(S.code)}</b>`:'Geen klascode.'}</p></div>
+ <p class="small muted" style="margin-top:18px">Valdria, de personen en alle bronnen zijn verzonnen, tenzij er een historisch voorbeeld bij staat. Docent? De <a href="het-kantelpunt-docent.html">docentenhandleiding en de klascodemaker</a> staan op een aparte pagina (met wachtwoord). <a href="./">← Alle geschiedenistools</a></p>`}
+function bindStart(){$('#codeBtn').onclick=()=>{const v=$('#code').value;if(!v.trim()){S={code:'',drempel:false};store.set('kp-set',S);G=null;route();return}const c=parseCode(v);if(!c){$('#codeMsg').textContent='Deze code klopt niet. Vraag je docent.';return}S=c;store.set('kp-set',S);G=null;route()}}
+
+/* ---------- het spel ---------- */
+const PR=['niets: dit hoort bij een democratie','vrije verkiezingen en meerdere partijen','machtenscheiding en onafhankelijke rechters','persvrijheid','grondrechten zoals vergaderen en betogen'];
+const BER=[
+ {d:'maart, jaar 1',t:'Verkiezingswinst voor de PNE',x:'De Partij van de Nationale Eenheid (PNE) wint de verkiezingen met 38% en vormt een regering met twee andere partijen. Partijleider Marek Dorn: <i>"Samen maken we Valdria weer sterk!"</i>',p:0,tq:3,uit:'Een eerlijke verkiezingsuitslag en een coalitie: gewoon democratisch. Een leus hoort ook bij democratische campagnes.'},
+ {d:'juni, jaar 1',t:'Regering valt kranten aan',x:'Na kritische artikelen over corruptie noemt Dorn twee grote kranten <i>"vijanden van het volk"</i>. <i>"Zij liegen over alles wat wij doen."</i> Overheidsadvertenties in die kranten worden geschrapt.',p:3,tq:0,uit:'De kranten mogen nog verschijnen, maar ze worden weggezet als vijand en financieel onder druk gezet.'},
+ {d:'oktober, jaar 1',t:'Rechters vervangen',x:'Het hooggerechtshof oordeelt dat een nieuwe wet in strijd is met de grondwet. Dorn: <i>"Rechters die niet door het volk gekozen zijn, mogen de wil van het volk niet blokkeren."</i> Een week later worden vijf rechters vervangen door PNE-leden.',p:2,tq:4,uit:'De rechterlijke macht kan de regering niet meer controleren. "De wil van het volk" verdraait waar rechters voor zijn.'},
+ {d:'januari, jaar 2',t:'Nieuwe affiches op alle stations',x:'Op alle stations hangen affiches: Dorn met een kind op zijn arm en de tekst <i>"Vader van Valdria"</i>. Op elk schoolplein moet een portret van hem hangen.',p:0,tq:1,uit:'Er wordt (nog) geen recht afgenomen, maar de leider wordt verheerlijkt: een waarschuwingssignaal.'},
+ {d:'april, jaar 2',t:'Noodtoestand na aanslag',x:'Na een bomaanslag (de daders zijn nog onbekend) roept de regering de noodtoestand uit. Alle demonstraties zijn verboden. Dorn: <i>"Wie nu de straat op gaat, helpt de terroristen."</i>',p:4,tq:2,uit:'Het recht om te betogen wordt afgenomen; angst wordt gebruikt om dat te rechtvaardigen.'},
+ {d:'juli, jaar 2',t:'Oppositiepartij verboden',x:'De grootste oppositiepartij wordt verboden. Volgens de regering <i>"werkt zij samen met buitenlandse vijanden"</i>. Bewijs wordt niet gegeven.',p:1,tq:0,uit:'Zonder oppositie zijn er geen vrije verkiezingen meer met echte keuze; de partij wordt tot vijand gemaakt.'},
+ {d:'november, jaar 2',t:'Verkiezingen uitgesteld',x:'De verkiezingen van volgend jaar worden <i>"vanwege de noodtoestand"</i> uitgesteld. Het parlement wordt naar huis gestuurd. Dorn regeert voortaan met decreten.',p:1,tq:4,uit:'Geen verkiezingen en geen parlement meer: het volk heeft geen invloed meer op wie regeert.'},
+ {d:'februari, jaar 3',t:'Jeugd van Valdria verplicht',x:'Alle kinderen van 10 tot 18 jaar moeten lid worden van de Jeugd van Valdria. Elke schooldag begint met het volkslied en een eed van trouw aan de leider.',p:4,tq:5,uit:'De staat neemt ook de vrije tijd en de opvoeding over: een kenmerk van een totalitaire staat.'}];
+let G=null;
+function shufK(a,R){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newGame(){const R=rng(hash((S.code||'')+'kp'+(S.code?'':Date.now())));G={phase:'intro',i:0,pt:0,pg:0,tg:0,pord:BER.map(()=>shufK(PR.map((_,j)=>j),R)),tord:BER.map(b=>shufK([b.tq,...shufK(TECH.map((_,j)=>j).filter(j=>j!==b.tq),R).slice(0,3)],R)),fin:null,st:{},log:[]}}
+function vGame(){if(!G)newGame();const g=G,N=BER.length;
+ const head=`<span class="tag">Het Kantelpunt</span><h2>${g.phase==='intro'?'Correspondent in Valdria':g.phase==='fin'?'Het kantelpunt':g.phase==='eind'?'Je verslag is klaar':'Bericht '+(g.i+1)+' van '+N}</h2><div class="kpis"><div class="kpi"><small>Punten</small><b>${g.pt}</b></div><div class="kpi"><small>Principes herkend</small><b>${g.pg}</b></div><div class="kpi"><small>Technieken herkend</small><b>${g.tg}</b></div></div>`;
+ if(g.phase==='intro')return head+`<div class="card pop"><p>Je bent buitenlandse correspondent in Valdria, een (verzonnen) democratie. Je volgt het land drie jaar lang. Bij elk bericht:</p><ol><li>Welk democratisch principe wordt aangetast? Soms is het antwoord: niets, dit hoort bij een democratie. (2 punten)</li><li>Welke propagandatechniek gebruikt de regering? (2 punten)</li></ol><p>Aan het eind bepaal je vanaf wanneer Valdria geen democratie meer was.</p><button class="btn o" id="go">Begin je verslag</button></div>`;
+ if(g.phase==='fin'){let h=`<div class="event pop"><p class="big2">Vanaf welk bericht was Valdria geen democratie meer?</p>`;if(g.fin==null)h+=`<div class="opts">${[1,3,7,8].map(n=>`<button class="opt" data-fn="${n}">bericht ${n}: ${BER[n-1].t}</button>`).join('')}</div>`;
+  else h+=`<div class="fb ${g.fin===7?'':'n'}"><b>${g.fin===7?'Goed verdedigbaar.':'Daar valt over te discussiëren.'}</b> Bij bericht 7 houdt de democratie formeel op: er zijn geen verkiezingen en geen parlement meer. Maar je kunt ook verdedigen dat het kantelpunt eerder lag, bij bericht 3: zonder onafhankelijke rechters kan niemand de regering nog tegenhouden. Wat vrijwel zeker is: het gebeurde stap voor stap, en elke stap werd uitgelegd als nodig "voor het volk".</div><div style="margin-top:12px"><button class="btn o" id="nx">Naar de uitslag</button></div>`;return head+h+'</div>'}
+ if(g.phase==='eind')return head+`<div class="card pop"><p class="big">${g.pt} van ${N*4+4} punten</p><div class="scroll"><table class="bron"><tr><th>Bericht</th><th>Aangetast principe</th><th>Techniek</th></tr>${g.log.map(l=>`<tr><td>${l.t}</td><td>${l.p?'✔':'✘'} ${l.pj}</td><td>${l.q?'✔':'✘'} ${l.tj}</td></tr>`).join('')}</table></div>
+ <h3>Terugblik</h3><p>Kies één bericht. <b>Leg uit</b> waarom veel inwoners van Valdria die stap toen misschien wél accepteerden.</p><textarea id="refl" aria-label="Terugblik"></textarea><div class="row" style="margin-top:12px"><button class="btn o" id="copy">Kopieer mijn resultaat</button><button class="btn ghost" id="again">Opnieuw</button><span id="cmsg" class="small"></span></div></div>`;
+ const b=BER[g.i],st=g.st;
+ let h=`<div class="event pop"><span class="tag">${b.d}</span><h3 style="margin:.3em 0">${b.t}</h3><p class="big2">${b.x}</p>`;
+ if(st.p==null)h+=`<p><b>Welk democratisch principe wordt aangetast?</b></p><div class="opts">${g.pord[g.i].map(j=>`<button class="opt" data-pp="${j}">${PR[j]}</button>`).join('')}</div>`;
+ else{h+=`<div class="fb ${st.p===b.p?'':'f'}"><b>${st.p===b.p?'Goed.':'Niet goed.'}</b> Antwoord: ${PR[b.p]}.</div>`;
+  if(st.t==null)h+=`<p style="margin-top:12px"><b>Welke propagandatechniek gebruikt de regering (of partij) hier?</b></p><div class="opts">${g.tord[g.i].map(j=>`<button class="opt" data-tt="${j}">${TECH[j]}</button>`).join('')}</div>`;
+  else h+=`<div class="fb ${st.t===b.tq?'':'f'}" style="margin-top:10px"><b>${st.t===b.tq?'Goed.':'Niet goed.'}</b> Techniek: ${TECH[b.tq]}. ${b.uit}</div><div style="margin-top:12px"><button class="btn o" id="nx">${g.i<N-1?'Volgend bericht':'Naar het kantelpunt'}</button></div>`}
+ return head+h+'</div>'}
+function bindGame(){const g=G;
+ if(g.phase==='intro'){$('#go').onclick=()=>{g.phase='ber';g.st={};route()};return}
+ if(g.phase==='eind'){$('#again').onclick=()=>{newGame();route()};$('#copy').onclick=()=>copyTxt(`Het Kantelpunt${S.code?' · klascode '+S.code:''}\nPunten: ${g.pt}\nPrincipes herkend: ${g.pg} van 8, technieken herkend: ${g.tg} van 8\nKantelpunt gekozen: bericht ${g.fin}\nTerugblik: ${$('#refl').value}`);return}
+ if(g.phase==='fin'){document.querySelectorAll('[data-fn]').forEach(x=>x.onclick=()=>{g.fin=+x.dataset.fn;if(g.fin===7||g.fin===3)g.pt+=4;route()});if($('#nx'))$('#nx').onclick=()=>{g.phase='eind';route()};return}
+ const b=BER[g.i],st=g.st;
+ document.querySelectorAll('[data-pp]').forEach(x=>x.onclick=()=>{st.p=+x.dataset.pp;if(st.p===b.p){g.pt+=2;g.pg++}route()});
+ document.querySelectorAll('[data-tt]').forEach(x=>x.onclick=()=>{st.t=+x.dataset.tt;if(st.t===b.tq){g.pt+=2;g.tg++}g.log.push({t:b.t,p:st.p===b.p,pj:PR[b.p],q:st.t===b.tq,tj:TECH[b.tq]});route()});
+ if($('#nx'))$('#nx').onclick=()=>{g.i++;g.st={};if(g.i>=BER.length)g.phase='fin';route();window.scrollTo({top:0})}}
+
+
+/* ---------- level-engine (gedeeld door alle KlasTools) ---------- */
+const slider=(id,l,min,max,st,v)=>`<div class="sl"><label for="${id}">${l}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${st}" value="${v}"><output id="${id}o"></output></div>`;
+const val=id=>+document.getElementById(id).value;const setO=(id,t)=>{document.getElementById(id+'o').textContent=t};
+let P=store.get(CFG.pre+'-prog',{});const saveP=()=>store.set(CFG.pre+'-prog',P);
+function lvScore(n){const lv=L[n-1],p=P[n]||{};let t=0,s=0,done=0,tot=0;lv.steps.forEach((st,i)=>{if(st.t==='q'){tot++;if(p[i]!=null)done++;if(st.k==='o'){t++;s+=(p[i]?.s||0)}}});return{t,s,done,tot}}
+const locked=n=>S.drempel&&n>1&&(()=>{const x=lvScore(n-1);return x.s<x.t*2/3})();
+function renderNav(route){$('#nav').innerHTML=[`<a href="#start" class="${route==='start'?'on':''}">Start</a>`,...L.map(l=>{const x=lvScore(l.n);return`<a href="#level-${l.n}" class="lv ${route==='level-'+l.n?'on':''} ${x.done===x.tot?'done':''} ${locked(l.n)?'lock':''}" aria-label="Level ${l.n}" title="${l.titel}">${l.n}</a>`}),...CFG.games.map(g=>`<a href="#${g.h}" class="${route===g.h?'on':''}">${g.lab}</a>`)].join('')}
+let cur={lv:1,i:0};
+const levelCards=()=>`<div class="levels">${L.map(l=>{const x=lvScore(l.n);return`<a class="lvcard" href="#level-${l.n}"><span class="num">${l.n}</span><b>${l.titel}</b><span class="small muted">${l.doel}</span>${locked(l.n)?'<div class="lock">Eerst level '+(l.n-1)+' afronden</div>':''}<div class="bar"><i style="width:${x.tot?100*x.done/x.tot:0}%"></i></div></a>`}).join('')}</div>`;
+const progTxt=()=>{const tot=L.reduce((a,l)=>a+lvScore(l.n).done,0),all=L.reduce((a,l)=>a+lvScore(l.n).tot,0);return`Je hebt ${tot} van de ${all} vragen gemaakt. Je voortgang blijft alleen op deze laptop bewaard.`};
+function vLevel(n){const lv=L[n-1];if(locked(n))return`<div class="card"><h2>Level ${n} is nog op slot</h2><p>Je docent heeft een drempel ingesteld: maak eerst minstens twee derde van de oefenvragen van level ${n-1} goed.</p><a class="btn o" href="#level-${n-1}">Naar level ${n-1}</a></div>`;
+ if(cur.lv!==n)cur={lv:n,i:0};const p=P[n]||{},N=lv.steps.length;
+ const dots=lv.steps.map((st,i)=>{const r=p[i];const c=st.t==='q'&&r?(r.s>=1?'g':r.s>0?'':'f'):'';return`<button data-go="${i}" class="${i===cur.i?'cur':''} ${c}" aria-label="Stap ${i+1}">${i+1}</button>`}).join('')+`<button data-go="${N}" class="${cur.i===N?'cur':''}" aria-label="Afronding">✓</button>`;
+ return`<div class="pop"><span class="tag">Level ${n}</span><h2>${lv.titel}</h2><p class="muted" style="margin:0"><b>Leerdoel:</b> ${lv.doel}</p><div class="steps">${dots}</div><div class="card">${cur.i<N?vStep(lv,cur.i):vDone(n)}</div>
+ <div class="nav2"><button class="btn ghost" id="prev" ${cur.i===0?'disabled':''}>Vorige</button>${cur.i<N?'<button class="btn o" id="next">Volgende</button>':(n<L.length?`<a class="btn o" href="#level-${n+1}">Naar level ${n+1}</a>`:`<a class="btn o" href="#${CFG.games[0].h}">Naar het spel</a>`)}</div></div>`}
+const lab={uitleg:'Uitleg',voorbeeld:'Voorbeeld',verken:'Verkennen',r:'Redeneervraag',o:'Oefenvraag'};
+function vStep(lv,i){const st=lv.steps[i];if(st.t==='uitleg'||st.t==='voorbeeld')return`<span class="tag">${lab[st.t]}</span><h3>${st.h}</h3>${st.b}`;
+ if(st.t==='verken')return`<span class="tag">Verkennen</span><h3>${st.h||'Probeer het uit'}</h3><p class="muted">${st.x||'Verander de instellingen en controleer je antwoorden op de redeneervragen.'}</p><div id="widget"></div>`;
+ const q=st.q;return`<span class="tag ${st.ex?'ex':''}">${lab[st.k]}${st.ex?' · extra':''}</span><div>${q.p}</div><div>${vQ(q)}</div><div id="fb"></div>`}
+function vQ(q){if(q.type==='mc')return`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-o="${j}">${o}</button>`).join('')}</div>`;
+ if(q.type==='num')return`<div class="row" style="margin-top:12px">${q.pre?`<b>${q.pre}</b>`:''}<input id="ans" type="text" inputmode="decimal" style="max-width:160px" aria-label="Antwoord">${q.post?`<span class="muted">${q.post}</span>`:''}<button class="btn" id="chk">Controleer</button></div>`;
+ if(q.type==='gap')return`<p style="line-height:2.6">${q.txt.replace(/\{(\d)\}/g,(m,d)=>`<b>(${+d+1})</b> <select data-g="${d}" aria-label="Keuze ${+d+1}"><option value="">kies…</option>${q.g[d].o.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select>`)}</p><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='sort')return`<div class="sorts">${q.items.map((it,j)=>`<div class="sortrow"><span>${it[0]}</span><select data-s="${j}" aria-label="Indeling ${j+1}"><option value="">kies…</option>${q.cats.map((c,k)=>`<option value="${k}">${c}</option>`).join('')}</select></div>`).join('')}</div><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='order')return`<div style="display:grid;gap:8px;margin:12px 0"><div class="row"><span class="formula" style="margin:0">${q.start}</span></div>${q.a.map((_,j)=>`<div class="row"><b>→</b><select data-r="${j}" aria-label="Plek ${j+1}"><option value="">kies…</option>${q.i.map((it,k)=>`<option value="${k}">${it}</option>`).join('')}</select></div>`).join('')}<div class="row"><b>→</b><span class="formula" style="margin:0">${q.end}</span></div></div><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='self')return`<textarea id="ans" placeholder="Schrijf hier je antwoord" aria-label="Jouw antwoord"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="show">Bekijk het nakijkmodel</button></div>`}
+function vDone(n){const x=lvScore(n),ok=x.s>=x.t*2/3;return`<span class="tag">Afronding</span><h3>Level ${n} klaar?</h3><p class="big">${nf(x.s,x.s%1?1:0)} van ${x.t}</p><p>oefenvragen goed.</p><div class="fb ${ok?'':'n'}">${ok?'Goed gedaan! Ga door naar het volgende level.':`Advies: maak eerst minstens ${Math.ceil(x.t*2/3)} van de ${x.t} oefenvragen goed. Kijk nog eens naar de uitleg en de voorbeelden.`}</div><p class="small muted" style="margin-top:14px">Je kunt elke vraag opnieuw maken door op het nummer te klikken.</p>`}
+function rec(n,i,s){(P[n]=P[n]||{})[i]={s};saveP();renderNav('level-'+n);const b=document.querySelector(`.steps [data-go="${i}"]`);if(b){b.classList.remove('g','f');if(s>=1)b.classList.add('g');else if(s<=0)b.classList.add('f')}}
+function fb(ok,html,cls){$('#fb').innerHTML=`<div class="fb ${cls||(ok?'':'f')} pop"><b>${ok?'Goed!':'Niet goed.'}</b> ${html||''}</div>`}
+function bindLevel(n){const lv=L[n-1];if(!lv||locked(n))return;document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{cur.i=+b.dataset.go;route()});
+ const pv=$('#prev');if(pv)pv.onclick=()=>{cur.i--;route()};const nx=$('#next');if(nx)nx.onclick=()=>{cur.i++;route();window.scrollTo({top:0})};
+ if(cur.i>=lv.steps.length)return;const st=lv.steps[cur.i];if(st.t==='verken'){W[st.w]($('#widget'));return}if(st.t!=='q')return;const q=st.q,i=cur.i;
+ if(q.type==='mc')document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.o===q.a;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.o===q.a)x.classList.add('g')});if(!ok)b.classList.add('f');fb(ok,q.fb);rec(n,i,ok?1:0)});
+ if(q.type==='num'){const go=()=>{const v=parseNum($('#ans').value);if(isNaN(v)){$('#fb').innerHTML='<div class="fb n">Vul een getal in.</div>';return}const ok=Math.abs(v-q.a)<=(q.tol??.005);$('#chk').disabled=true;$('#ans').disabled=true;fb(ok,(ok?'':`Het juiste antwoord is <b>${q.pre||''}${nf(q.a,Number.isInteger(q.a)?0:String(q.a).split('.')[1].length)}</b>${q.post?' '+q.post:''}.`)+q.fb);rec(n,i,ok?1:0)};$('#chk').onclick=go;$('#ans').onkeydown=e=>{if(e.key==='Enter')go()}}
+ if(q.type==='gap')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-g]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Kies bij elk vakje een woord.</div>';return}let g=0;sel.forEach(s=>{const ok=+s.value===q.g[+s.dataset.g].a;if(ok)g++;s.style.borderColor=ok?'var(--ok)':'var(--bad)';s.disabled=true});const ok=g===sel.length;$('#chk').disabled=true;fb(ok,q.fb);rec(n,i,ok?1:0)};
+ if(q.type==='sort')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-s]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Deel elk onderdeel in.</div>';return}let g=0;sel.forEach(s=>{const ok=+s.value===q.items[+s.dataset.s][1];if(ok)g++;s.style.borderColor=ok?'var(--ok)':'var(--bad)';s.disabled=true});const ok=g===sel.length,sc=ok?1:g>=sel.length-1&&sel.length>3?.5:0;$('#chk').disabled=true;fb(ok,(ok?'':`${g} van de ${sel.length} goed. `)+q.fb,ok?'':sc?'n':'f');rec(n,i,sc)};
+ if(q.type==='order')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-r]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Kies voor elke plek een schakel.</div>';return}const ok=sel.every((s,j)=>+s.value===q.a[j]);sel.forEach((s,j)=>{s.disabled=true;s.style.borderColor=+s.value===q.a[j]?'var(--ok)':'var(--bad)'});$('#chk').disabled=true;fb(ok,q.fb);rec(n,i,ok?1:0)};
+ if(q.type==='self')$('#show').onclick=()=>{$('#show').disabled=true;$('#fb').innerHTML=`<div class="fb n pop"><b>Nakijkmodel</b><div>${q.m}</div><p style="margin:10px 0 6px"><b>Vergelijk met jouw antwoord. Hoeveel punten zou je jezelf geven?</b></p><div class="row"><button class="btn" data-sc="1">Alles goed</button><button class="btn ghost" data-sc=".5">Deels goed</button><button class="btn ghost" data-sc="0">Niet goed</button></div></div>`;
+  document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{rec(n,i,+b.dataset.sc);document.querySelectorAll('[data-sc]').forEach(x=>x.disabled=true);b.classList.remove('ghost');b.classList.add('o')})}}
+/* gebeurtenisvraag (spel) */
+function evQ(q){return`<p><b>${q.p}</b></p>${q.type==='num'?`<div class="row"><input id="eans" type="text" inputmode="decimal" style="max-width:150px" aria-label="Antwoord"><span>${q.post||''}</span><button class="btn o" id="echk">Controleer</button></div>`:`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-e="${j}">${o}</button>`).join('')}</div>`}`}
+function bindEvQ(q,done){document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>done(+b.dataset.e===q.a));if($('#echk'))$('#echk').onclick=()=>{const v=parseNum($('#eans').value);if(isNaN(v))return;done(Math.abs(v-q.a)<=(q.tol||.005))}}
+async function copyTxt(t){try{await navigator.clipboard.writeText(t);$('#cmsg').textContent='Gekopieerd!'}catch(e){$('#cmsg').textContent='Kopiëren lukt hier niet; maak een screenshot.'}}
+/* ---------- router ---------- */
+function route(){const h=(location.hash||'#start').slice(1),app=$('#app');let r=h;const m=h.match(/^level-(\d)$/);
+ if(m&&+m[1]>=1&&+m[1]<=L.length){const n=+m[1];app.innerHTML=vLevel(n);bindLevel(n)}
+ else if(CFG.games.some(g=>g.h===h)){const o=CFG.game(h);app.innerHTML=o.html;o.bind&&o.bind()}
+ else{r='start';app.innerHTML=CFG.vStart();CFG.bindStart()}renderNav(r)}
+window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0})});
+
+route();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Een Leven Lang – economie</title>
+<style>
+/* VOICE: nuchter en eerlijk, zoals een goede financieel adviseur die geen product wil verkopen
+   IDEA: een levenslijn van 20 tot 65; elke fase keuzes over risico, en dan gebeurt er wat
+   PICTURE: levenslijn met paraplu (verzekering) en beurskoers, schijven als staafjes
+   COLOUR and TYPE: diep bankgroen, goudgeel accent; systeemlettertypes (offline)
+   LAYOUT: kopband, één kaart per stap; in het spel één levensfase per kaart */
+:root{color-scheme:light dark;--fh:ui-rounded,"SF Pro Rounded","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--fb:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+--bg:light-dark(#f6f4ef,#12161d);--card:light-dark(#fff,#1b212b);--ink:light-dark(#18202b,#eef1f4);--soft:light-dark(#5a6372,#a7b0bc);--line:light-dark(#e2ddd3,#2f3845);
+--ok:light-dark(#1f8a5b,#4fcf93);--ok2:light-dark(#dff4ea,#1c3329);--bad:#d9483b;--bad2:light-dark(#fbe3e0,#3b2220);--blue:#1f3b2d;--or:#d9a32b;--or2:light-dark(#f8edd2,#3a311b);--sky:light-dark(#e4eee8,#1c2a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);line-height:1.1;text-wrap:balance;margin:0 0 .4em}h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+header{background:var(--blue);color:#fff;padding:10px max(4vw,14px);border-bottom:5px solid var(--or)}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1240px;margin:auto}
+.logo{font:700 23px var(--fh);color:#fff;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:9px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover{background:#ffffff22}nav a.on{background:#fff;color:var(--blue)}
+nav .lv{width:40px;justify-content:center;padding:0;background:#ffffff1a}nav .lv.done{background:var(--or);color:#fff}nav .lv.lock{opacity:.45}nav .lv.v6{outline:2px dashed #ffffff55;outline-offset:-2px}
+main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(4vw,14px) 80px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.btn{font:700 16px var(--fb);border:0;border-radius:12px;padding:12px 20px;min-height:46px;cursor:pointer;background:var(--blue);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.btn.o{background:var(--or);color:#fff}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.opt:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.muted{color:var(--soft)}.small{font-size:14px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:20px}
+.lvcard{display:block;text-decoration:none;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+.lvcard:hover{border-color:var(--or)}.lvcard b{font:700 19px var(--fh);display:block}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;font:700 17px var(--fh);margin-bottom:6px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--ok)}
+.steps{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0 18px}
+.steps button{width:30px;height:30px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--soft);font:700 12px var(--fb);cursor:pointer;padding:0}
+.steps button.cur{border-color:var(--ink);color:var(--ink)}.steps button.g{background:var(--ok2);border-color:var(--ok);color:var(--ok)}.steps button.f{background:var(--bad2);border-color:var(--bad);color:var(--bad)}
+.tag{display:inline-block;font-weight:700;font-size:13px;padding:3px 11px;border-radius:999px;background:var(--sky);margin-bottom:10px}.tag.ex{background:var(--or2)}
+.calc{background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:12px 16px;margin:12px 0;font-variant-numeric:tabular-nums}.calc div{padding:3px 0}
+.formula{font-weight:700;background:var(--sky);border-radius:10px;padding:9px 14px;margin:8px 0;display:inline-block}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.92em;line-height:1.25}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px 1px}.frac>span:last-child{padding:1px 4px 0}
+.bron{border-collapse:collapse;margin:10px 0;min-width:240px}.bron caption{text-align:left;font-weight:700;padding-bottom:6px}
+.bron td,.bron th{border:1px solid var(--line);padding:6px 12px;text-align:left}.bron .r{text-align:right;white-space:nowrap}.bron tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+.opts{display:grid;gap:8px;margin:14px 0}
+.opt{text-align:left;font:600 16px var(--fb);padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:46px}
+.opt:hover:not(:disabled){border-color:var(--or)}.opt.g{border-color:var(--ok);background:var(--ok2)}.opt.f{border-color:var(--bad);background:var(--bad2)}.opt:disabled{cursor:default}
+input[type=text],select,textarea{font:600 16px var(--fb);padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+textarea{width:100%;min-height:90px;resize:vertical}
+.fb{margin-top:14px;padding:12px 16px;border-radius:12px;border-left:6px solid var(--ok);background:var(--ok2)}.fb.f{border-color:var(--bad);background:var(--bad2)}.fb.n{border-color:var(--or);background:var(--or2)}
+.cv{font-size:15px;border-left:3px solid var(--soft);padding-left:12px;margin:8px 0}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.sl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 96px;gap:12px;align-items:center;margin:8px 0}.sl output{font-weight:700;text-align:right;white-space:nowrap}
+@media(max-width:560px){.sl{grid-template-columns:minmax(0,1fr) 86px}.sl input{grid-column:1/-1;grid-row:2}}
+input[type=range]{width:100%;accent-color:var(--or);height:30px}
+.gr{width:100%;height:auto;display:block;max-width:560px}.gr text{font:12px var(--fb);fill:currentColor}
+.big{font:700 clamp(30px,4vw,44px) var(--fh);white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0 18px}
+.kpi{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px}.kpi small{display:block;color:var(--soft);font-weight:700}.kpi b{font:700 22px var(--fh);white-space:nowrap}
+.kpi.bad b{color:var(--bad)}.kpi.ok b{color:var(--ok)}
+.event{background:var(--blue);color:#fff;border-radius:20px;padding:clamp(18px,3vw,30px)}
+.event .tag{background:var(--or);color:#fff}.event .opt{background:#ffffff12;color:#fff;border-color:#ffffff30}.event .opt.g{background:#1f8a5b66;border-color:#4fcf93}.event .opt.f{background:#d9483b66;border-color:#ff8a7d}.event .fb{color:var(--ink)}
+.choice{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}.choice label{font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{font:700 15px var(--fb);padding:9px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:42px}.seg button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.hint{background:var(--or2);border-radius:12px;padding:10px 14px;margin:8px 0;font-weight:600}
+.stars{color:var(--or);letter-spacing:2px;white-space:nowrap}.lock{font-size:13px;font-weight:700;color:var(--bad)}
+.raming{background:var(--sky);border-radius:14px;padding:12px 16px;margin-top:12px}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .3s ease}@keyframes pop{from{transform:translateY(6px);opacity:0}}}
+@media(max-width:600px){table{font-size:13px}}
+.event .btn:not(.o){background:#fff;color:var(--blue);border:2px solid #fff}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.sorts{display:grid;gap:8px;margin:12px 0}.sortrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:8px 12px}
+@media(max-width:620px){.sortrow{grid-template-columns:minmax(0,1fr)}}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;margin:10px 0}.chk{background:var(--bg);border-radius:10px;padding:8px 12px;font-weight:600;cursor:pointer}
+.seg button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.big2{font:500 clamp(18px,2vw,22px)/1.5 var(--fb);margin:8px 0 12px}
+</style>
+</head>
+<body>
+<header><div class="top"><a class="logo" href="#start">Een Leven Lang</a><nav id="nav"></nav></div></header>
+<main id="app"></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const nf=(n,d)=>new Intl.NumberFormat('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
+const r2=n=>Math.round(n*100)/100;
+const p1=n=>(n<0?'−':'')+nf(Math.abs(n),1);
+const F=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parseNum(s){s=String(s).replace(/[€%\s]/g,'').replace('−','-');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return Number(s)}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const MC3=['stijgt','daalt','blijft gelijk'],MC3m=['stijgen','dalen','blijven gelijk'];
+const tbl=(cap,rows)=>`<div class="scroll"><table class="bron"><caption>${cap}</caption>${rows.map(r=>`<tr${r[2]?' class="sum"':''}><td>${r[0]}</td><td class="r">${r[1]}</td></tr>`).join('')}</table></div>`;
+const cv=items=>`<div class="cv"><b>Een juiste uitleg bevat:</b><br>${items.map(i=>'• '+i+' (1)').join('<br>')}</div>`;
+function graph(o){const W=340,H=240,L=46,R=14,T=14,B=38;const X=x=>L+(W-L-R)*(x-o.x[0])/(o.x[1]-o.x[0]),Y=y=>H-B-(H-T-B)*(y-o.y[0])/(o.y[1]-o.y[0]);
+ let s=`<svg class="gr" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria||'grafiek'}"><path d="M${L} ${T}V${H-B}H${W-R}" stroke="currentColor" opacity=".5" fill="none"/>`;
+ s+=`<text x="${W-R}" y="${H-8}" text-anchor="end">${o.xl}</text><text x="8" y="${T+4}">${o.yl}</text>`;
+ (o.ticks||[]).forEach(t=>{if(t.ax==='x')s+=`<text x="${X(t.v)}" y="${H-B+15}" text-anchor="middle" opacity=".75">${t.l}</text><path d="M${X(t.v)} ${H-B}v4" stroke="currentColor" opacity=".5"/>`;else s+=`<text x="${L-6}" y="${Y(t.v)+4}" text-anchor="end" opacity=".75">${t.l}</text><path d="M${L} ${Y(t.v)}h-4" stroke="currentColor" opacity=".5"/>`});
+ (o.lines||[]).forEach(l=>{const d=l.p.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('');s+=`<path d="${d}" stroke="${l.c}" stroke-width="${l.w||3}" fill="none" ${l.dash?'stroke-dasharray="5 5"':''} opacity="${l.op||1}"/>`;if(l.lab){const q=l.p[l.p.length-1];s+=`<text x="${Math.min(X(q[0])+4,W-30)}" y="${Math.max(Y(q[1])-6,T+10)}" fill="${l.c}" style="fill:${l.c};font-weight:700">${l.lab}</text>`}});
+ (o.pts||[]).forEach(q=>{s+=`<path d="M${X(q[0])} ${Y(q[1])}V${H-B}M${X(q[0])} ${Y(q[1])}H${L}" stroke="currentColor" stroke-dasharray="3 4" opacity=".45"/><circle cx="${X(q[0])}" cy="${Y(q[1])}" r="6" fill="#e8762c" stroke="#fff" stroke-width="2"/>`;if(q[2])s+=`<text x="${X(q[0])+9}" y="${Y(q[1])+16}" style="font-weight:700">${q[2]}</text>`});
+ return s+(o.extra?o.extra(X,Y):'')+'</svg>'}
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+
+/* ================= Een Leven Lang – verzekeren, beleggen en belasting (economie) ================= */
+const CFG={pre:'ll',games:[{h:'spel',lab:'Een Leven Lang'}],vStart:()=>vStart(),bindStart:()=>bindStart(),game:h=>({html:vGame(),bind:bindGame})};
+let S=Object.assign({code:'',drempel:false},store.get('ll-set',{}));
+function parseCode(c){const m=String(c).trim().toUpperCase().match(/^([A-Z0-9]{1,10})-L(D?)$/);if(!m)return null;return{code:m[0],drempel:!!m[2]}}
+const box=(t,b)=>`<div class="calc"><div><b>${t}</b></div>${b}</div>`;
+const eu=v=>'€ '+nf(v,0);
+const L=[
+{n:1,titel:'Verzekeren',doel:'Je kunt de verwachte schade berekenen en uitleggen waarom mensen een verzekering nemen, en wat een eigen risico doet.',steps:[
+ {t:'uitleg',h:'Risico delen',b:`<p>Bij een <b>verzekering</b> betalen veel mensen een vaste <b>premie</b>. Wie schade krijgt, krijgt die vergoed. Zo wordt het risico over een grote groep verdeeld.</p><div class="formula">verwachte schade = kans × schadebedrag</div><p>De premie is meestal <b>hoger</b> dan de verwachte schade: de verzekeraar moet ook kosten maken en winst. Toch verzekeren mensen zich, omdat ze <b>risicomijdend</b> zijn: liever een kleine zekere uitgave dan een kleine kans op een enorme schade.</p><p>Met een <b>eigen risico</b> betaal je het eerste deel van elke schade zelf. Daardoor is de premie lager.</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: een fietsverzekering',b:`${box('Berekening',`<div>kans op diefstal per jaar: 5%; een nieuwe fiets kost € 1200</div><div>verwachte schade = 0,05 × € 1200 = € 60 per jaar</div><div>premie: € 85 per jaar → gemiddeld betaal je € 25 meer dan je terugkrijgt</div><div>toch kan het verstandig zijn: niet iedereen kan ineens € 1200 missen</div>`)}`},
+ {t:'q',k:'r',q:{type:'mc',p:'Een verzekeraar verhoogt het eigen risico van € 100 naar € 500. Wat gebeurt er met de premie?',o:['die daalt','die stijgt','die blijft gelijk'],a:0,fb:'De verzekeraar hoeft minder te vergoeden.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'De kans op een inbraak in een wijk wordt groter. Wat gebeurt er waarschijnlijk met de premie van een inboedelverzekering in die wijk?',o:['die stijgt','die daalt','die blijft gelijk'],a:0}},
+ {t:'q',k:'o',q:{type:'num',p:'De kans dat je telefoon in een jaar kapotgaat is 8%. Een nieuwe kost € 650. <b>Bereken</b> de verwachte schade per jaar.',a:52,post:'euro',fb:`<div class="calc"><div>0,08 × € 650 = € 52</div></div>`}},
+ {t:'q',k:'o',q:{type:'num',p:'Een verzekering tegen waterschade kost € 120 per jaar. De kans op waterschade is 2% per jaar, met een gemiddelde schade van € 4500. <b>Bereken</b> hoeveel euro de premie hoger is dan de verwachte schade.',a:30,post:'euro',fb:`<div class="calc"><div>verwachte schade: 0,02 × € 4500 = € 90</div><div>€ 120 − € 90 = € 30</div></div>`}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. Een student kiest voor zijn telefoon géén verzekering, maar voor zijn aansprakelijkheid wél. <b>Leg uit</b> dat dit een logische keuze is.',m:`Een kapotte telefoon is vervelend, maar de schade is beperkt en te betalen. Bij aansprakelijkheid kan de schade enorm zijn (bijvoorbeeld als je iemand letsel bezorgt), en die kun je zelf niet betalen. Verzekeren is vooral zinvol bij kleine kansen op grote schade. ${cv(['telefoon: kleine schade, zelf te dragen','aansprakelijkheid: kleine kans op onbetaalbare schade'])}`}}]},
+
+{n:2,titel:'Wie weet wat? Verzekeren en informatie',doel:'Je kunt averechtse selectie en moreel risico herkennen en maatregelen van verzekeraars daartegen uitleggen.',steps:[
+ {t:'uitleg',h:'Asymmetrische informatie',b:`<p>De klant weet vaak meer over zijn eigen risico dan de verzekeraar: <b>asymmetrische informatie</b>. Dat geeft twee problemen:</p><ul><li><b>Averechtse selectie</b> (vóór het afsluiten): vooral mensen met een hoog risico sluiten de verzekering af. De verzekeraar moet de premie verhogen, waardoor mensen met een laag risico afhaken, en zo verder.</li><li><b>Moreel risico</b> (na het afsluiten): wie verzekerd is, wordt minder voorzichtig. Bijvoorbeeld de fiets minder goed op slot zetten.</li></ul><p>Maatregelen van verzekeraars: <b>eigen risico</b>, <b>no-claimkorting</b>, vragen stellen of keuring vooraf, <b>acceptatieplicht</b> of een <b>verplichte</b> verzekering (zoals de basisverzekering voor zorg).</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: welk probleem?',b:`${box('Twee situaties',`<div>1 vooral mensen die een dure behandeling verwachten, nemen een aanvullende tandartsverzekering → averechtse selectie (vóór het afsluiten)</div><div>2 iemand met een allriskautoverzekering parkeert slordiger → moreel risico (na het afsluiten)</div>`)}`},
+ {t:'q',k:'r',q:{type:'mc',p:'Een verzekeraar voert een no-claimkorting in. Welk probleem wordt vooral kleiner?',o:['moreel risico','averechtse selectie','geen van beide'],a:0,fb:'Wie voorzichtig is en niets claimt, betaalt minder: dat beloont voorzichtigheid na het afsluiten.'}},
+ {t:'q',k:'o',q:{type:'sort',p:'Averechtse selectie of moreel risico?',cats:['averechtse selectie','moreel risico'],items:[['iemand sluit een reisverzekering af omdat hij een gevaarlijke bergtocht plant',0],['iemand laat zijn deur open nu hij een inboedelverzekering heeft',1],['vooral rokers nemen een overlijdensrisicoverzekering zonder vragenlijst',0],['een verzekerde automobilist rijdt harder',1],['mensen met slechte tanden kiezen de duurste tandartsverzekering',0],['een verzekerde laat een lekkende kraan maanden zitten',1]],fb:'Vóór het afsluiten: wie kiest de verzekering? Na het afsluiten: verandert het gedrag?'}},
+ {t:'q',k:'o',q:{type:'mc',p:'Waarom is de basisverzekering voor zorg in Nederland verplicht?',o:['om averechtse selectie te voorkomen: anders verzekeren vooral mensen met hoge zorgkosten zich','om moreel risico te voorkomen','om de premie voor de verzekeraar te verhogen'],a:0}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. <b>Leg uit</b> hoe averechtse selectie ertoe kan leiden dat een verzekering helemaal verdwijnt.',m:`Als vooral mensen met hoog risico zich verzekeren, moet de premie omhoog. Dan vinden mensen met een laag risico de verzekering te duur en stoppen ze. Daardoor stijgt het gemiddelde risico verder, en moet de premie weer omhoog. Uiteindelijk blijft er niemand over die de premie wil betalen. ${cv(['hoog risico verzekert zich → premie omhoog','laag risico haakt af → spiraal tot de markt verdwijnt'])}`}}]},
+
+{n:3,titel:'Sparen en beleggen',doel:'Je kunt rendement berekenen en uitleggen hoe risico, rendement, spreiding en tijdshorizon samenhangen.',steps:[
+ {t:'uitleg',h:'Risico en rendement',b:`<ul><li><b>Spaarrekening</b>: weinig risico, laag rendement (rente).</li><li><b>Obligatie</b>: je leent geld aan een bedrijf of overheid en krijgt rente; iets meer risico.</li><li><b>Aandeel</b>: je wordt mede-eigenaar van een bedrijf; je krijgt <b>dividend</b> en de koers kan stijgen of dalen. Op lange termijn gemiddeld het hoogste rendement, maar met grote schommelingen.</li></ul><div class="formula">rendement = ${F('opbrengst (dividend + koerswinst)','oorspronkelijk bedrag')} × 100%</div><p><b>Spreiding</b>: beleg in veel verschillende bedrijven, dan is het risico van één bedrijf klein. <b>Tijdshorizon</b>: wie het geld pas over twintig jaar nodig heeft, kan dalingen uitzitten. Wie het volgend jaar nodig heeft, niet.</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: rendement op een aandeel',b:`${box('Berekening',`<div>je koopt een aandeel voor € 50; na een jaar krijg je € 2 dividend en is de koers € 54</div><div>opbrengst: € 2 + (€ 54 − € 50) = € 6</div><div>rendement: ${F('€ 6','€ 50')} × 100% = 12%</div>`)}`},
+ {t:'q',k:'r',q:{type:'mc',p:'Een belegger spreidt zijn geld over 100 bedrijven in plaats van één. Wat gebeurt er met het risico dat hij in één keer veel verliest door een faillissement?',o:['dat wordt kleiner','dat wordt groter','dat blijft gelijk'],a:0}},
+ {t:'q',k:'o',q:{type:'num',p:'Je koopt een aandeel voor € 80. Na een jaar krijg je € 3 dividend en is de koers gedaald naar € 75. <b>Bereken</b> het rendement in procenten. Rond af op één decimaal.',a:-2.5,tol:.05,post:'%',fb:`<div class="calc"><div>opbrengst: € 3 + (€ 75 − € 80) = −€ 2</div><div>${F('−€ 2','€ 80')} × 100% = −2,5%</div></div>`}},
+ {t:'q',k:'o',q:{type:'mc',p:'Wie kan het best een groot deel in aandelen beleggen?',o:['iemand van 25 die spaart voor zijn pensioen','iemand die volgend jaar een huis koopt','iemand van 64 die volgend jaar met pensioen gaat'],a:0,fb:'Lange tijdshorizon: tijd om dalingen uit te zitten.'}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. <b>Leg uit</b> waarom het verwachte rendement van aandelen hoger is dan dat van een spaarrekening.',m:`Beleggers nemen alleen extra risico als daar gemiddeld een hogere beloning tegenover staat: een risicopremie. Zou het rendement gelijk zijn, dan koopt niemand het riskantere aandeel. ${cv(['risicomijdende beleggers eisen een beloning voor risico','daardoor hoger verwacht rendement'])}`}}]},
+
+{n:4,titel:'Belasting',doel:'Je kunt inkomstenbelasting berekenen met schijven en het verschil uitleggen tussen gemiddelde en marginale druk.',steps:[
+ {t:'uitleg',h:'Schijven',b:`<p>Inkomstenbelasting wordt berekend met <b>schijven</b>: over elk deel van het inkomen geldt een eigen tarief. In deze tool rekenen we met vereenvoudigde schijven:</p><div class="scroll"><table class="bron"><tr><th>belastbaar inkomen</th><th>tarief</th></tr><tr><td>tot € 40 000</td><td>37%</td></tr><tr><td>boven € 40 000</td><td>49%</td></tr></table></div><ul><li><b>Marginale druk</b>: het percentage dat je betaalt over de laatste (extra) euro.</li><li><b>Gemiddelde druk</b>: ${F('totale belasting','inkomen')} × 100%.</li></ul><p>Stijgt de gemiddelde druk als het inkomen stijgt, dan is het stelsel <b>progressief</b>. Is ze gelijk, dan <b>proportioneel</b>; daalt ze, dan <b>degressief</b>.</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: € 55 000 inkomen',b:`${box('Berekening',`<div>eerste schijf: 0,37 × € 40 000 = € 14 800</div><div>tweede schijf: 0,49 × (€ 55 000 − € 40 000) = 0,49 × € 15 000 = € 7350</div><div>totaal: € 22 150</div><div>gemiddelde druk: ${F('€ 22 150','€ 55 000')} × 100% ≈ 40,3%; marginale druk: 49%</div>`)}`},
+ {t:'verken',w:'l4',h:'De belastingrekenaar',x:'Verander het inkomen en vergelijk gemiddelde en marginale druk.'},
+ {t:'q',k:'r',q:{type:'mc',p:'Iemand met € 45 000 krijgt € 1000 opslag. Hoeveel belasting betaalt hij over die extra € 1000?',o:['€ 490','€ 370','€ 1000'],a:0,fb:'Het extra inkomen valt in de tweede schijf: 49%.'}},
+ {t:'q',k:'o',q:{type:'num',p:'<b>Bereken</b> de belasting bij een inkomen van € 32 000.',a:11840,post:'euro',fb:`<div class="calc"><div>0,37 × € 32 000 = € 11 840</div></div>`}},
+ {t:'q',k:'o',q:{type:'num',p:'<b>Bereken</b> de belasting bij een inkomen van € 70 000.',a:29500,post:'euro',fb:`<div class="calc"><div>0,37 × € 40 000 = € 14 800</div><div>0,49 × € 30 000 = € 14 700</div><div>totaal € 29 500</div></div>`}},
+ {t:'q',k:'o',q:{type:'mc',p:'Leg uit of dit belastingstelsel progressief is.',o:['ja: de gemiddelde druk stijgt met het inkomen','nee: iedereen betaalt hetzelfde percentage','nee: de marginale druk is overal gelijk'],a:0}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. Een politieke partij wil één tarief van 40% voor iedereen (een vlaktaks), met een vaste belastingkorting van € 3000 per persoon. <b>Leg uit</b> of dit stelsel progressief, proportioneel of degressief is.',m:`Progressief: door de vaste korting is de gemiddelde druk bij lage inkomens laag en loopt ze op naar (bijna) 40% bij hoge inkomens. Bijvoorbeeld € 20 000: ${F('8000 − 3000','20 000')} = 25%; € 100 000: ${F('40 000 − 3000','100 000')} = 37%. ${cv(['berekening of redenering met de vaste korting','gemiddelde druk stijgt → progressief'])}`}}]}
+];
+
+/* ---------- verken-widget ---------- */
+const bel=i=>0.37*Math.min(i,40000)+0.49*Math.max(0,i-40000);
+const W={l4(el){el.innerHTML=slider('i','inkomen (€)',5000,150000,1000,55000)+'<div id="g"></div><div class="calc" id="out"></div>';
+ const up=()=>{const i=val('i');setO('i',eu(i));const b=bel(i);const pts=[];for(let x=5000;x<=150000;x+=5000)pts.push([x/1000,bel(x)/x*100]);
+  $('#g').innerHTML=graph({x:[0,150],y:[0,50],xl:'inkomen (× € 1000)',yl:'%',ticks:[{ax:'x',v:40,l:'40'},{ax:'x',v:100,l:'100'},{ax:'y',v:37,l:'37'},{ax:'y',v:49,l:'49'}],lines:[{p:pts,c:'#2471a3',lab:'gem.'},{p:[[0,37],[40,37],[40,49],[150,49]],c:'#c0392b',lab:'marg.',dash:1}],pts:[[i/1000,b/i*100]]});
+  $('#out').innerHTML=`<div>belasting: ${eu(b)} · netto: ${eu(i-b)}</div><div>gemiddelde druk: <b>${nf(b/i*100,1)}%</b> · marginale druk: <b>${i>40000?49:37}%</b></div>`};el.oninput=up;up()}};
+
+/* ---------- startpagina ---------- */
+function vStart(){return`<div class="grid2 pop"><div><span class="tag">Economie · havo en vwo · risico, financiële markten en overheid</span><h1>Een Leven Lang</h1><p>Je bent 20 en krijgt je eerste baan. Je verdient geld, betaalt belasting, kiest verzekeringen en belegt wat je spaart. Dan gebeurt er van alles: een lekkage, een beurscrash, een ongeluk. In vier levels leer je verzekeren, asymmetrische informatie, sparen en beleggen, en inkomstenbelasting. Daarna speel je een leven van 20 tot 65.</p>
+ <div class="row"><a class="btn o" href="#level-1">Begin bij level 1</a><a class="btn ghost" href="#spel">Begin je leven</a></div><p class="small muted" style="margin-top:12px">${progTxt()}</p></div>
+ <div><svg viewBox="0 0 360 200" role="img" aria-label="levenslijn met paraplu en beursgrafiek" style="width:100%;max-width:420px"><rect x="10" y="10" width="340" height="180" rx="16" fill="var(--blue)"/><path d="M30 150 L80 130 L110 140 L150 100 L180 118 L220 80 L250 96 L300 54 L330 60" fill="none" stroke="var(--or)" stroke-width="5" stroke-linejoin="round"/><path d="M60 80 a40 34 0 0 1 80 0z" fill="#fff" opacity=".9"/><path d="M100 80v38q0 8 -8 8" fill="none" stroke="#fff" stroke-width="4"/>${[20,30,40,50,65].map((a,i)=>`<text x="${40+i*68}" y="180" style="font:700 13px var(--fh);fill:#fff">${a}</text>`).join('')}</svg></div></div>${levelCards()}
+ <div class="card" style="margin-top:20px"><h3>Klascode</h3><p class="small muted">Met een klascode krijgt de hele klas dezelfde gebeurtenissen en dezelfde beurs.</p><div class="row"><input id="code" type="text" placeholder="bijvoorbeeld 5HA-L" value="${esc(S.code)}" aria-label="Klascode" style="max-width:220px"><button class="btn" id="codeBtn">Gebruiken</button><span id="codeMsg" class="small"></span></div><p class="small muted">${S.code?`Actief: <b>${esc(S.code)}</b>`:'Geen klascode: elk leven anders.'}</p></div>
+ <p class="small muted" style="margin-top:18px">Bedragen, schijven en rendementen zijn vereenvoudigd. Docent? De <a href="een-leven-lang-docent.html">docentenhandleiding en de klascodemaker</a> staan op een aparte pagina (met wachtwoord). <a href="./">← Alle economietools</a></p>`}
+function bindStart(){$('#codeBtn').onclick=()=>{const v=$('#code').value;if(!v.trim()){S={code:'',drempel:false};store.set('ll-set',S);G=null;route();return}const c=parseCode(v);if(!c){$('#codeMsg').textContent='Deze code klopt niet. Vraag je docent.';return}S=c;store.set('ll-set',S);G=null;route()}}
+
+/* ---------- het spel ---------- */
+const FASE=[{t:'20–25 jaar',i:28000},{t:'25–30 jaar',i:38000},{t:'30–40 jaar',i:52000,j:2},{t:'40–50 jaar',i:64000,j:2},{t:'50–60 jaar',i:70000,j:2},{t:'60–65 jaar',i:72000}];
+const VZ=[{t:'geen verzekering',p:0,er:Infinity},{t:'verzekerd, eigen risico € 2500',p:150,er:2500},{t:'verzekerd, eigen risico € 250',p:320,er:250}];
+const MIX=[0,25,50,75,100];
+const RAMP=[{t:'Lekkage: de buren hebben waterschade door jouw wasmachine.',s:9000},{t:'Inbraak: je laptop, fiets en tv zijn gestolen.',s:3500},{t:'Je veroorzaakt een aanrijding met je fiets; de ander raakt gewond.',s:40000},{t:'Brand in de keuken.',s:15000},{t:'Je telefoon valt van het balkon.',s:600}];
+let G=null;
+function newGame(){const R=rng(hash((S.code||'')+'ll'+(S.code?'':Date.now())));const beurs=[1.45,0.78,1.35,1.12,1.6,0.9],perm=shufL(beurs,R);
+ const ramp=FASE.map(()=>R()<0.55?RAMP[Math.floor(R()*RAMP.length)]:null);
+ G={phase:'intro',f:0,verm:2000,R,beurs:perm,ramp,rek:0,premies:0,schade:0,log:[],st:{}}}
+function shufL(a,R){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function vGame(){if(!G)newGame();const g=G;
+ const head=`<span class="tag">Een Leven Lang</span><h2>${g.phase==='intro'?'Je eerste baan':g.phase==='eind'?'Met pensioen':FASE[g.f].t}</h2><div class="kpis"><div class="kpi"><small>Vermogen</small><b>${eu(g.verm)}</b></div><div class="kpi"><small>Betaalde premies</small><b>${eu(g.premies)}</b></div><div class="kpi"><small>Zelf betaalde schade</small><b>${eu(g.schade)}</b></div><div class="kpi"><small>Berekeningen goed</small><b>${g.rek}</b></div></div>`;
+ if(g.phase==='intro')return head+`<div class="card pop"><p>Je speelt zes levensfasen, van 20 tot 65 jaar. Per fase:</p><ol><li>Je krijgt je bruto jaarinkomen. Je <b>berekent de belasting</b> per jaar (37% tot € 40 000, 49% daarboven). Van je netto-inkomen spaar je elk jaar 10%.</li><li>Je kiest een <b>verzekering</b> voor je inboedel en aansprakelijkheid (premie per jaar), en hoeveel procent van je vermogen je in <b>aandelen</b> belegt. De rest staat op een spaarrekening (+2% per jaar).</li><li>Dan gebeurt er wat: soms schade, en de beurs gaat omhoog of omlaag.</li></ol><p>Je start met € 2000. Doel: met 65 een goed vermogen, zonder dat één tegenvaller je failliet maakt.</p><button class="btn o" id="go">Begin met 20</button></div>`;
+ if(g.phase==='eind')return head+`<div class="card pop"><p class="big">${eu(g.verm)}</p><p>Je vermogen op je 65e. Je betaalde ${eu(g.premies)} aan premies en ${eu(g.schade)} aan schade zelf.</p><div class="scroll"><table class="bron"><tr><th>Fase</th><th class="r">Belasting/jaar</th><th>Verzekering</th><th class="r">Aandelen</th><th class="r">Beurs</th><th>Gebeurtenis</th><th class="r">Vermogen</th></tr>${g.log.map(l=>`<tr><td>${l.t}</td><td class="r">${eu(l.b)}</td><td>${l.v}</td><td class="r">${l.m}%</td><td class="r">${l.br>0?'+':''}${l.br}%</td><td>${l.e}</td><td class="r">${eu(l.w)}</td></tr>`).join('')}</table></div>
+ <h3>Terugblik</h3><p><b>Leg uit</b> of je met de kennis van nu een andere verzekering of een ander deel in aandelen had gekozen. Betrek risico en tijdshorizon in je antwoord.</p><textarea id="refl" aria-label="Terugblik"></textarea><div class="row" style="margin-top:12px"><button class="btn o" id="copy">Kopieer mijn resultaat</button><button class="btn ghost" id="again">Opnieuw</button><span id="cmsg" class="small"></span></div></div>`;
+ const F_=FASE[g.f],st=g.st,b=bel(F_.i),jr=F_.j?10:5;
+ let h=`<div class="event pop"><span class="tag">${F_.t}</span><p class="big2">Je bruto jaarinkomen is <b>${eu(F_.i)}</b>. Deze fase duurt ${jr} jaar.</p>`;
+ if(st.b==null)h+=`<p><b>Bereken de inkomstenbelasting per jaar.</b></p><div class="row"><span>€</span><input id="bin" type="text" inputmode="decimal" style="max-width:150px" aria-label="Belasting"><button class="btn o" id="bc">Controleer</button></div>`;
+ else{const net=F_.i-b,spaar=Math.round(net*0.1*jr);h+=`<div class="fb ${st.bOk?'':'f'}"><b>${st.bOk?'Goed.':'Niet goed.'}</b> ${F_.i>40000?`0,37 × € 40 000 + 0,49 × ${eu(F_.i-40000)}`:`0,37 × ${eu(F_.i)}`} = ${eu(b)}. Netto ${eu(net)} per jaar; je spaart ${jr} × 10% = ${eu(spaar)}.</div>`;
+  if(!st.res)h+=`<p style="margin-top:12px"><b>Verzekering</b> (de kans op schade in een fase is ongeveer 50%; schades lopen van een paar honderd tot tienduizenden euro's)</p><div class="opts">${VZ.map((v,j)=>`<button class="opt ${st.vz===j?'on':''}" data-vz="${j}">${v.t}${v.p?` — ${eu(v.p)} per jaar, dus ${eu(v.p*jr)} deze fase`:''}</button>`).join('')}</div><p><b>Deel van je vermogen in aandelen</b> (gemiddeld zo'n +7% per jaar, maar per fase kan het flink dalen of stijgen; spaarrekening +2% per jaar)</p><div class="seg" role="group" aria-label="Aandelen">${MIX.map(m=>`<button data-mx="${m}" class="${st.mx===m?'on':''}">${m}%</button>`).join('')}</div><div style="margin-top:12px"><button class="btn o" id="run" ${st.vz!=null&&st.mx!=null?'':'disabled'}>Leef deze fase</button></div>`;
+  else h+=`<div class="fb ${st.res.ok?'':'n'}" style="margin-top:12px">${st.res.msg}</div><div style="margin-top:12px"><button class="btn o" id="nx">${g.f<5?'Volgende fase':'Met pensioen'}</button></div>`}
+ return head+h+'</div>'}
+function bindGame(){const g=G;
+ if(g.phase==='intro'){$('#go').onclick=()=>{g.phase='fase';g.st={};route()};return}
+ if(g.phase==='eind'){$('#again').onclick=()=>{newGame();route()};$('#copy').onclick=()=>copyTxt(`Een Leven Lang${S.code?' · klascode '+S.code:''}\nVermogen op 65: ${eu(g.verm)}\nPremies: ${eu(g.premies)}, zelf betaalde schade: ${eu(g.schade)}\nTerugblik: ${$('#refl').value}`);return}
+ const F_=FASE[g.f],st=g.st,b=bel(F_.i),jr=F_.j?10:5;
+ if($('#bc')){const go=()=>{const v=parseNum($('#bin').value);if(isNaN(v))return;st.b=v;st.bOk=Math.abs(v-b)<1;if(st.bOk)g.rek++;route()};$('#bc').onclick=go;$('#bin').onkeydown=e=>{if(e.key==='Enter')go()}}
+ document.querySelectorAll('[data-vz]').forEach(x=>x.onclick=()=>{st.vz=+x.dataset.vz;route()});document.querySelectorAll('[data-mx]').forEach(x=>x.onclick=()=>{st.mx=+x.dataset.mx;route()});
+ if($('#run'))$('#run').onclick=()=>{const v=VZ[st.vz],net=F_.i-b,spaar=Math.round(net*0.1*jr),prem=v.p*jr,br=g.beurs[g.f]**(jr/5),sp=1.02**jr;
+  const a=g.verm*st.mx/100,r=g.verm-a;let nieuw=Math.round(a*br+r*sp+spaar-prem);const ev=g.ramp[g.f];let zelf=0,msg=[];
+  if(ev){zelf=Math.min(ev.s,v.er);nieuw-=zelf;msg.push(`<b>${ev.t}</b> Schade ${eu(ev.s)}. ${v.p?`De verzekering betaalt ${eu(ev.s-zelf)}; jij betaalt ${eu(zelf)} eigen risico.`:'Je bent niet verzekerd: je betaalt alles zelf.'}`)}else msg.push('<b>Geen schade deze fase.</b>');
+  msg.push(`De beurs: ${br>=1?'+':''}${nf((br-1)*100,0)}% over deze fase. Spaarrekening: +${nf((sp-1)*100,0)}%.`);
+  if(nieuw<0)msg.push('<b>Je vermogen is negatief: je hebt een schuld.</b>');
+  g.premies+=prem;g.schade+=zelf;g.verm=nieuw;st.res={ok:nieuw>=0,msg:msg.join(' ')+` Nieuw vermogen: <b>${eu(nieuw)}</b>.`};
+  g.log.push({t:F_.t,b,v:v.t,m:st.mx,br:Math.round((br-1)*100),e:ev?ev.t.split(':')[0]:'–',w:nieuw});route()};
+ if($('#nx'))$('#nx').onclick=()=>{g.f++;g.st={};if(g.f>=6)g.phase='eind';route();window.scrollTo({top:0})}}
+
+
+/* ---------- level-engine (gedeeld door alle KlasTools) ---------- */
+const slider=(id,l,min,max,st,v)=>`<div class="sl"><label for="${id}">${l}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${st}" value="${v}"><output id="${id}o"></output></div>`;
+const val=id=>+document.getElementById(id).value;const setO=(id,t)=>{document.getElementById(id+'o').textContent=t};
+let P=store.get(CFG.pre+'-prog',{});const saveP=()=>store.set(CFG.pre+'-prog',P);
+function lvScore(n){const lv=L[n-1],p=P[n]||{};let t=0,s=0,done=0,tot=0;lv.steps.forEach((st,i)=>{if(st.t==='q'){tot++;if(p[i]!=null)done++;if(st.k==='o'){t++;s+=(p[i]?.s||0)}}});return{t,s,done,tot}}
+const locked=n=>S.drempel&&n>1&&(()=>{const x=lvScore(n-1);return x.s<x.t*2/3})();
+function renderNav(route){$('#nav').innerHTML=[`<a href="#start" class="${route==='start'?'on':''}">Start</a>`,...L.map(l=>{const x=lvScore(l.n);return`<a href="#level-${l.n}" class="lv ${route==='level-'+l.n?'on':''} ${x.done===x.tot?'done':''} ${locked(l.n)?'lock':''}" aria-label="Level ${l.n}" title="${l.titel}">${l.n}</a>`}),...CFG.games.map(g=>`<a href="#${g.h}" class="${route===g.h?'on':''}">${g.lab}</a>`)].join('')}
+let cur={lv:1,i:0};
+const levelCards=()=>`<div class="levels">${L.map(l=>{const x=lvScore(l.n);return`<a class="lvcard" href="#level-${l.n}"><span class="num">${l.n}</span><b>${l.titel}</b><span class="small muted">${l.doel}</span>${locked(l.n)?'<div class="lock">Eerst level '+(l.n-1)+' afronden</div>':''}<div class="bar"><i style="width:${x.tot?100*x.done/x.tot:0}%"></i></div></a>`}).join('')}</div>`;
+const progTxt=()=>{const tot=L.reduce((a,l)=>a+lvScore(l.n).done,0),all=L.reduce((a,l)=>a+lvScore(l.n).tot,0);return`Je hebt ${tot} van de ${all} vragen gemaakt. Je voortgang blijft alleen op deze laptop bewaard.`};
+function vLevel(n){const lv=L[n-1];if(locked(n))return`<div class="card"><h2>Level ${n} is nog op slot</h2><p>Je docent heeft een drempel ingesteld: maak eerst minstens twee derde van de oefenvragen van level ${n-1} goed.</p><a class="btn o" href="#level-${n-1}">Naar level ${n-1}</a></div>`;
+ if(cur.lv!==n)cur={lv:n,i:0};const p=P[n]||{},N=lv.steps.length;
+ const dots=lv.steps.map((st,i)=>{const r=p[i];const c=st.t==='q'&&r?(r.s>=1?'g':r.s>0?'':'f'):'';return`<button data-go="${i}" class="${i===cur.i?'cur':''} ${c}" aria-label="Stap ${i+1}">${i+1}</button>`}).join('')+`<button data-go="${N}" class="${cur.i===N?'cur':''}" aria-label="Afronding">✓</button>`;
+ return`<div class="pop"><span class="tag">Level ${n}</span><h2>${lv.titel}</h2><p class="muted" style="margin:0"><b>Leerdoel:</b> ${lv.doel}</p><div class="steps">${dots}</div><div class="card">${cur.i<N?vStep(lv,cur.i):vDone(n)}</div>
+ <div class="nav2"><button class="btn ghost" id="prev" ${cur.i===0?'disabled':''}>Vorige</button>${cur.i<N?'<button class="btn o" id="next">Volgende</button>':(n<L.length?`<a class="btn o" href="#level-${n+1}">Naar level ${n+1}</a>`:`<a class="btn o" href="#${CFG.games[0].h}">Naar het spel</a>`)}</div></div>`}
+const lab={uitleg:'Uitleg',voorbeeld:'Voorbeeld',verken:'Verkennen',r:'Redeneervraag',o:'Oefenvraag'};
+function vStep(lv,i){const st=lv.steps[i];if(st.t==='uitleg'||st.t==='voorbeeld')return`<span class="tag">${lab[st.t]}</span><h3>${st.h}</h3>${st.b}`;
+ if(st.t==='verken')return`<span class="tag">Verkennen</span><h3>${st.h||'Probeer het uit'}</h3><p class="muted">${st.x||'Verander de instellingen en controleer je antwoorden op de redeneervragen.'}</p><div id="widget"></div>`;
+ const q=st.q;return`<span class="tag ${st.ex?'ex':''}">${lab[st.k]}${st.ex?' · extra':''}</span><div>${q.p}</div><div>${vQ(q)}</div><div id="fb"></div>`}
+function vQ(q){if(q.type==='mc')return`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-o="${j}">${o}</button>`).join('')}</div>`;
+ if(q.type==='num')return`<div class="row" style="margin-top:12px">${q.pre?`<b>${q.pre}</b>`:''}<input id="ans" type="text" inputmode="decimal" style="max-width:160px" aria-label="Antwoord">${q.post?`<span class="muted">${q.post}</span>`:''}<button class="btn" id="chk">Controleer</button></div>`;
+ if(q.type==='gap')return`<p style="line-height:2.6">${q.txt.replace(/\{(\d)\}/g,(m,d)=>`<b>(${+d+1})</b> <select data-g="${d}" aria-label="Keuze ${+d+1}"><option value="">kies…</option>${q.g[d].o.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select>`)}</p><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='sort')return`<div class="sorts">${q.items.map((it,j)=>`<div class="sortrow"><span>${it[0]}</span><select data-s="${j}" aria-label="Indeling ${j+1}"><option value="">kies…</option>${q.cats.map((c,k)=>`<option value="${k}">${c}</option>`).join('')}</select></div>`).join('')}</div><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='order')return`<div style="display:grid;gap:8px;margin:12px 0"><div class="row"><span class="formula" style="margin:0">${q.start}</span></div>${q.a.map((_,j)=>`<div class="row"><b>→</b><select data-r="${j}" aria-label="Plek ${j+1}"><option value="">kies…</option>${q.i.map((it,k)=>`<option value="${k}">${it}</option>`).join('')}</select></div>`).join('')}<div class="row"><b>→</b><span class="formula" style="margin:0">${q.end}</span></div></div><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='self')return`<textarea id="ans" placeholder="Schrijf hier je antwoord" aria-label="Jouw antwoord"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="show">Bekijk het nakijkmodel</button></div>`}
+function vDone(n){const x=lvScore(n),ok=x.s>=x.t*2/3;return`<span class="tag">Afronding</span><h3>Level ${n} klaar?</h3><p class="big">${nf(x.s,x.s%1?1:0)} van ${x.t}</p><p>oefenvragen goed.</p><div class="fb ${ok?'':'n'}">${ok?'Goed gedaan! Ga door naar het volgende level.':`Advies: maak eerst minstens ${Math.ceil(x.t*2/3)} van de ${x.t} oefenvragen goed. Kijk nog eens naar de uitleg en de voorbeelden.`}</div><p class="small muted" style="margin-top:14px">Je kunt elke vraag opnieuw maken door op het nummer te klikken.</p>`}
+function rec(n,i,s){(P[n]=P[n]||{})[i]={s};saveP();renderNav('level-'+n);const b=document.querySelector(`.steps [data-go="${i}"]`);if(b){b.classList.remove('g','f');if(s>=1)b.classList.add('g');else if(s<=0)b.classList.add('f')}}
+function fb(ok,html,cls){$('#fb').innerHTML=`<div class="fb ${cls||(ok?'':'f')} pop"><b>${ok?'Goed!':'Niet goed.'}</b> ${html||''}</div>`}
+function bindLevel(n){const lv=L[n-1];if(!lv||locked(n))return;document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{cur.i=+b.dataset.go;route()});
+ const pv=$('#prev');if(pv)pv.onclick=()=>{cur.i--;route()};const nx=$('#next');if(nx)nx.onclick=()=>{cur.i++;route();window.scrollTo({top:0})};
+ if(cur.i>=lv.steps.length)return;const st=lv.steps[cur.i];if(st.t==='verken'){W[st.w]($('#widget'));return}if(st.t!=='q')return;const q=st.q,i=cur.i;
+ if(q.type==='mc')document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.o===q.a;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.o===q.a)x.classList.add('g')});if(!ok)b.classList.add('f');fb(ok,q.fb);rec(n,i,ok?1:0)});
+ if(q.type==='num'){const go=()=>{const v=parseNum($('#ans').value);if(isNaN(v)){$('#fb').innerHTML='<div class="fb n">Vul een getal in.</div>';return}const ok=Math.abs(v-q.a)<=(q.tol??.005);$('#chk').disabled=true;$('#ans').disabled=true;fb(ok,(ok?'':`Het juiste antwoord is <b>${q.pre||''}${nf(q.a,Number.isInteger(q.a)?0:String(q.a).split('.')[1].length)}</b>${q.post?' '+q.post:''}.`)+q.fb);rec(n,i,ok?1:0)};$('#chk').onclick=go;$('#ans').onkeydown=e=>{if(e.key==='Enter')go()}}
+ if(q.type==='gap')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-g]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Kies bij elk vakje een woord.</div>';return}let g=0;sel.forEach(s=>{const ok=+s.value===q.g[+s.dataset.g].a;if(ok)g++;s.style.borderColor=ok?'var(--ok)':'var(--bad)';s.disabled=true});const ok=g===sel.length;$('#chk').disabled=true;fb(ok,q.fb);rec(n,i,ok?1:0)};
+ if(q.type==='sort')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-s]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Deel elk onderdeel in.</div>';return}let g=0;sel.forEach(s=>{const ok=+s.value===q.items[+s.dataset.s][1];if(ok)g++;s.style.borderColor=ok?'var(--ok)':'var(--bad)';s.disabled=true});const ok=g===sel.length,sc=ok?1:g>=sel.length-1&&sel.length>3?.5:0;$('#chk').disabled=true;fb(ok,(ok?'':`${g} van de ${sel.length} goed. `)+q.fb,ok?'':sc?'n':'f');rec(n,i,sc)};
+ if(q.type==='order')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-r]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Kies voor elke plek een schakel.</div>';return}const ok=sel.every((s,j)=>+s.value===q.a[j]);sel.forEach((s,j)=>{s.disabled=true;s.style.borderColor=+s.value===q.a[j]?'var(--ok)':'var(--bad)'});$('#chk').disabled=true;fb(ok,q.fb);rec(n,i,ok?1:0)};
+ if(q.type==='self')$('#show').onclick=()=>{$('#show').disabled=true;$('#fb').innerHTML=`<div class="fb n pop"><b>Nakijkmodel</b><div>${q.m}</div><p style="margin:10px 0 6px"><b>Vergelijk met jouw antwoord. Hoeveel punten zou je jezelf geven?</b></p><div class="row"><button class="btn" data-sc="1">Alles goed</button><button class="btn ghost" data-sc=".5">Deels goed</button><button class="btn ghost" data-sc="0">Niet goed</button></div></div>`;
+  document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{rec(n,i,+b.dataset.sc);document.querySelectorAll('[data-sc]').forEach(x=>x.disabled=true);b.classList.remove('ghost');b.classList.add('o')})}}
+/* gebeurtenisvraag (spel) */
+function evQ(q){return`<p><b>${q.p}</b></p>${q.type==='num'?`<div class="row"><input id="eans" type="text" inputmode="decimal" style="max-width:150px" aria-label="Antwoord"><span>${q.post||''}</span><button class="btn o" id="echk">Controleer</button></div>`:`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-e="${j}">${o}</button>`).join('')}</div>`}`}
+function bindEvQ(q,done){document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>done(+b.dataset.e===q.a));if($('#echk'))$('#echk').onclick=()=>{const v=parseNum($('#eans').value);if(isNaN(v))return;done(Math.abs(v-q.a)<=(q.tol||.005))}}
+async function copyTxt(t){try{await navigator.clipboard.writeText(t);$('#cmsg').textContent='Gekopieerd!'}catch(e){$('#cmsg').textContent='Kopiëren lukt hier niet; maak een screenshot.'}}
+/* ---------- router ---------- */
+function route(){const h=(location.hash||'#start').slice(1),app=$('#app');let r=h;const m=h.match(/^level-(\d)$/);
+ if(m&&+m[1]>=1&&+m[1]<=L.length){const n=+m[1];app.innerHTML=vLevel(n);bindLevel(n)}
+ else if(CFG.games.some(g=>g.h===h)){const o=CFG.game(h);app.innerHTML=o.html;o.bind&&o.bind()}
+ else{r='start';app.innerHTML=CFG.vStart();CFG.bindStart()}renderNav(r)}
+window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0})});
+
+route();
+}
+</script>
+</body>
+</html>

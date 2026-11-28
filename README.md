@@ -30,3 +30,5 @@ node versleutel.mjs NieuwWachtwoord
 Het script versleutelt elk bestand in `docent-bron/` naar dezelfde plek in de repo (AES-GCM, sleutel via PBKDF2). Daarna committen en pushen. De pagina's ontsleutelen in de browser; dat werkt alleen via de online link (https).
 
 Gemaakt door L.H. Beun.
+- `economie/een-leven-lang.html`: Een Leven Lang (verzekeren, beleggen, belasting; havo/vwo bovenbouw); handleiding versleuteld
+- `geschiedenis/het-kantelpunt.html`: Het Kantelpunt (staatsvormen, totalitaire staten, propaganda; havo/vwo); handleiding versleuteld
