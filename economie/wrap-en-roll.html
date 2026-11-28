@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrap &amp; Roll – economie</title>
+<style>
+/* VOICE: vrolijk maar zorgvuldig, een rekentool die eruitziet als een foodtruck-menubord
+   IDEA: het krijtbord/menubord van een foodtruck, met een gestreepte luifel als kop
+   PICTURE: de foodtruck van Wrap & Roll, groot op de startpagina; per level een eigen bord
+   COLOUR and TYPE: mosterdgeel dominant, tomaatrood accent, antraciet; systeemlettertypes (offline)
+   LAYOUT: luifelband bovenaan, één kaart per stap, rekenregels als bonnetjes */
+:root{color-scheme:light dark;--fh:ui-rounded,"SF Pro Rounded","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--fb:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+--bg:light-dark(#fffaf0,#15171d);--card:light-dark(#ffffff,#1f222b);--ink:light-dark(#1d1f27,#f3f1ea);
+--soft:light-dark(#5d6070,#b4b3ad);--line:light-dark(#ebe3d2,#343844);--mus:#f2b705;--mus2:light-dark(#fff1c2,#3a3220);
+--tom:#e04a3b;--tom2:light-dark(#fde4e1,#3b2220);--ok:light-dark(#1f8a5b,#4fcf93);--ok2:light-dark(#dff4ea,#1c3329);
+--road:light-dark(#2b2e38,#0c0d11)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+a{color:inherit}
+.awning{height:22px;background:repeating-linear-gradient(90deg,var(--tom) 0 36px,#fff 36px 72px);border-bottom:3px solid var(--road);
+ -webkit-mask:radial-gradient(18px 12px at 18px 10px,#000 98%,transparent) 0 0/36px 22px repeat-x, linear-gradient(#000,#000) 0 0/100% 10px no-repeat;
+ mask:radial-gradient(18px 12px at 18px 10px,#000 98%,transparent) 0 0/36px 22px repeat-x, linear-gradient(#000,#000) 0 0/100% 10px no-repeat}
+header{background:var(--mus);color:#1d1f27;padding:10px max(4vw,14px)}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1240px;margin:auto}
+.logo{font-family:var(--fh);font-weight:700;font-size:24px;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{text-decoration:none;font-weight:800;font-size:15px;padding:9px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+nav a:hover{background:#ffffff66}nav a.on{background:#1d1f27;color:var(--mus)}
+nav .lv{width:40px;justify-content:center;padding:0;background:#ffffff55}
+nav .lv.done{background:#1d1f27;color:#fff}nav .lv.lock{opacity:.45}
+main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(4vw,14px) 80px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,34px)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.btn{font:800 16px var(--fb);border:0;border-radius:14px;padding:12px 20px;min-height:46px;cursor:pointer;background:var(--road);color:#fff}
+.btn.y{background:var(--mus);color:#1d1f27}.btn.r{background:var(--tom)}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.opt:focus-visible{outline:3px solid var(--tom);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--soft)}.small{font-size:14px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:20px}
+.lvcard{display:block;text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.lvcard:hover{border-color:var(--mus)}.lvcard b{font-family:var(--fh);font-size:19px;display:block}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--mus);color:#1d1f27;font:700 17px var(--fh);margin-bottom:6px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--ok)}
+.steps{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0 18px}
+.steps button{width:30px;height:30px;border-radius:9px;border:2px solid var(--line);background:var(--card);color:var(--soft);font:800 12px var(--fb);cursor:pointer;padding:0}
+.steps button.cur{border-color:var(--ink);color:var(--ink)}.steps button.g{background:var(--ok2);border-color:var(--ok);color:var(--ok)}
+.steps button.f{background:var(--tom2);border-color:var(--tom);color:var(--tom)}
+.tag{display:inline-block;font-weight:800;font-size:13px;padding:3px 11px;border-radius:999px;background:var(--mus2);margin-bottom:10px}
+.tag.ex{background:var(--tom2)}
+.calc{background:var(--bg);border:2px dashed var(--line);border-radius:14px;padding:12px 16px;margin:12px 0;font-variant-numeric:tabular-nums}
+.calc div{padding:4px 0}
+.formula{font-weight:800;background:var(--mus2);border-radius:12px;padding:10px 14px;margin:10px 0;display:inline-block}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.92em;line-height:1.25}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px 1px}.frac>span:last-child{padding:1px 4px 0}
+.bron{border-collapse:collapse;margin:10px 0;min-width:260px}.bron caption{text-align:left;font-weight:800;padding-bottom:6px}
+.bron td,.bron th{border:1px solid var(--line);padding:6px 12px;text-align:left}.bron td.r,.bron th.r{text-align:right;white-space:nowrap}
+.bron tr.sum td{font-weight:800;border-top:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+.opts{display:grid;gap:8px;margin:14px 0}
+.opt{text-align:left;font:600 16px var(--fb);padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:46px}
+.opt:hover:not(:disabled){border-color:var(--mus)}.opt.g{border-color:var(--ok);background:var(--ok2)}.opt.f{border-color:var(--tom);background:var(--tom2)}
+.opt:disabled{cursor:default}
+input[type=text],input[type=number],select,textarea{font:600 16px var(--fb);padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+textarea{width:100%;min-height:90px;resize:vertical}
+.fb{margin-top:14px;padding:12px 16px;border-radius:14px;border-left:6px solid var(--ok);background:var(--ok2)}
+.fb.f{border-color:var(--tom);background:var(--tom2)}.fb.n{border-color:var(--mus);background:var(--mus2)}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.sl{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 90px;gap:12px;align-items:center;margin:8px 0}
+.sl output{font-weight:800;text-align:right;white-space:nowrap}
+@media(max-width:560px){.sl{grid-template-columns:minmax(0,1fr) 80px}.sl input{grid-column:1/-1;grid-row:2}}
+input[type=range]{width:100%;accent-color:var(--tom);height:30px}
+.stack3{display:flex;height:46px;border-radius:12px;overflow:hidden;margin:12px 0;font-weight:800;font-size:13px}
+.stack3 div{display:grid;place-items:center;white-space:nowrap;overflow:hidden;color:#1d1f27}
+.trap .tr{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 100px;gap:10px;align-items:center;margin:6px 0}
+.trap .tr i{display:block;height:24px;border-radius:7px}.trap .tr span{text-align:right;font-weight:800;white-space:nowrap}
+@media(max-width:560px){.trap .tr{grid-template-columns:minmax(0,1fr) 90px}.trap .tr i{grid-column:1/-1;grid-row:2}}
+.big{font:700 clamp(30px,4vw,44px) var(--fh);white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 18px}
+.kpi{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px}.kpi small{display:block;color:var(--soft);font-weight:700}
+.kpi b{font:700 24px var(--fh);white-space:nowrap}
+.event{background:var(--road);color:#fff;border-radius:22px;padding:clamp(18px,3vw,30px);position:relative;overflow:hidden}
+.event .tag{background:var(--mus);color:#1d1f27}
+.event .opt{background:#ffffff12;color:#fff;border-color:#ffffff30}.event .opt.g{background:#1f8a5b55;border-color:#4fcf93}.event .opt.f{background:#e04a3b55;border-color:#ff8a7d}
+.event .fb{color:var(--ink)}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.choice{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.choice label{font-weight:800;display:block;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{font:700 15px var(--fb);padding:9px 14px;border-radius:11px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:42px}
+.seg button.on{background:var(--road);color:#fff;border-color:var(--road)}
+.stars{color:var(--mus);letter-spacing:2px;white-space:nowrap}
+.doc h2{margin-top:1.4em}.doc h3{margin-top:1.1em}.doc p,.doc li{max-width:75ch}.doc table{border-collapse:collapse;margin:8px 0}.doc td,.doc th{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}.toc a{flex:none;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--mus2);text-decoration:none}
+.code{font:700 26px var(--fh);letter-spacing:1px;background:var(--mus2);padding:6px 16px;border-radius:12px;display:inline-block}
+.truck{width:100%;height:auto;display:block}
+.lock{font-size:13px;font-weight:800;color:var(--tom)}
+.hint{background:var(--mus2);border-radius:14px;padding:10px 14px;margin:8px 0;font-weight:700}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease}@keyframes pop{from{transform:translateY(8px);opacity:0}}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="awning" aria-hidden="true"></div>
+<header><div class="top"><a class="logo" href="#start">Wrap &amp; Roll</a><nav id="nav"></nav></div></header>
+<main id="app"></main>
+<script>
+{
+/* ---------- hulpfuncties ---------- */
+const $=s=>document.querySelector(s);
+const nf=(n,d)=>new Intl.NumberFormat('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
+const r2=n=>Math.round(n*100)/100;
+const eur=n=>{const c=r2(n);const d=(Math.abs(c)>=100&&Number.isInteger(c))?0:2;return (c<0?'−':'')+'€'+nf(Math.abs(c),d)};
+const eur2=n=>{const c=r2(n);return (c<0?'−':'')+'€'+nf(Math.abs(c),2)};
+const pct=(n,d=1)=>nf(n,Number.isInteger(r2(n))?0:d)+'%';
+const F=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parseNum(s){s=String(s).replace(/[€%\s]/g,'').replace('−','-');if(!s)return NaN;
+ if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return Number(s)}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const MC3=['stijgt','daalt','blijft gelijk'];
+const MC3m=['stijgen','dalen','blijven gelijk'];
+
+/* ---------- instellingen (klascode) ---------- */
+let S=Object.assign({code:'',weeks:8,bio:true,drempel:false,vrij:false},store.get('wr-set',{}));
+function parseCode(c){const m=String(c).trim().toUpperCase().match(/^([A-Z0-9]{1,10})-([678])(B?)(D?)(V?)$/);
+ if(!m)return null;return{code:m[0],weeks:+m[2],bio:!!m[3],drempel:!!m[4],vrij:!!m[5]}}
+let P=store.get('wr-prog',{});/* P[level][stap]={s:score} */
+function saveP(){store.set('wr-prog',P)}
+
+/* ---------- inhoud levels ---------- */
+const tbl=(cap,rows)=>`<div class="scroll"><table class="bron"><caption>${cap}</caption>${rows.map(r=>`<tr${r[2]?' class="sum"':''}><td>${r[0]}</td><td class="r">${r[1]}</td></tr>`).join('')}</table></div>`;
+const kostenTabel=tbl('Bron: kostenoverzicht Wrap &amp; Roll',[['Huur standplaatsen','€350 per week'],['Verzekering','€50 per week'],['Afschrijving truck','€100 per week'],['Loon hulpkracht','€400 per week'],['Verpakking en servet','€0,30 per wrap'],['Gas voor de bakplaat','€0,20 per wrap']]);
+
+const L=[
+{n:1,titel:'Afzet, omzet en marktaandeel',doel:'Je kunt de omzet en het marktaandeel van een bedrijf berekenen.',steps:[
+ {t:'uitleg',h:'Afzet',b:`<p><b>Afzet</b> is het aantal producten dat een bedrijf verkoopt. Je telt de afzet in stuks.</p><p>Wrap &amp; Roll verkoopt wraps. De afzet van Wrap &amp; Roll tel je dus in wraps.</p>`},
+ {t:'uitleg',h:'Omzet',b:`<p><b>Omzet</b> is het bedrag dat een bedrijf ontvangt voor de verkochte producten, zonder btw.</p><div class="formula">omzet = afzet × verkoopprijs (exclusief btw)</div><p>Waarom zonder btw? Dat leer je in level 2.</p>`},
+ {t:'uitleg',h:'Marktaandeel',b:`<p>Het <b>marktaandeel</b> is het deel van de totale afzet in een markt dat één bedrijf verkoopt, in procenten.</p><div class="formula">marktaandeel = ${F('afzet van het bedrijf','afzet van alle bedrijven in de markt')} × 100%</div>`},
+ {t:'voorbeeld',h:'Voorbeeld: zaterdag op het festival',b:`${tbl('Bron: festival zaterdag',[['Verkochte wraps Wrap &amp; Roll','180 wraps'],['Verkoopprijs per wrap (excl. btw)','€6,50'],['Verkochte wraps alle foodtrucks samen','1200 wraps']])}
+ <div class="calc"><div>omzet = 180 wraps × €6,50 per wrap = €1170</div><div>marktaandeel = ${F('180 wraps','1200 wraps')} × 100% = 15%</div></div>`},
+ {t:'q',k:'r',q:{type:'mc',p:'De afzet stijgt en de prijs blijft gelijk. Wat gebeurt er met de omzet?',o:MC3,a:0,fb:'Omzet = afzet × prijs. Als de afzet groter wordt en de prijs gelijk blijft, wordt de omzet groter.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'Wrap &amp; Roll verhoogt de prijs en de afzet blijft gelijk. Wat gebeurt er met de omzet?',o:MC3,a:0,fb:'Elke wrap levert meer op, en er worden evenveel wraps verkocht. De omzet stijgt.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'Er komen foodtrucks bij en de totale afzet op het festival stijgt. Wrap &amp; Roll verkoopt nog steeds evenveel wraps. Wat gebeurt er met het marktaandeel van Wrap &amp; Roll?',o:MC3,a:1,fb:`De noemer van ${F('afzet van het bedrijf','afzet van alle bedrijven')} wordt groter, de teller blijft gelijk. Het marktaandeel daalt.`}},
+ {t:'q',k:'r',q:{type:'mc',p:'De afzet daalt en de prijs blijft gelijk. Wat gebeurt er met de omzet?',o:MC3,a:1,fb:'Er worden minder wraps verkocht voor dezelfde prijs. De omzet daalt.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'Er vertrekken foodtrucks en de totale afzet op het festival daalt. Wrap &amp; Roll verkoopt nog steeds evenveel wraps. Wat gebeurt er met het marktaandeel van Wrap &amp; Roll?',o:MC3,a:0,fb:'De noemer wordt kleiner, de teller blijft gelijk. Het marktaandeel stijgt.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'Wrap &amp; Roll verlaagt de prijs en de afzet blijft gelijk. Wat gebeurt er met de omzet?',o:MC3,a:1,fb:'Elke wrap levert minder op. De omzet daalt.'}},
+ {t:'q',k:'r',ex:1,q:{type:'mc',p:'Uitdaging: Wrap &amp; Roll verhoogt de prijs en verkoopt daardoor minder wraps. Wat gebeurt er met de omzet?',o:['de omzet stijgt altijd','de omzet daalt altijd','de omzet blijft altijd gelijk','dat hangt ervan af hoeveel minder wraps er verkocht worden'],a:3,fb:'De prijs gaat omhoog, de afzet omlaag. Welke van de twee het sterkst verandert, bepaalt wat er met de omzet gebeurt. Bijvoorbeeld: 200 × €6 = €1200. Bij €7: 180 wraps geeft €1260 (stijgt), 150 wraps geeft €1050 (daalt).'}},
+ {t:'verken',w:'l1'},
+ {t:'q',k:'o',q:{type:'num',p:'Wrap &amp; Roll verkoopt op zondag 240 wraps voor €6,00 per wrap (exclusief btw).<br><b>Bereken</b> de omzet van zondag. Schrijf ook je berekening op.',a:1440,pre:'€',fb:`<div class="calc"><div>omzet = 240 wraps × €6,00 per wrap = €1440</div></div>`}},
+ {t:'q',k:'o',q:{type:'mc',p:'Wat wordt bedoeld met de <b>afzet</b> van Wrap &amp; Roll?',o:['het bedrag dat Wrap &amp; Roll ontvangt voor de verkochte wraps','het aantal wraps dat Wrap &amp; Roll verkoopt','het bedrag dat Wrap &amp; Roll overhoudt na het betalen van alle kosten','het aantal wraps dat alle foodtrucks samen verkopen'],a:1,fb:'Afzet is een aantal (wraps), geen bedrag. Het bedrag is de omzet; wat overblijft na de kosten is winst.'}},
+ {t:'q',k:'o',q:{type:'gap',p:'Maak van onderstaande zinnen een economisch juiste tekst door de juiste woorden te kiezen.',txt:'Als Wrap &amp; Roll de prijs verlaagt en de afzet blijft gelijk, dan {0} de omzet. Het marktaandeel van Wrap &amp; Roll {1}.',g:[{o:['stijgt','daalt'],a:1},{o:['stijgt','daalt','blijft gelijk'],a:2}],fb:'De omzet daalt, want elke wrap levert minder op. Het marktaandeel hangt af van de afzet, niet van de prijs: dat blijft gelijk.'}},
+ {t:'q',k:'o',q:{type:'self',p:'Wrap &amp; Roll verkoopt op een braderie 150 wraps. Alle foodtrucks samen verkopen daar 1250 wraps.<br><b>Toon met een berekening aan</b> dat het marktaandeel van Wrap &amp; Roll 12% is.',m:`<div class="calc"><div>marktaandeel = ${F('150 wraps','1250 wraps')} × 100% = 12%</div></div>`}},
+ {t:'q',k:'o',ex:1,q:{type:'num',p:'Extra. De eigenaar verlaagt de prijs van €6,50 naar €5,50 per wrap. De afzet stijgt daardoor van 200 naar 230 wraps per dag.<br><b>Bereken</b> de omzet per dag na de prijsverlaging.',a:1265,pre:'€',fb:`<div class="calc"><div>omzet = 230 wraps × €5,50 per wrap = €1265</div></div>`}},
+ {t:'q',k:'o',ex:1,q:{type:'mc',p:'Extra (vervolg). De eigenaar verlaagde de prijs van €6,50 naar €5,50 per wrap. De afzet steeg daardoor van 200 naar 230 wraps per dag. Na de prijsverlaging is de omzet €1265 per dag.<br>Stijgt of daalt de omzet per dag door de prijsverlaging?',o:['stijgt','daalt','blijft gelijk'],a:1,fb:`<div class="calc"><div>omzet vóór = 200 wraps × €6,50 per wrap = €1300</div><div>omzet na = €1265</div></div>De omzet daalt, ook al worden er meer wraps verkocht.`}}
+]},
+{n:2,titel:'Btw: exclusief en inclusief',doel:'Je kunt een prijs exclusief btw omrekenen naar een prijs inclusief btw, en andersom.',steps:[
+ {t:'uitleg',h:'Wat is btw?',b:`<p><b>Btw</b> (belasting over de toegevoegde waarde) is een belasting die de klant betaalt bij een aankoop. Op het menubord staat de prijs <b>inclusief btw</b>.</p><p>De ondernemer moet de btw <b>afdragen aan de Belastingdienst</b>. Die btw is dus niet van hem. Daarom wordt de omzet berekend met de prijs <b>exclusief btw</b>.</p>`},
+ {t:'uitleg',h:'Twee tarieven',b:`<p>Er zijn twee btw-tarieven:</p><ul><li><b>9%</b> (laag tarief), onder andere voor eten en frisdrank</li><li><b>21%</b> (hoog tarief), voor de meeste andere producten</li></ul><p>Een wrap valt onder het tarief van 9%.</p>`},
+ {t:'uitleg',h:'Zo reken je',b:`<p>De prijs exclusief btw is 100%. Bij 9% btw is de prijs inclusief btw dus 109%.</p><div class="calc"><div>van exclusief naar inclusief: prijs × ${F(109,100)}</div><div>van inclusief naar exclusief: prijs × ${F(100,109)}</div><div>btw-bedrag = prijs inclusief btw − prijs exclusief btw</div></div><p>Bedragen rond je af op centen.</p>`},
+ {t:'voorbeeld',h:'Voorbeelden',b:`${tbl('Bron: menubord Wrap &amp; Roll (prijzen inclusief 9% btw)',[['Wrap','€7,63'],['Combimenu (wrap + drankje)','€10,90']])}
+ <p><b>1.</b> Een wrap kost €7,00 exclusief btw.</p><div class="calc"><div>prijs inclusief btw = €7,00 × ${F(109,100)} = €7,63</div><div>btw-bedrag = €7,63 − €7,00 = €0,63</div></div>
+ <p><b>2.</b> Het combimenu kost €10,90 inclusief btw.</p><div class="calc"><div>prijs exclusief btw = €10,90 × ${F(100,109)} = €10,00</div></div>`},
+ {t:'q',k:'r',q:{type:'mc',p:'De overheid verhoogt het btw-tarief op eten. De prijs exclusief btw blijft gelijk. Wat gebeurt er met de prijs die de klant betaalt?',o:MC3,a:0,fb:'Er komt meer btw bovenop dezelfde prijs exclusief btw. De klant betaalt meer.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'De overheid verhoogt het btw-tarief op eten. De eigenaar houdt de prijzen op het menubord (inclusief btw) gelijk. Wat gebeurt er met de prijs exclusief btw?',o:MC3,a:1,fb:'Van hetzelfde bedrag op het menubord gaat nu een groter deel naar de Belastingdienst. Er blijft minder over: de prijs exclusief btw daalt.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'Dezelfde situatie: het btw-tarief stijgt en de menubordprijzen blijven gelijk. De afzet blijft ook gelijk. Wat gebeurt er met de omzet?',o:MC3,a:1,fb:'Omzet = afzet × prijs exclusief btw. De prijs exclusief btw daalt, dus de omzet daalt.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'De overheid verlaagt het btw-tarief op eten. De prijs exclusief btw blijft gelijk. Wat gebeurt er met de prijs die de klant betaalt?',o:MC3,a:1,fb:'Er komt minder btw bovenop dezelfde prijs. De klant betaalt minder.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'De overheid verlaagt het btw-tarief op eten. De eigenaar houdt de prijzen op het menubord gelijk. Wat gebeurt er met de prijs exclusief btw?',o:MC3,a:0,fb:'Er gaat een kleiner deel naar de Belastingdienst. De prijs exclusief btw stijgt.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'Een leerling rekent van inclusief naar exclusief btw door 9% van €10,90 af te halen. Komt hij dan uit op de juiste prijs exclusief btw van €10,00?',o:['ja','nee'],a:1,fb:`<div class="calc"><div>€10,90 − 9% van €10,90 = €10,90 × ${F(91,100)} = €9,92</div></div>De 9% btw is berekend over de prijs <i>exclusief</i> btw (€10,00), niet over €10,90. Daarom reken je met × ${F(100,109)}.`}},
+ {t:'verken',w:'l2'},
+ {t:'q',k:'o',q:{type:'num',p:'Een flesje water kost €2,00 exclusief btw (9%).<br><b>Bereken</b> de prijs inclusief btw. Schrijf ook je berekening op.',a:2.18,pre:'€',fb:`<div class="calc"><div>prijs inclusief btw = €2,00 × ${F(109,100)} = €2,18</div></div>`}},
+ {t:'q',k:'o',q:{type:'num',p:'Een luxe wrap kost op het menubord €9,81 inclusief btw (9%).<br><b>Bereken</b> de prijs exclusief btw.',a:9,pre:'€',fb:`<div class="calc"><div>prijs exclusief btw = €9,81 × ${F(100,109)} = €9,00</div></div>`}},
+ {t:'q',k:'o',q:{type:'mc',p:'Waarom wordt de omzet berekend met de prijs <b>exclusief</b> btw?',o:['omdat de btw winst is voor de ondernemer','omdat de klant geen btw betaalt','omdat de ondernemer de btw moet afdragen aan de Belastingdienst','omdat de btw alleen geldt voor de inkoop'],a:2,fb:'De btw ontvangt de ondernemer wel, maar hij moet die doorgeven aan de Belastingdienst. Het is dus geen opbrengst van het bedrijf.'}},
+ {t:'q',k:'o',q:{type:'self',p:'Wrap &amp; Roll verkoopt 120 wraps van €7,00 exclusief btw (9%).<br><b>Toon met een berekening aan</b> dat Wrap &amp; Roll over deze wraps €75,60 btw moet afdragen.',m:`<div class="calc"><div>omzet = 120 wraps × €7,00 per wrap = €840</div><div>btw = €840 × ${F(9,100)} = €75,60</div></div>`}},
+ {t:'q',k:'o',ex:1,q:{type:'num',p:'Extra. Aan het eind van de zaterdag zit er €2616 in de kassa, inclusief 9% btw. Er zijn 300 wraps verkocht en verder niets.<br><b>Bereken</b> de omzet van zaterdag.',a:2400,pre:'€',fb:`<div class="calc"><div>omzet = €2616 × ${F(100,109)} = €2400</div></div>`}},
+ {t:'q',k:'o',ex:1,q:{type:'num',p:'Extra (vervolg). Aan het eind van de zaterdag zit er €2616 in de kassa, inclusief 9% btw. Er zijn 300 wraps verkocht en verder niets. De omzet is €2400.<br><b>Bereken</b> de verkoopprijs per wrap exclusief btw.',a:8,pre:'€',fb:`<div class="calc"><div>verkoopprijs = ${F('€2400','300 wraps')} = €8,00 per wrap</div></div>`}}
+]},
+{n:3,titel:'Brutowinst, opslag en marge',doel:'Je kunt de brutowinst, de brutowinstopslag en de brutowinstmarge berekenen.',steps:[
+ {t:'uitleg',h:'Inkoopprijs en brutowinst',b:`<p>De <b>inkoopprijs</b> is wat de ondernemer aan de leverancier betaalt. Ook die rekenen we exclusief btw.</p><div class="formula">brutowinst per product = verkoopprijs (excl. btw) − inkoopprijs (excl. btw)</div><p>Voor alle verkochte producten samen:</p><div class="formula">brutowinst = omzet − inkoopwaarde van de verkochte producten</div>`},
+ {t:'uitleg',h:'Brutowinstopslag en brutowinstmarge',b:`<p>De <b>brutowinstopslag</b> is het percentage van de inkoopprijs dat de ondernemer erbij optelt:</p><div class="calc"><div>brutowinst = inkoopprijs × ${F('opslagpercentage',100)}</div><div>verkoopprijs (excl. btw) = inkoopprijs + brutowinst</div></div><p>De <b>brutowinstmarge</b> is de brutowinst als percentage van de verkoopprijs:</p><div class="formula">brutowinstmarge = ${F('brutowinst','verkoopprijs (excl. btw)')} × 100%</div>`},
+ {t:'voorbeeld',h:'Voorbeeld: de wrap van Wrap &amp; Roll',b:`${tbl('Bron: inkooplijst Wrap &amp; Roll (excl. btw)',[['Tortilla','€0,40'],['Vulling (kip, groente)','€2,10'],['Saus','€0,30'],['Inkoopprijs per wrap','€2,80',1]])}
+ <p>De eigenaar rekent een brutowinstopslag van 150%.</p><div class="calc"><div>brutowinst per wrap = €2,80 × ${F(150,100)} = €4,20</div><div>verkoopprijs (excl. btw) = €2,80 + €4,20 = €7,00</div><div>brutowinstmarge = ${F('€4,20','€7,00')} × 100% = 60%</div></div>
+ <p>Bij 200 verkochte wraps:</p><div class="calc"><div>omzet = 200 wraps × €7,00 per wrap = €1400</div><div>inkoopwaarde = 200 wraps × €2,80 per wrap = €560</div><div>brutowinst = €1400 − €560 = €840</div></div>`},
+ {t:'q',k:'r',q:{type:'mc',p:'De leverancier verhoogt de inkoopprijs. De verkoopprijs blijft gelijk. Wat gebeurt er met de brutowinst per wrap?',o:MC3,a:1,fb:'Brutowinst = verkoopprijs − inkoopprijs. Er gaat meer af van hetzelfde bedrag: de brutowinst daalt.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'De inkoopprijs stijgt. De eigenaar houdt hetzelfde opslagpercentage. Wat gebeurt er met de verkoopprijs?',o:MC3,a:0,fb:'Het percentage wordt genomen van een hogere inkoopprijs. Inkoopprijs én brutowinst worden groter, dus de verkoopprijs stijgt.'}},
+ {t:'q',k:'r',q:{type:'self',p:'Voor dezelfde wrap is de brutowinstopslag 150% en de brutowinstmarge 60%. <b>Leg uit</b> hoe het kan dat deze percentages verschillen.',m:'Het gaat om hetzelfde bedrag (€4,20), maar je deelt het door iets anders. De opslag is een percentage van de inkoopprijs (€2,80), de marge een percentage van de verkoopprijs (€7,00). De verkoopprijs is groter, dus de marge is een kleiner percentage.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'De leverancier verlaagt de inkoopprijs. De verkoopprijs blijft gelijk. Wat gebeurt er met de brutowinst per wrap?',o:MC3,a:0,fb:'Er gaat minder af van hetzelfde bedrag: de brutowinst stijgt.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'De inkoopprijs daalt. De eigenaar houdt hetzelfde opslagpercentage. Wat gebeurt er met de verkoopprijs?',o:MC3,a:1,fb:'Het percentage wordt genomen van een lagere inkoopprijs. De verkoopprijs daalt.'}},
+ {t:'q',k:'r',ex:1,q:{type:'mc',p:'Uitdaging: op zaterdag is de totale brutowinst €840. Kan de eigenaar dat hele bedrag zelf houden?',o:['ja, dat is zijn verdienste','nee, hij moet er nog andere kosten van betalen'],a:1,fb:'Van de brutowinst moet de eigenaar nog de kosten van het bedrijf betalen, zoals huur en loon. Daarover gaan level 4 en 5.'}},
+ {t:'verken',w:'l3'},
+ {t:'q',k:'o',q:{type:'num',p:'Een smoothie heeft een inkoopprijs van €1,20. De verkoopprijs exclusief btw is €3,50.<br><b>Bereken</b> de brutowinst per smoothie. Schrijf ook je berekening op.',a:2.3,pre:'€',fb:`<div class="calc"><div>brutowinst = €3,50 − €1,20 = €2,30</div></div>`}},
+ {t:'q',k:'o',q:{type:'num',p:'Een salade heeft een inkoopprijs van €3,00. De brutowinstopslag is 120%.<br><b>Bereken</b> de verkoopprijs exclusief btw.',a:6.6,pre:'€',fb:`<div class="calc"><div>brutowinst = €3,00 × ${F(120,100)} = €3,60</div><div>verkoopprijs = €3,00 + €3,60 = €6,60</div></div>`}},
+ {t:'q',k:'o',q:{type:'mc',p:'De brutowinstopslag is een percentage van …',o:['de inkoopprijs','de verkoopprijs exclusief btw','de verkoopprijs inclusief btw','de omzet'],a:0,fb:'De opslag wordt bovenop de inkoopprijs gezet, dus je neemt een percentage van de inkoopprijs.'}},
+ {t:'q',k:'o',q:{type:'self',p:'Een zak chips heeft een inkoopprijs van €0,75. De verkoopprijs exclusief btw is €2,50.<br><b>Toon met een berekening aan</b> dat de brutowinstmarge 70% is.',m:`<div class="calc"><div>brutowinst = €2,50 − €0,75 = €1,75</div><div>brutowinstmarge = ${F('€1,75','€2,50')} × 100% = 70%</div></div>`}},
+ {t:'q',k:'o',q:{type:'gap',p:'Maak van onderstaande zin een economisch juiste tekst door het juiste woord te kiezen.',txt:'Als de inkoopprijs stijgt en de brutowinstopslag in procenten gelijk blijft, dan {0} de brutowinst per wrap in euro\'s.',g:[{o:['stijgt','daalt','blijft gelijk'],a:0}],fb:'Hetzelfde percentage van een groter bedrag is een groter bedrag. De brutowinst in euro\'s stijgt.'}},
+ {t:'q',k:'o',ex:1,q:{type:'num',p:'Extra. Voor een festivaldag koopt de eigenaar 300 wraps in voor €2,80 per wrap. Hij verkoopt er 250 voor €7,00 per wrap (exclusief btw).<br><b>Bereken</b> de totale brutowinst van de verkopen.',a:1050,pre:'€',fb:`<div class="calc"><div>omzet = 250 wraps × €7,00 per wrap = €1750</div><div>inkoopwaarde van de verkopen = 250 wraps × €2,80 per wrap = €700</div><div>brutowinst = €1750 − €700 = €1050</div></div>Alleen de <i>verkochte</i> wraps tellen mee voor de brutowinst.`}}
+]},
+{n:4,titel:'Bedrijfskosten: vast en variabel',doel:'Je kunt vaste en variabele kosten onderscheiden en de kosten per product berekenen.',steps:[
+ {t:'uitleg',h:'Bedrijfskosten',b:`<p><b>Bedrijfskosten</b> zijn de kosten om het bedrijf te laten draaien, zoals huur, loon, verzekering en afschrijving.</p><p>De inkoop van de ingrediënten hoort hier niet bij: die zit al in de brutowinst.</p>${kostenTabel}`},
+ {t:'uitleg',h:'Vaste en variabele kosten',b:`<p><b>Vaste kosten</b> veranderen niet als de afzet verandert, zoals de huur.</p><p><b>Variabele kosten</b> veranderen mee met de afzet, zoals de verpakking: elke wrap heeft een bakje nodig.</p><div class="formula">kosten per wrap = ${F('totale bedrijfskosten','afzet')}</div>`},
+ {t:'uitleg',h:'Afschrijving',b:`<p>De truck gaat jaren mee. Daarom verdeelt de eigenaar de waardedaling over de jaren waarin hij de truck gebruikt. Dat heet <b>afschrijving</b>.</p><div class="formula">afschrijving per jaar = ${F('aanschafprijs − restwaarde','aantal jaren')}</div><p>De <b>restwaarde</b> is wat de truck aan het eind nog waard is.</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: afschrijving van de truck',b:`<p>De truck kostte €28 000. Hij gaat 5 jaar mee en is daarna nog €2000 waard.</p><div class="calc"><div>waardedaling = €28 000 − €2000 = €26 000</div><div>afschrijving per jaar = ${F('€26 000','5 jaar')} = €5200 per jaar</div><div>afschrijving per week = ${F('€5200','52 weken')} = €100 per week</div></div>`},
+ {t:'voorbeeld',h:'Voorbeeld: kosten per wrap',b:`${kostenTabel}<p><b>Bij 600 wraps per week</b></p><div class="calc"><div>vaste kosten = €350 + €50 + €100 + €400 = €900</div><div>variabele kosten = 600 wraps × €0,50 per wrap = €300</div><div>totale bedrijfskosten = €900 + €300 = €1200</div><div>kosten per wrap = ${F('€1200','600 wraps')} = €2,00 per wrap</div></div>
+ <p><b>Bij 900 wraps per week</b></p><div class="calc"><div>variabele kosten = 900 wraps × €0,50 per wrap = €450</div><div>totale bedrijfskosten = €900 + €450 = €1350</div><div>kosten per wrap = ${F('€1350','900 wraps')} = €1,50 per wrap</div></div>`},
+ {t:'q',k:'r',q:{type:'mc',p:'De afzet stijgt. Wat gebeurt er met de <b>totale</b> vaste kosten?',o:MC3m,a:2,fb:'Vaste kosten veranderen niet met de afzet. De huur is even hoog, of je nu 400 of 900 wraps verkoopt.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'De afzet stijgt. Wat gebeurt er met de <b>totale</b> variabele kosten?',o:MC3m,a:0,fb:'Elke extra wrap heeft een bakje en gas nodig. De totale variabele kosten stijgen.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'De afzet stijgt. Wat gebeurt er met de vaste kosten <b>per wrap</b>?',o:MC3m,a:1,fb:`Hetzelfde bedrag (€900) wordt verdeeld over meer wraps: ${F('€900','600 wraps')} = €1,50, maar ${F('€900','900 wraps')} = €1,00.`}},
+ {t:'q',k:'r',q:{type:'mc',p:'De afzet daalt. Wat gebeurt er met de <b>totale</b> variabele kosten?',o:MC3m,a:1,fb:'Minder wraps betekent minder bakjes en gas. De totale variabele kosten dalen.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'De afzet stijgt. Wat gebeurt er met de variabele kosten <b>per wrap</b>?',o:MC3m,a:2,fb:'Elke wrap kost €0,50 aan verpakking en gas, hoeveel wraps je ook verkoopt.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'De afzet daalt. Wat gebeurt er met de vaste kosten <b>per wrap</b>?',o:MC3m,a:0,fb:'Hetzelfde bedrag wordt verdeeld over minder wraps. De vaste kosten per wrap stijgen.'}},
+ {t:'q',k:'r',ex:1,q:{type:'self',p:'Uitdaging. <b>Leg uit</b> waarom de eigenaar de aanschafprijs van de truck niet in één keer als kosten in de eerste week meetelt.',m:'De truck wordt jarenlang gebruikt om wraps te verkopen. De kosten horen dus bij al die jaren. Als je alles in de eerste week meetelt, lijkt die week een enorm verlies en zijn alle andere weken te gunstig.'}},
+ {t:'verken',w:'l4'},
+ {t:'q',k:'o',q:{type:'sort',p:'Deel de kostenposten in als vaste of variabele kosten.',c:['vast','variabel'],i:[['Huur standplaats',0],['Verpakkingsbakjes',1],['Verzekering',0],['Afschrijving truck',0],['Gas voor de bakplaat',1],['Pinkosten per betaling',1],['Loon vaste hulpkracht',0],['Reclamebord',0]],fb:'Vast: huur, verzekering, afschrijving, loon van een vaste hulpkracht, reclamebord. Variabel: bakjes, gas en pinkosten, want die nemen toe met elke verkochte wrap.'}},
+ {t:'q',k:'o',q:{type:'num',p:'Een nieuwe koelkast kost €1800. Hij gaat 4 jaar mee. De restwaarde is €200.<br><b>Bereken</b> de afschrijvingskosten per jaar. Schrijf ook je berekening op.',a:400,pre:'€',post:'per jaar',fb:`<div class="calc"><div>afschrijving per jaar = ${F('€1800 − €200','4 jaar')} = ${F('€1600','4 jaar')} = €400 per jaar</div></div>`}},
+ {t:'q',k:'o',q:{type:'num',p:'In een rustige week verkoopt Wrap &amp; Roll 450 wraps. Gebruik de bron.<br>'+kostenTabel+'<b>Bereken</b> de kosten per wrap in deze week.',a:2.5,pre:'€',post:'per wrap',fb:`<div class="calc"><div>vaste kosten = €900</div><div>variabele kosten = 450 wraps × €0,50 per wrap = €225</div><div>totale bedrijfskosten = €900 + €225 = €1125</div><div>kosten per wrap = ${F('€1125','450 wraps')} = €2,50 per wrap</div></div>`}},
+ {t:'q',k:'o',q:{type:'self',p:'De vaste kosten van Wrap &amp; Roll zijn €900 per week.<br><b>Toon met een berekening aan</b> dat de vaste kosten per wrap €1,20 zijn bij een afzet van 750 wraps.',m:`<div class="calc"><div>vaste kosten per wrap = ${F('€900','750 wraps')} = €1,20 per wrap</div></div>`}},
+ {t:'q',k:'o',q:{type:'mc',p:'De eigenaar huurt voor een festivalweekend een extra standplaats voor €150. De afzet blijft gelijk. Wat is het gevolg voor de kosten per wrap?',o:['ze stijgen','ze dalen','ze blijven gelijk','dat hangt af van de verkoopprijs'],a:0,fb:'De vaste kosten worden €150 hoger en worden over hetzelfde aantal wraps verdeeld. De kosten per wrap stijgen. De verkoopprijs speelt hierbij geen rol.'}},
+ {t:'q',k:'o',ex:1,q:{type:'num',p:'Extra. De eigenaar overweegt een tweede hulpkracht voor €400 per week. Hij verwacht dan 900 wraps per week te verkopen in plaats van 600.'+kostenTabel+'<b>Bereken</b> de kosten per wrap met de tweede hulpkracht. Rond af op centen.',a:1.94,tol:.011,pre:'€',post:'per wrap',fb:`<div class="calc"><div>vaste kosten = €900 + €400 = €1300</div><div>variabele kosten = 900 wraps × €0,50 per wrap = €450</div><div>totale bedrijfskosten = €1300 + €450 = €1750</div><div>kosten per wrap = ${F('€1750','900 wraps')} = €1,94 per wrap</div></div>`}},
+ {t:'q',k:'o',ex:1,q:{type:'mc',p:'Extra (vervolg). Met één hulpkracht en 600 wraps per week zijn de kosten €2,00 per wrap. Met een tweede hulpkracht en 900 wraps per week zijn de kosten €1,94 per wrap.<br>Wat doen de kosten per wrap door de tweede hulpkracht?',o:MC3m,a:1,fb:'€1,94 is lager dan €2,00. De kosten per wrap dalen, maar maar een klein beetje: de extra afzet maakt de extra vaste kosten bijna helemaal goed.'}}
+]},
+{n:5,titel:'Nettowinst',doel:'Je kunt de nettowinst berekenen en uitleggen dat omzet en brutowinst nog geen nettowinst zijn.',steps:[
+ {t:'uitleg',h:'Van omzet naar nettowinst',b:`<div class="calc"><div>brutowinst = omzet − inkoopwaarde van de verkopen</div><div>nettowinst = brutowinst − alle bedrijfskosten</div></div><p>De <b>nettowinst</b> is wat de ondernemer echt overhoudt. Is de nettowinst negatief, dan maakt het bedrijf <b>verlies</b>.</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: een gewone week (600 wraps)',b:`<div class="scroll"><table class="bron"><caption>Bron: verwacht resultaat Wrap &amp; Roll</caption><tr><td>Omzet</td><td class="r">€4200</td></tr><tr><td>Inkoopwaarde van de verkopen</td><td class="r">€1680</td></tr><tr class="sum"><td>Brutowinst</td><td class="r">?</td></tr><tr><td>Bedrijfskosten (huur, verzekering, afschrijving, loon, verpakking, gas)</td><td class="r">€1200</td></tr><tr class="sum"><td>Nettowinst</td><td class="r">?</td></tr></table></div>
+ <div class="calc"><div>omzet = 600 wraps × €7,00 per wrap = €4200</div><div>inkoopwaarde = 600 wraps × €2,80 per wrap = €1680</div><div>brutowinst = €4200 − €1680 = €2520</div><div>bedrijfskosten = €900 + €300 = €1200</div><div>nettowinst = €2520 − €1200 = €1320</div></div>`},
+ {t:'q',k:'r',q:{type:'mc',p:'De huur van de standplaatsen stijgt en verder blijft alles gelijk. Wat gebeurt er met de <b>brutowinst</b>?',o:MC3,a:2,fb:'De brutowinst is omzet min inkoopwaarde. De huur zit daar niet in, dus de brutowinst blijft gelijk.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'De huur van de standplaatsen stijgt en verder blijft alles gelijk. Wat gebeurt er met de <b>nettowinst</b>?',o:MC3,a:1,fb:'De huur is een bedrijfskost. Er gaat meer af van dezelfde brutowinst: de nettowinst daalt.'}},
+ {t:'q',k:'r',q:{type:'self',p:'<b>Leg uit</b> waarom de brutowinst en de nettowinst van Wrap &amp; Roll niet even groot zijn.',m:'Van de brutowinst moeten nog de bedrijfskosten af, zoals huur, loon, verzekering en afschrijving. Daarom is de nettowinst kleiner dan de brutowinst.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'De huur van de standplaatsen daalt en verder blijft alles gelijk. Wat gebeurt er met de <b>nettowinst</b>?',o:MC3,a:0,fb:'Er gaan minder kosten af van dezelfde brutowinst. De nettowinst stijgt.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'De afzet stijgt en de verkoopprijs blijft gelijk. Wat gebeurt er met de nettowinst van Wrap &amp; Roll?',o:MC3,a:0,fb:'Elke extra wrap levert €4,20 brutowinst op en kost maar €0,50 aan variabele kosten. De vaste kosten blijven gelijk. De nettowinst stijgt dus.'}},
+ {t:'q',k:'r',ex:1,q:{type:'mc',p:'Uitdaging: kan de omzet stijgen terwijl de nettowinst daalt?',o:['ja','nee'],a:0,fb:'Ja. Bijvoorbeeld als de prijs omlaag gaat en de afzet flink stijgt: de omzet kan groter worden, maar per wrap blijft er minder brutowinst over. In de extra oefenvraag reken je dit door.'}},
+ {t:'verken',w:'l5'},
+ {t:'q',k:'o',q:{type:'mc',p:`${tbl('Bron: verwacht resultaat rustige week',[['Omzet','€3150'],['Inkoopwaarde','€1260'],['Huur','€350'],['Verzekering','€50'],['Afschrijving','€100'],['Loon','€400'],['Verpakking en gas','€225'],['Winst','€765',1]])}Is de winst in deze tabel de brutowinst of de nettowinst?`,o:['de brutowinst, omdat de bedrijfskosten niet zijn afgetrokken','de brutowinst, omdat de inkoopwaarde is afgetrokken','de nettowinst, omdat ook alle bedrijfskosten zijn afgetrokken','de nettowinst, omdat alleen de inkoopwaarde is afgetrokken'],a:2,fb:`<div class="calc"><div>brutowinst = €3150 − €1260 = €1890</div><div>bedrijfskosten = €350 + €50 + €100 + €400 + €225 = €1125</div><div>nettowinst = €1890 − €1125 = €765</div></div>`}},
+ {t:'q',k:'o',q:{type:'num',p:`In een drukke week verkoopt Wrap &amp; Roll 800 wraps voor €7,00 per wrap (exclusief btw). De inkoopprijs is €2,80 per wrap.${kostenTabel}<b>Bereken</b> de nettowinst van deze week. Schrijf ook je berekening op.`,a:2060,pre:'€',fb:`<div class="calc"><div>omzet = 800 wraps × €7,00 per wrap = €5600</div><div>inkoopwaarde = 800 wraps × €2,80 per wrap = €2240</div><div>brutowinst = €5600 − €2240 = €3360</div><div>variabele kosten = 800 wraps × €0,50 per wrap = €400</div><div>bedrijfskosten = €900 + €400 = €1300</div><div>nettowinst = €3360 − €1300 = €2060</div></div>`}},
+ {t:'q',k:'o',q:{type:'gap',p:'Maak van onderstaande zin een economisch juiste tekst door het juiste antwoord te kiezen.',txt:'Als de leverancier de inkoopprijs verhoogt en de verkoopprijs gelijk blijft, dan daalt {0}.',g:[{o:['alleen de brutowinst','alleen de nettowinst','zowel de brutowinst als de nettowinst'],a:2}],fb:'De brutowinst daalt, en omdat de nettowinst uit de brutowinst wordt berekend, daalt die ook.'}},
+ {t:'q',k:'o',q:{type:'self',p:'In een regenweek verkoopt Wrap &amp; Roll maar 200 wraps voor €7,00 per wrap. De inkoopprijs is €2,80 per wrap.'+kostenTabel+'<b>Toon met een berekening aan</b> dat Wrap &amp; Roll deze week €160 verlies maakt.',m:`<div class="calc"><div>omzet = 200 wraps × €7,00 per wrap = €1400</div><div>inkoopwaarde = 200 wraps × €2,80 per wrap = €560</div><div>brutowinst = €1400 − €560 = €840</div><div>bedrijfskosten = €900 + 200 wraps × €0,50 per wrap = €1000</div><div>nettowinst = €840 − €1000 = −€160, dus €160 verlies</div></div>`}},
+ {t:'q',k:'o',ex:1,q:{type:'num',p:'Extra. De eigenaar verlaagt de prijs van €7,00 naar €6,00 per wrap. Hij verwacht dan 750 wraps per week te verkopen in plaats van 600.<br><b>Bereken</b> de omzet per week na de prijsverlaging.',a:4500,pre:'€',fb:`<div class="calc"><div>omzet = 750 wraps × €6,00 per wrap = €4500</div></div>Vóór de prijsverlaging was de omzet €4200.`}},
+ {t:'q',k:'o',ex:1,q:{type:'num',p:'Extra (vervolg). Na de prijsverlaging verkoopt Wrap &amp; Roll 750 wraps per week voor €6,00 per wrap. De omzet is dan €4500. De inkoopprijs is €2,80 per wrap.'+kostenTabel+'<b>Bereken</b> de nettowinst per week na de prijsverlaging.',a:1125,pre:'€',fb:`<div class="calc"><div>inkoopwaarde = 750 wraps × €2,80 per wrap = €2100</div><div>brutowinst = €4500 − €2100 = €2400</div><div>bedrijfskosten = €900 + 750 wraps × €0,50 per wrap = €1275</div><div>nettowinst = €2400 − €1275 = €1125</div></div>`}},
+ {t:'q',k:'o',ex:1,q:{type:'mc',p:'Extra (vervolg). Vergelijk de situatie vóór en na de prijsverlaging.'+tbl('Bron: Wrap &amp; Roll per week',[['Vóór: €7,00 per wrap, 600 wraps','omzet €4200 · nettowinst €1320'],['Na: €6,00 per wrap, 750 wraps','omzet €4500 · nettowinst €1125']])+'Welke conclusie is juist?',o:['de omzet en de nettowinst stijgen allebei','de omzet stijgt, maar de nettowinst daalt','de omzet daalt, maar de nettowinst stijgt','de omzet en de nettowinst dalen allebei'],a:1,fb:'De omzet stijgt van €4200 naar €4500, maar de nettowinst daalt van €1320 naar €1125. Een hogere omzet betekent dus niet automatisch meer winst.'}}
+]},
+{n:6,titel:'Arbeidsproductiviteit',doel:'Je kunt de arbeidsproductiviteit berekenen en uitleggen hoe die de kosten en de afzet beïnvloedt.',steps:[
+ {t:'uitleg',h:'Arbeidsproductiviteit',b:`<p>De <b>arbeidsproductiviteit</b> is de productie per werkende per tijdseenheid.</p><div class="formula">arbeidsproductiviteit = ${F('productie','aantal werkenden')} per tijdseenheid</div><p>Bij Wrap &amp; Roll tel je het aantal wraps per werkende per dag.</p>`},
+ {t:'uitleg',h:'Hoger worden',b:`<p>De arbeidsproductiviteit kan stijgen door:</p><ul><li><b>arbeidsverdeling</b>: iedere werkende doet één taak</li><li><b>scholing</b></li><li><b>betere arbeidsomstandigheden</b></li><li><b>beloning</b></li><li><b>nieuwe technologie</b>, zoals een machine</li></ul><div class="formula">loonkosten per wrap = ${F('loonkosten','productie')}</div>`},
+ {t:'uitleg',h:'Gevolgen',b:`<p>Een hogere arbeidsproductiviteit maakt het product goedkoper om te maken. Dan kan het bedrijf beter concurreren en meer verkopen.</p><p>Er is ook een keerzijde. Automatisering kan de <b>werkgelegenheid</b> verkleinen. En bij arbeidsverdeling kan het werk eentonig worden: de werknemer verliest het eindproduct uit het oog. Dat heet <b>vervreemding</b>.</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: een festivaldag',b:`<p>De eigenaar en één hulpkracht werken die dag. De hulpkracht kost €120 voor de dag.</p><p><b>Eerst doen ze allebei alles zelf</b>: bakken, vullen en afrekenen. Samen maken ze 480 wraps.</p><div class="calc"><div>arbeidsproductiviteit = ${F('480 wraps','2 werkenden')} = 240 wraps per werkende per dag</div><div>loonkosten per wrap = ${F('€120','480 wraps')} = €0,25 per wrap</div></div>
+ <p><b>Dan verdelen ze het werk</b>: één bakt en vult, de ander rekent af. Ze maken nu 600 wraps.</p><div class="calc"><div>arbeidsproductiviteit = ${F('600 wraps','2 werkenden')} = 300 wraps per werkende per dag</div><div>loonkosten per wrap = ${F('€120','600 wraps')} = €0,20 per wrap</div></div>
+ <p>Lagere kosten per wrap → Wrap &amp; Roll kan concurreren met een scherpe prijs → meer klanten → hogere afzet.</p>`},
+ {t:'q',k:'r',q:{type:'mc',p:'Er komt een extra werkende bij en de productie blijft gelijk. Wat gebeurt er met de arbeidsproductiviteit?',o:MC3,a:1,fb:'Dezelfde productie wordt verdeeld over meer werkenden: de arbeidsproductiviteit daalt.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'De productie stijgt en het aantal werkenden blijft gelijk. Wat gebeurt er met de arbeidsproductiviteit?',o:MC3,a:0,fb:'Elke werkende maakt gemiddeld meer wraps: de arbeidsproductiviteit stijgt.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'De arbeidsproductiviteit stijgt en het loon blijft gelijk. Wat gebeurt er met de loonkosten per wrap?',o:MC3m,a:1,fb:'Hetzelfde loon wordt verdeeld over meer wraps: de loonkosten per wrap dalen.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'De productie daalt en het aantal werkenden blijft gelijk. Wat gebeurt er met de arbeidsproductiviteit?',o:MC3,a:1,fb:'Elke werkende maakt gemiddeld minder wraps: de arbeidsproductiviteit daalt.'}},
+ {t:'q',k:'r',q:{type:'self',p:'<b>Leg uit</b> hoe arbeidsverdeling bij Wrap &amp; Roll de arbeidsproductiviteit kan verhogen.',m:'Als iedereen één taak doet, hoeft niemand te wisselen tussen bakken en afrekenen. Iedere werkende raakt bovendien beter en sneller in zijn eigen taak. Met hetzelfde aantal werkenden worden zo meer wraps gemaakt.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'Er werkt één persoon minder en de productie blijft gelijk. Wat gebeurt er met de arbeidsproductiviteit?',o:MC3,a:0,fb:'Dezelfde productie wordt door minder werkenden gemaakt: de arbeidsproductiviteit stijgt.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'De hulpkracht is ziek en de invaller is nog onervaren. Het loon blijft gelijk. Wat gebeurt er met de loonkosten per wrap?',o:MC3m,a:0,fb:'De invaller maakt minder wraps voor hetzelfde loon. De arbeidsproductiviteit daalt, dus de loonkosten per wrap stijgen.'}},
+ {t:'q',k:'r',ex:1,q:{type:'self',p:'Uitdaging. <b>Geef</b> een nadeel van arbeidsverdeling voor de hulpkracht.',m:'Bijvoorbeeld: het werk wordt eentonig, want hij doet de hele dag hetzelfde. Of: hij verliest het eindproduct uit het oog (vervreemding).'}},
+ {t:'verken',w:'l6'},
+ {t:'q',k:'o',q:{type:'num',p:'Bij concurrent Taco Loco maken 3 werkenden samen 810 taco\'s per dag.<br><b>Bereken</b> de arbeidsproductiviteit van Taco Loco. Schrijf ook je berekening op.',a:270,post:"taco's per werkende per dag",fb:`<div class="calc"><div>arbeidsproductiviteit = ${F("810 taco's",'3 werkenden')} = 270 taco's per werkende per dag</div></div>`}},
+ {t:'q',k:'o',q:{type:'mc',p:'Welke maatregel verhoogt de arbeidsproductiviteit <b>niet</b>?',o:['scholing van de hulpkracht','een snellere bakplaat','betere werkomstandigheden in de truck','een extra werkende, terwijl de productie gelijk blijft'],a:3,fb:'Een extra werkende zonder extra productie verdeelt dezelfde productie over meer mensen. De arbeidsproductiviteit daalt dan juist.'}},
+ {t:'q',k:'o',q:{type:'order',p:'Wrap &amp; Roll koopt een bakplaat waarmee per uur meer wraps gemaakt kunnen worden. Zet de gevolgen in een logische volgorde die eindigt bij een hogere afzet.',i:['hogere arbeidsproductiviteit','lagere kosten per product','betere concurrentiepositie','hogere loonkosten per product','lagere omzet'],a:[0,1,2],end:'hogere afzet',fb:'Hogere arbeidsproductiviteit → lagere kosten per product → betere concurrentiepositie → hogere afzet.'}},
+ {t:'q',k:'o',q:{type:'self',p:'Een hulpkracht kost €96 per dag. Zonder bestelzuil maakt de truck 320 wraps per dag, met bestelzuil 400 wraps per dag.<br><b>Toon met een berekening aan</b> dat de loonkosten per wrap door de bestelzuil met €0,06 dalen.',m:`<div class="calc"><div>zonder zuil: ${F('€96','320 wraps')} = €0,30 per wrap</div><div>met zuil: ${F('€96','400 wraps')} = €0,24 per wrap</div><div>daling = €0,30 − €0,24 = €0,06 per wrap</div></div>`}},
+ {t:'q',k:'o',q:{type:'gap',p:'Maak van onderstaande zin een economisch juiste tekst door de juiste woorden te kiezen.',txt:'Door de bestelzuil stijgt de {0}, maar kan de {1} in het bedrijf dalen.',g:[{o:['afzet','arbeidsproductiviteit'],a:1},{o:['omzet','werkgelegenheid'],a:1}],fb:'De zuil neemt werk over (bestellingen opnemen), dus per werkende worden meer wraps verkocht. Er is daardoor misschien minder personeel nodig.'}},
+ {t:'q',k:'o',ex:1,q:{type:'num',p:'Extra. De eigenaar overweegt een bestelzuil. Die geeft €18 afschrijvingskosten per festivaldag. Een hulpkracht kost €110 per dag. Zonder zuil maken de twee werkenden 500 wraps per dag, met zuil 640.<br><b>Bereken</b> de loonkosten per wrap <i>zonder</i> zuil.',a:.22,tol:.006,pre:'€',post:'per wrap',fb:`<div class="calc"><div>${F('€110','500 wraps')} = €0,22 per wrap</div></div>`}},
+ {t:'q',k:'o',ex:1,q:{type:'num',p:'Extra (vervolg). Met de bestelzuil maken de twee werkenden 640 wraps per festivaldag. De zuil geeft €18 afschrijvingskosten per dag. Een hulpkracht kost €110 per dag.<br><b>Bereken</b> de loonkosten en afschrijvingskosten samen per wrap <i>met</i> zuil.',a:.2,tol:.006,pre:'€',post:'per wrap',fb:`<div class="calc"><div>kosten = €110 + €18 = €128</div><div>${F('€128','640 wraps')} = €0,20 per wrap</div></div>`}},
+ {t:'q',k:'o',ex:1,q:{type:'mc',p:'Extra (vervolg). Zonder zuil zijn de loonkosten €0,22 per wrap. Met zuil zijn de loon- en afschrijvingskosten samen €0,20 per wrap.<br>Welke conclusie is juist?',o:['de kosten per wrap stijgen door de extra afschrijving','de kosten per wrap dalen, ondanks de extra afschrijving','de kosten per wrap blijven gelijk'],a:1,fb:'€0,20 is lager dan €0,22. De hogere arbeidsproductiviteit weegt zwaarder dan de extra afschrijving.'}}
+]}
+];
+
+/* ---------- navigatie ---------- */
+function lvScore(n){const lv=L[n-1],p=P[n]||{};let t=0,s=0,done=0,tot=0;lv.steps.forEach((st,i)=>{if(st.t==='q'){tot++;if(p[i]!=null)done++;if(st.k==='o'){t++;s+=(p[i]?.s||0)}}});return{t,s,done,tot}}
+const locked=n=>S.drempel&&n>1&&(()=>{const x=lvScore(n-1);return x.s<x.t*2/3})();
+function renderNav(route){$('#nav').innerHTML=[`<a href="#start" class="${route==='start'?'on':''}">Start</a>`,
+ ...L.map(l=>{const x=lvScore(l.n);return`<a href="#level-${l.n}" class="lv ${route==='level-'+l.n?'on':''} ${x.done===x.tot?'done':''} ${locked(l.n)?'lock':''}" aria-label="Level ${l.n}" title="${l.titel}">${l.n}</a>`}),
+ `<a href="#spel" class="${route==='spel'?'on':''}">Eindspel</a>`,`<a href="#vrij" class="${route==='vrij'?'on':''}">Vrij spelen</a>`].join('')}
+
+const truckSVG=`<svg class="truck" viewBox="0 0 520 330" role="img" aria-label="De foodtruck van Wrap en Roll">
+<ellipse cx="260" cy="300" rx="230" ry="16" fill="#00000022"/>
+<rect x="40" y="70" width="380" height="200" rx="26" fill="#f2b705"/><rect x="40" y="70" width="380" height="40" rx="20" fill="#ffd24d"/>
+<rect x="400" y="140" width="90" height="130" rx="20" fill="#f2b705"/><rect x="412" y="152" width="62" height="54" rx="10" fill="#bfe3f2"/><path d="M412 165h62" stroke="#ffffff99" stroke-width="5"/>
+<rect x="76" y="118" width="250" height="96" rx="12" fill="#2b2e38"/>
+<path d="M66 108h270v26c0 8-14 8-14 0 0 8-13 8-13 0 0 8-14 8-14 0 0 8-13 8-13 0 0 8-14 8-14 0 0 8-13 8-13 0 0 8-14 8-14 0 0 8-13 8-13 0 0 8-14 8-14 0 0 8-13 8-13 0 0 8-14 8-14 0 0 8-13 8-13 0 0 8-14 8-14 0 0 8-13 8-13 0 0 8-14 8-14 0 0 8-13 8-13 0 0 8-14 8-14 0z" fill="#e04a3b"/>
+<g fill="#fff"><path d="M93 108h27v26c0 8-13 8-13 0 0 8-14 8-14 0z"/><path d="M147 108h27v26c0 8-13 8-13 0 0 8-14 8-14 0z"/><path d="M201 108h27v26c0 8-13 8-13 0 0 8-14 8-14 0z"/><path d="M255 108h27v26c0 8-13 8-13 0 0 8-14 8-14 0z"/><path d="M309 108h27v26c0 8-13 8-13 0 0 8-14 8-14 0z"/></g>
+<text x="201" y="98" text-anchor="middle" font-family="ui-rounded,Segoe UI,system-ui,sans-serif" font-weight="700" font-size="27" fill="#2b2e38">WRAP &amp; ROLL</text>
+<g font-family="Segoe UI,system-ui,sans-serif" font-weight="800" fill="#f3f1ea" font-size="15"><text x="94" y="168">Wrap</text><text x="300" y="168" text-anchor="end">€7,63</text><text x="94" y="194">Combimenu</text><text x="300" y="194" text-anchor="end">€10,90</text></g>
+<path d="M94 176h206" stroke="#ffffff33" stroke-dasharray="3 5"/>
+<rect x="52" y="226" width="290" height="16" rx="8" fill="#e8a400"/><rect x="60" y="244" width="270" height="10" rx="5" fill="#d99800"/>
+<g><circle cx="120" cy="276" r="32" fill="#2b2e38"/><circle cx="120" cy="276" r="13" fill="#c9c6bd"/><circle cx="400" cy="276" r="32" fill="#2b2e38"/><circle cx="400" cy="276" r="13" fill="#c9c6bd"/></g>
+<rect x="478" y="236" width="18" height="12" rx="4" fill="#ffe9a8"/>
+<g transform="translate(350 160)"><path d="M0 40 L22 0 L44 40z" fill="#f6d38a"/><path d="M6 34 L22 8 L38 34z" fill="#7cbf6b"/><circle cx="18" cy="26" r="4" fill="#e04a3b"/><circle cx="27" cy="30" r="3.5" fill="#e04a3b"/></g>
+</svg>`;
+
+/* ---------- startpagina ---------- */
+function vStart(){const tot=L.reduce((a,l)=>{const x=lvScore(l.n);return a+x.done},0),all=L.reduce((a,l)=>a+lvScore(l.n).tot,0);
+ return`<div class="grid2 pop"><div><span class="tag">Economie · mavo 4 · examenstof EC/K/5A</span><h1>Run je eigen foodtruck</h1>
+ <p>Je bent de nieuwe eigenaar van foodtruck <b>Wrap &amp; Roll</b>. In zes levels leer je rekenen zoals een ondernemer: omzet, btw, brutowinst, kosten, nettowinst en arbeidsproductiviteit. Daarna run je de truck acht weken lang in het eindspel.</p>
+ <div class="row"><a class="btn y" href="#level-1" style="text-decoration:none">Begin bij level 1</a><a class="btn ghost" href="#spel" style="text-decoration:none">Naar het eindspel</a></div>
+ <p class="small muted" style="margin-top:14px">Je hebt ${tot} van de ${all} vragen gemaakt. Je voortgang blijft alleen op deze laptop bewaard.</p></div><div>${truckSVG}</div></div>
+ <div class="levels">${L.map(l=>{const x=lvScore(l.n);return`<a class="lvcard" href="#level-${l.n}"><span class="num">${l.n}</span><b>${l.titel}</b><span class="small muted">${l.doel}</span>${locked(l.n)?'<div class="lock">Eerst level '+(l.n-1)+' afronden</div>':''}<div class="bar"><i style="width:${x.tot?100*x.done/x.tot:0}%"></i></div></a>`}).join('')}</div>
+ <div class="card" style="margin-top:22px"><h3>Klascode</h3><p class="small muted">Heb je een klascode van je docent gekregen? Vul hem hier in. Dan krijgt iedereen in je klas hetzelfde eindspel.</p>
+ <div class="row"><input id="code" type="text" placeholder="bijvoorbeeld 4A-8B" value="${esc(S.code)}" aria-label="Klascode" style="max-width:220px"><button class="btn" id="codeBtn">Gebruiken</button><span id="codeMsg" class="small"></span></div>
+ <p class="small muted">${S.code?`Actief: <b>${esc(S.code)}</b> · ${S.weeks} weken · biologisch ${S.bio?'aan':'uit'} · drempel ${S.drempel?'aan':'uit'}`:'Geen klascode: 8 weken, biologisch vanaf week 5, geen drempel.'}</p></div>
+ <p class="small muted" style="margin-top:18px">Docent? De <a href="wrap-en-roll-docent.html">docentenhandleiding en de klascodemaker</a> staan op een aparte pagina (met wachtwoord). <a href="./">← Alle economietools</a></p>`}
+function bindStart(){$('#codeBtn').onclick=()=>{const v=$('#code').value;if(!v.trim()){S={code:'',weeks:8,bio:true,drempel:false,vrij:false};store.set('wr-set',S);route();return}
+ const c=parseCode(v);if(!c){$('#codeMsg').textContent='Deze code klopt niet. Vraag je docent.';return}S=c;store.set('wr-set',S);route()}}
+
+/* ---------- level ---------- */
+let cur={lv:1,i:0};
+function vLevel(n){const lv=L[n-1];if(locked(n))return`<div class="card"><h2>Level ${n} is nog op slot</h2><p>Je docent heeft een drempel ingesteld: maak eerst minstens twee derde van de oefenvragen van level ${n-1} goed.</p><a class="btn y" style="text-decoration:none" href="#level-${n-1}">Naar level ${n-1}</a></div>`;
+ if(cur.lv!==n)cur={lv:n,i:0};const p=P[n]||{};const N=lv.steps.length;
+ const dots=lv.steps.map((st,i)=>{const r=p[i];const c=st.t==='q'&&r?(r.s>=1?'g':r.s>0?'':'f'):'';return`<button data-go="${i}" class="${i===cur.i?'cur':''} ${c}" aria-label="Stap ${i+1}">${i+1}</button>`}).join('')+`<button data-go="${N}" class="${cur.i===N?'cur':''}" aria-label="Afronding">✓</button>`;
+ return`<div class="pop"><span class="tag">Level ${n}</span><h2>${lv.titel}</h2><p class="muted" style="margin:0"><b>Leerdoel:</b> ${lv.doel}</p><div class="steps">${dots}</div><div class="card" id="stepCard">${cur.i<N?vStep(lv,cur.i):vDone(n)}</div>
+ <div class="nav2"><button class="btn ghost" id="prev" ${cur.i===0?'disabled':''}>Vorige</button>${cur.i<N?`<button class="btn y" id="next">Volgende</button>`:(n<6?`<a class="btn y" style="text-decoration:none" href="#level-${n+1}">Naar level ${n+1}</a>`:`<a class="btn y" style="text-decoration:none" href="#spel">Naar het eindspel</a>`)}</div></div>`}
+const lab={uitleg:'Uitleg',voorbeeld:'Voorbeeld',verken:'Verkennen',r:'Redeneervraag',o:'Oefenvraag'};
+function vStep(lv,i){const st=lv.steps[i];
+ if(st.t==='uitleg'||st.t==='voorbeeld')return`<span class="tag">${lab[st.t]}</span><h3>${st.h}</h3>${st.b}`;
+ if(st.t==='verken')return`<span class="tag">Verkennen</span><h3>Probeer het uit</h3><p class="muted">Verschuif de schuifjes en controleer je antwoorden op de redeneervragen.</p><div id="widget"></div>`;
+ const q=st.q;return`<span class="tag ${st.ex?'ex':''}">${lab[st.k]}${st.ex?' · extra':''}</span><div class="qp">${q.p}</div><div id="qbox">${vQ(q)}</div><div id="fb"></div>`}
+function vQ(q){if(q.type==='mc')return`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-o="${j}">${o}</button>`).join('')}</div>`;
+ if(q.type==='num')return`<div class="row" style="margin-top:12px">${q.pre?`<b>${q.pre}</b>`:''}<input id="ans" type="text" inputmode="decimal" style="max-width:160px" aria-label="Antwoord">${q.post?`<span class="muted">${q.post}</span>`:''}<button class="btn" id="chk">Controleer</button></div>`;
+ if(q.type==='gap'){let k=0;const t=q.txt.replace(/\{(\d)\}/g,(m,d)=>`<b>(${+d+1})</b> <select data-g="${d}" aria-label="Keuze ${+d+1}"><option value="">kies…</option>${q.g[d].o.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select>`);return`<p style="line-height:2.6">${t}</p><button class="btn" id="chk">Controleer</button>`}
+ if(q.type==='sort')return`<div class="scroll"><table class="bron">${q.i.map((it,j)=>`<tr><td>${it[0]}</td><td><select data-s="${j}" aria-label="${it[0]}"><option value="">kies…</option>${q.c.map((c,k)=>`<option value="${k}">${c}</option>`).join('')}</select></td><td data-m="${j}"></td></tr>`).join('')}</table></div><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='order')return`<div style="display:grid;gap:8px;margin:12px 0">${q.a.map((_,j)=>`<div class="row"><b>${j+1}.</b><select data-r="${j}" aria-label="Plek ${j+1}"><option value="">kies…</option>${q.i.map((it,k)=>`<option value="${k}">${it}</option>`).join('')}</select></div>`).join('')}<div class="row"><b>→</b><span class="formula" style="margin:0">${q.end}</span></div></div><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='self')return`<textarea id="ans" placeholder="Schrijf hier je antwoord of berekening" aria-label="Jouw antwoord"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="show">Bekijk de uitwerking</button></div>`}
+function vDone(n){const x=lvScore(n);const ok=x.s>=x.t*2/3;return`<span class="tag">Afronding</span><h3>Level ${n} klaar?</h3><p class="big">${nf(x.s,x.s%1?1:0)} van ${x.t}</p><p>oefenvragen goed.</p>
+ <div class="fb ${ok?'':'n'}">${ok?'Goed gedaan! Je beheerst dit level. Ga door naar het volgende.':`Advies: maak eerst minstens ${Math.ceil(x.t*2/3)} van de ${x.t} oefenvragen goed. Kijk nog eens naar de uitleg en de voorbeelden, en probeer de vragen opnieuw.`}</div>
+ <p class="small muted" style="margin-top:14px">Je kunt elke vraag opnieuw maken door op het nummer te klikken.</p>`}
+function rec(n,i,s){(P[n]=P[n]||{})[i]={s};saveP();renderNav('level-'+n);const b=document.querySelector(`.steps [data-go="${i}"]`);if(b){b.classList.remove('g','f');b.classList.add(s>=1?'g':s>0?'x':'f')}}
+function fb(ok,html,cls){$('#fb').innerHTML=`<div class="fb ${cls||(ok?'':'f')} pop"><b>${ok?'Goed!':'Niet goed.'}</b> ${html||''}</div>`}
+function bindLevel(n){const lv=L[n-1];if(!lv||locked(n))return;
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{cur.i=+b.dataset.go;route()});
+ const pv=$('#prev');if(pv)pv.onclick=()=>{cur.i--;route()};const nx=$('#next');if(nx)nx.onclick=()=>{cur.i++;route();window.scrollTo({top:0})};
+ if(cur.i>=lv.steps.length)return;const st=lv.steps[cur.i];
+ if(st.t==='verken'){W[st.w]($('#widget'));return}if(st.t!=='q')return;const q=st.q,i=cur.i;
+ if(q.type==='mc')document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.o,ok=j===q.a;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.o===q.a)x.classList.add('g')});if(!ok)b.classList.add('f');fb(ok,q.fb);rec(n,i,ok?1:0)});
+ if(q.type==='num'){const go=()=>{const v=parseNum($('#ans').value);if(isNaN(v)){$('#fb').innerHTML='<div class="fb n">Vul een getal in.</div>';return}const ok=Math.abs(v-q.a)<=(q.tol??.005);$('#chk').disabled=true;$('#ans').disabled=true;
+  fb(ok,(ok?'':`Het juiste antwoord is <b>${q.pre==='€'?eur2(q.a):nf(q.a,q.a%1?2:0)}</b>${q.post?' '+q.post:''}.`)+q.fb);rec(n,i,ok?1:0)};$('#chk').onclick=go;$('#ans').onkeydown=e=>{if(e.key==='Enter')go()}}
+ if(q.type==='gap')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-g]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Kies bij elk vakje een woord.</div>';return}
+  let g=0;sel.forEach(s=>{const ok=+s.value===q.g[+s.dataset.g].a;if(ok)g++;s.style.borderColor=ok?'var(--ok)':'var(--tom)';s.disabled=true});const ok=g===sel.length;$('#chk').disabled=true;fb(ok,q.fb);rec(n,i,ok?1:0)};
+ if(q.type==='sort')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-s]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Deel alle kostenposten in.</div>';return}
+  let g=0;sel.forEach(s=>{const it=q.i[+s.dataset.s],ok=+s.value===it[1];if(ok)g++;s.disabled=true;document.querySelector(`[data-m="${s.dataset.s}"]`).innerHTML=ok?'<b style="color:var(--ok)">goed</b>':`<b style="color:var(--tom)">${q.c[it[1]]}</b>`});
+  const ok=g===sel.length;$('#chk').disabled=true;fb(ok,`${g} van de ${sel.length} goed. ${q.fb}`);rec(n,i,ok?1:g>=sel.length-1?.5:0)};
+ if(q.type==='order')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-r]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Kies voor elke plek een gevolg.</div>';return}
+  const ok=sel.every((s,j)=>+s.value===q.a[j]);sel.forEach((s,j)=>{s.disabled=true;s.style.borderColor=+s.value===q.a[j]?'var(--ok)':'var(--tom)'});$('#chk').disabled=true;fb(ok,q.fb);rec(n,i,ok?1:0)};
+ if(q.type==='self')$('#show').onclick=()=>{$('#show').disabled=true;$('#fb').innerHTML=`<div class="fb n pop"><b>Uitwerking</b><div>${q.m}</div><p style="margin:10px 0 6px"><b>Vergelijk met jouw antwoord. Hoe ging het?</b></p><div class="row"><button class="btn" data-sc="1">Goed</button><button class="btn ghost" data-sc=".5">Deels goed</button><button class="btn ghost" data-sc="0">Niet goed</button></div></div>`;
+  document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{rec(n,i,+b.dataset.sc);document.querySelectorAll('[data-sc]').forEach(x=>{x.disabled=true});b.classList.remove('ghost');b.classList.add('y')})};
+}
+
+/* ---------- verken-widgets ---------- */
+const slider=(id,l,min,max,st,v)=>`<div class="sl"><label for="${id}">${l}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${st}" value="${v}"><output id="${id}o"></output></div>`;
+const val=id=>+document.getElementById(id).value;
+const W={
+l1(el){el.innerHTML=slider('p','Verkoopprijs (excl. btw)',4,10,.1,6.5)+slider('a','Afzet Wrap &amp; Roll',0,400,10,180)+slider('m','Afzet andere trucks',0,2800,20,1020)+'<div class="calc" id="out"></div>';
+ const up=()=>{const p=val('p'),a=val('a'),m=val('m'),t=a+m;
+  $('#po').textContent=eur2(p);$('#ao').textContent=a+' wraps';$('#mo').textContent=m+' wraps';
+  $('#out').innerHTML=`<div>omzet = ${a} wraps × ${eur2(p)} per wrap = <b>${eur(a*p)}</b></div><div>afzet alle trucks = ${a} wraps + ${m} wraps = <b>${t} wraps</b></div><div>marktaandeel = ${t?F(a+' wraps',t+' wraps')+' × 100% = <b>'+pct(100*a/t)+'</b>':'er is niets verkocht'}</div>`};
+ el.oninput=up;up()},
+l2(el){el.innerHTML=`<div class="row" style="margin-bottom:8px"><div class="seg" id="t"><button data-v="9" class="on">9% btw</button><button data-v="21">21% btw</button></div><div class="seg" id="md"><button data-v="0" class="on">exclusief → inclusief</button><button data-v="1">inclusief → exclusief</button></div></div>`+slider('p','Prijs',1,15,.05,7)+'<div class="calc" id="out"></div>';
+ let t=9,md=0;const segs=(id,f)=>document.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{document.querySelectorAll(`#${id} button`).forEach(x=>x.classList.remove('on'));b.classList.add('on');f(+b.dataset.v);up()});
+ segs('t',v=>t=v);segs('md',v=>md=v);
+ const up=()=>{const p=val('p');$('#po').textContent=eur2(p);const ex=md?r2(p*100/(100+t)):p,inc=md?p:r2(p*(100+t)/100);
+  $('#out').innerHTML=md?`<div>prijs exclusief btw = ${eur2(p)} × ${F(100,100+t)} = <b>${eur2(ex)}</b></div><div>btw-bedrag = ${eur2(p)} − ${eur2(ex)} = <b>${eur2(p-ex)}</b></div>`:`<div>prijs inclusief btw = ${eur2(p)} × ${F(100+t,100)} = <b>${eur2(inc)}</b></div><div>btw-bedrag = ${eur2(inc)} − ${eur2(p)} = <b>${eur2(inc-p)}</b></div>`};
+ el.oninput=up;up()},
+l3(el){el.innerHTML=slider('i','Inkoopprijs',1,5,.1,2.8)+slider('o','Brutowinstopslag',50,300,5,150)+'<div class="stack3" id="st" aria-hidden="true"></div><div class="calc" id="out"></div>';
+ const up=()=>{const i=val('i'),o=val('o');$('#io').textContent=eur2(i);$('#oo').textContent=o+'%';const bw=r2(i*o/100),vp=r2(i+bw),inc=r2(vp*1.09),btw=r2(inc-vp);
+  $('#st').innerHTML=`<div style="width:${100*i/inc}%;background:#c9c6bd">inkoop</div><div style="width:${100*bw/inc}%;background:#f2b705">brutowinst</div><div style="width:${100*btw/inc}%;background:#e04a3b;color:#fff">btw</div>`;
+  $('#out').innerHTML=`<div>brutowinst = ${eur2(i)} × ${F(o,100)} = <b>${eur2(bw)}</b></div><div>verkoopprijs (excl. btw) = ${eur2(i)} + ${eur2(bw)} = <b>${eur2(vp)}</b></div><div>brutowinstmarge = ${F(eur2(bw),eur2(vp))} × 100% = <b>${pct(100*bw/vp)}</b></div><div>prijs voor de klant (9% btw) = ${eur2(vp)} × ${F(109,100)} = <b>${eur2(inc)}</b></div>`};
+ el.oninput=up;up()},
+l4(el){el.innerHTML=slider('a','Afzet per week',100,1200,10,600)+'<div class="grid2" style="align-items:start"><div><p class="small"><b>Totale vaste kosten</b></p><svg id="c1" viewBox="0 0 300 160" width="100%" role="img" aria-label="Totale vaste kosten"></svg></div><div><p class="small"><b>Vaste kosten per wrap</b></p><svg id="c2" viewBox="0 0 300 160" width="100%" role="img" aria-label="Vaste kosten per wrap"></svg></div></div><div class="calc" id="out"></div>';
+ const ax=(lbl)=>`<path d="M40 10V130H290" stroke="currentColor" opacity=".4" fill="none"/><text x="290" y="150" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">${lbl}</text>`;
+ const X=a=>40+250*(a-100)/1100;
+ const up=()=>{const a=val('a');$('#ao').textContent=a+' wraps';const v=a*.5,t=900+v;
+  $('#c1').innerHTML=ax('afzet')+`<text x="34" y="44" text-anchor="end" font-size="11" fill="currentColor">€900</text><path d="M40 40H290" stroke="#e04a3b" stroke-width="3"/><circle cx="${X(a)}" cy="40" r="7" fill="#f2b705" stroke="#1d1f27" stroke-width="2"/>`;
+  let d='';for(let q=100;q<=1200;q+=20){const y=130-110*(900/q)/9;d+=(q===100?'M':'L')+X(q).toFixed(1)+' '+y.toFixed(1)}
+  $('#c2').innerHTML=ax('afzet')+`<text x="34" y="24" text-anchor="end" font-size="11" fill="currentColor">€9</text><text x="34" y="133" text-anchor="end" font-size="11" fill="currentColor">€0</text><path d="${d}" stroke="#e04a3b" stroke-width="3" fill="none"/><circle cx="${X(a)}" cy="${130-110*(900/a)/9}" r="7" fill="#f2b705" stroke="#1d1f27" stroke-width="2"/>`;
+  $('#out').innerHTML=`<div>vaste kosten = <b>€900</b> · vaste kosten per wrap = ${F('€900',a+' wraps')} = <b>${eur2(900/a)}</b></div><div>variabele kosten = ${a} wraps × €0,50 per wrap = <b>${eur(v)}</b> · per wrap <b>€0,50</b></div><div>totale bedrijfskosten = €900 + ${eur(v)} = <b>${eur(t)}</b></div><div>kosten per wrap = ${F(eur(t),a+' wraps')} = <b>${eur2(t/a)}</b></div>`};
+ el.oninput=up;up()},
+l5(el){el.innerHTML=slider('p','Verkoopprijs (excl. btw)',5,10,.1,7)+slider('a','Afzet per week',0,1000,10,600)+slider('i','Inkoopprijs per wrap',2,4.5,.1,2.8)+slider('v','Vaste kosten per week',500,1500,50,900)+'<div class="trap" id="tr"></div><div class="calc" id="out"></div>';
+ const up=()=>{const p=val('p'),a=val('a'),i=val('i'),vk=val('v');$('#po').textContent=eur2(p);$('#ao').textContent=a+' wraps';$('#io').textContent=eur2(i);$('#vo').textContent=eur(vk);
+  const om=a*p,iw=a*i,bw=om-iw,bk=vk+a*.5,nw=bw-bk,mx=Math.max(10000,om);const row=(l,v,c)=>`<div class="tr"><b>${l}</b><i style="width:${Math.max(1,100*Math.abs(v)/mx)}%;background:${c}"></i><span>${eur(v)}</span></div>`;
+  $('#tr').innerHTML=row('Omzet',om,'#f2b705')+row('− inkoopwaarde',iw,'#c9c6bd')+row('Brutowinst',bw,'#e8a400')+row('− bedrijfskosten',bk,'#c9c6bd')+row(nw<0?'Verlies':'Nettowinst',nw,nw<0?'#e04a3b':'#1f8a5b');
+  $('#out').innerHTML=`<div>omzet = ${a} wraps × ${eur2(p)} per wrap = ${eur(om)}</div><div>brutowinst = ${eur(om)} − ${eur(iw)} = ${eur(bw)}</div><div>bedrijfskosten = ${eur(vk)} + ${a} wraps × €0,50 per wrap = ${eur(bk)}</div><div>nettowinst = ${eur(bw)} − ${eur(bk)} = <b>${eur(nw)}</b></div>`};
+ el.oninput=up;up()},
+l6(el){el.innerHTML=slider('w','Aantal werkenden',1,4,1,2)+slider('q','Productie per dag (zonder maatregelen)',100,1000,10,480)+`<div class="row" style="margin:8px 0"><label><input type="checkbox" id="m1"> arbeidsverdeling (+25%)</label><label><input type="checkbox" id="m2"> tweede bakplaat (+15%)</label><label><input type="checkbox" id="m3"> bestelzuil (+20%, €18 afschrijving per dag)</label></div><p class="small muted">De eigenaar krijgt geen loon. Elke hulpkracht kost €120 per dag.</p><div class="calc" id="out"></div>`;
+ const up=()=>{const w=val('w');let q=val('q');$('#wo').textContent=w;$('#qo').textContent=q+' wraps';const m1=$('#m1').checked,m2=$('#m2').checked,m3=$('#m3').checked;
+  q=Math.round(q*(m1?1.25:1)*(m2?1.15:1)*(m3?1.2:1));const loon=120*(w-1),af=m3?18:0;
+  $('#out').innerHTML=`<div>productie met maatregelen = <b>${q} wraps</b></div><div>arbeidsproductiviteit = ${F(q+' wraps',w+(w>1?' werkenden':' werkende'))} = <b>${nf(q/w,Number.isInteger(q/w)?0:1)} wraps per werkende per dag</b></div>`+
+  (w>1?`<div>loonkosten per wrap = ${F(eur(loon),q+' wraps')} = <b>${eur2(loon/q)}</b></div>`:'<div>Geen hulpkracht, dus geen loonkosten.</div>')+(m3?`<div>loon- en afschrijvingskosten per wrap = ${F(eur(loon)+' + €18',q+' wraps')} = <b>${eur2((loon+af)/q)}</b></div>`:'')};
+ el.oninput=up;el.onchange=up;up()}
+};
+
+/* ---------- eindspel ---------- */
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const STAND={markt:{n:'Markt',huur:350,b:600,bf:1},bedrijf:{n:'Bedrijventerrein',huur:200,b:420,bf:.6},festival:{n:'Festival',huur:650,b:1000,bf:.85}};
+const vraagF=(stand,p,bio)=>bio?STAND[stand].b*STAND[stand].bf*(8/p)**1.6:STAND[stand].b*(7/p)**1.6;
+const EV=[
+{id:'huur',d:4,t:'De huur gaat omhoog',x:'De gemeente verhoogt de huur van alle standplaatsen met €100 per week.',q:{type:'mc',p:'Wat gebeurt er met de kosten per wrap als je afzet gelijk blijft?',o:MC3m,a:0},
+ ok:'De kosten per wrap stijgen, want de vaste kosten worden over evenveel wraps verdeeld. Jij weet dat en onderhandelt de verhoging terug naar €50 per week.',nok:'De kosten per wrap stijgen: hogere vaste kosten over evenveel wraps. De huur gaat met €100 per week omhoog.',f:(g,c)=>{g.huurExtra+=c?50:100}},
+{id:'lev',d:3,t:'De leverancier verhoogt zijn prijzen',x:'De inkoopprijs van gewone ingrediënten gaat van €2,80 naar €3,10 per wrap. Biologisch wordt ook €0,30 duurder.',q:{type:'num',p:'<b>Bereken</b> de nieuwe brutowinst per wrap bij een verkoopprijs van €7,00 (excl. btw).',a:3.9,pre:'€'},
+ ok:'Goed: €7,00 − €3,10 = €3,90. Omdat je goed rekent, mag je deze week nog voor de oude prijs inkopen.',nok:'Het juiste antwoord is €7,00 − €3,10 = €3,90. De nieuwe prijs geldt meteen.',f:(g,c)=>{g.inkoopExtra+=.3;if(c)g.wk.oudePrijs=true}},
+{id:'btw',d:2,t:'Het btw-tarief op eten verandert (fictief)',x:'In dit spel verhoogt de overheid het lage btw-tarief van 9% naar 11%. Dit is verzonnen, voor het spel.',q:{type:'num',p:'Een wrap kost €7,00 exclusief btw. <b>Bereken</b> de prijs inclusief 11% btw.',a:7.77,pre:'€'},
+ ok:`Goed: €7,00 × ${F(111,100)} = €7,77. Je past het menubord meteen netjes aan; je klanten merken weinig.`,nok:`Het juiste antwoord is €7,00 × ${F(111,100)} = €7,77. Het menubord klopt een paar dagen niet en je verliest wat klanten (3%).`,f:(g,c)=>{g.btw=.11;if(!c)g.wk.mult*=.97}},
+{id:'fest',d:4,t:'Groot festival in de stad',x:'Deze week is er een groot festival in de stad. Overal komen meer mensen langs.',q:{type:'mc',p:'Wat gebeurt er met je vaste kosten per wrap als je afzet stijgt?',o:MC3m,a:1},
+ ok:'Ze dalen: dezelfde vaste kosten over meer wraps. Tip: je verwacht deze week ongeveer 50% meer klanten.',nok:'Ze dalen: dezelfde vaste kosten over meer wraps. Er komen deze week meer klanten.',f:(g,c)=>{g.wk.mult*=1.5;if(c)g.wk.hint='Verwachting: ongeveer 50% meer klanten dan in het marktonderzoek. Heb je genoeg ingekocht, en kun je het aan met je personeel?'}},
+{id:'regen',d:1,t:'Een regenweek',x:'Het weerbericht voorspelt een hele week regen.',q:{type:'mc',p:'Je verwacht minder klanten en houdt je prijs gelijk. Wat gebeurt er met je omzet?',o:MC3,a:1},
+ ok:'De omzet daalt. Tip: je verwacht deze week ongeveer 40% minder klanten. Koop niet te veel in, anders gooi je ingrediënten weg.',nok:'De omzet daalt, want je verkoopt minder wraps voor dezelfde prijs.',f:(g,c)=>{g.wk.mult*=.6;if(c)g.wk.hint='Verwachting: ongeveer 40% minder klanten dan in het marktonderzoek.'}},
+{id:'ziek',d:6,t:'Je hulpkracht is ziek',x:'Je hulpkracht is deze week ziek. Er komt een invaller, die het werk nog niet kent.',q:{type:'num',p:'Met de invaller maken jullie met z\'n tweeën naar verwachting 480 wraps deze week. <b>Bereken</b> de arbeidsproductiviteit per werkende per week.',a:240,post:'wraps per werkende per week'},
+ ok:`Goed: ${F('480 wraps','2 werkenden')} = 240. Omdat je goed hebt nagedacht, regel je een ervaren invaller: die werkt bijna net zo snel.`,nok:`Het juiste antwoord is ${F('480 wraps','2 werkenden')} = 240 wraps per werkende per week. De invaller werkt een stuk langzamer.`,f:(g,c)=>{g.wk.ziek=c?.9:.6}},
+{id:'bak',d:4,t:'Aanbieding: tweede bakplaat',x:'Een leverancier biedt een tweede bakplaat aan voor €1400. Hij gaat 1 jaar (52 weken) mee; de restwaarde is dan €100. Met twee bakplaten kun je 15% meer wraps maken.',q:{type:'num',p:'<b>Bereken</b> de afschrijving van de bakplaat per week.',a:25,pre:'€',post:'per week'},
+ ok:`Goed: ${F('€1400 − €100','52 weken')} = €25 per week. Als je hem koopt, mag je hem eerst 2 weken gratis proberen.`,nok:`Het juiste antwoord is ${F('€1400 − €100','52 weken')} = €25 per week.`,buy:'bakplaat',f:(g,c)=>{g.wk.offer='bak';g.wk.free=c}},
+{id:'conc',d:1,t:'Een concurrent opent ernaast',x:'Taco Loco zet zijn foodtruck naast die van jou.',q:{type:'num',p:'Op jouw standplaats worden naar verwachting 2000 gerechten per week verkocht. Jij verwacht er 500 te verkopen. <b>Bereken</b> je marktaandeel.',a:25,post:'%'},
+ ok:`Goed: ${F('500','2000')} × 100% = 25%. Je deelt meteen flyers uit en verliest maar weinig klanten (8%).`,nok:`Het juiste antwoord is ${F('500','2000')} × 100% = 25%. Je verliest voortaan 15% van je klanten aan Taco Loco.`,f:(g,c)=>{g.conc*=c?.92:.85}},
+{id:'infl',d:5,t:'Een influencer plaatst een filmpje',x:'Een bekende influencer eet een wrap bij jou en zet het filmpje online.',q:{type:'mc',p:'Je omzet stijgt deze week. Stijgt je nettowinst dan altijd ook?',o:['ja, altijd','nee, niet altijd'],a:1},
+ ok:'Inderdaad: niet altijd, bijvoorbeeld als je kosten nog sneller stijgen. Omdat je dat snapt, reageer je slim onder het filmpje: nog meer klanten (+40%).',nok:'Niet altijd: als je kosten sterker stijgen dan je brutowinst, kan je nettowinst dalen. Je krijgt deze week 30% meer klanten.',f:(g,c)=>{g.wk.mult*=c?1.4:1.3}},
+{id:'school',d:6,t:'Cursus snel werken',x:'Er wordt een cursus aangeboden voor jou en je personeel. Daarna maakt iedereen 10% meer wraps. De cursus kost €200, eenmalig.',q:{type:'mc',p:'De arbeidsproductiviteit stijgt door de cursus en het loon blijft gelijk. Wat gebeurt er met de loonkosten per wrap?',o:MC3m,a:1},
+ ok:'Ze dalen: hetzelfde loon over meer wraps. Je krijgt €100 korting als je de cursus doet.',nok:'Ze dalen: hetzelfde loon over meer wraps.',buy:'scholing',f:(g,c)=>{g.wk.offer='school';g.wk.free=c}},
+{id:'koel',d:5,t:'De koelkast is kapot',x:'De koelkast in de truck gaat kapot. De reparatie kost €300, eenmalig.',q:{type:'mc',p:'Welke winst wordt lager door de reparatie?',o:['alleen de brutowinst','alleen de nettowinst','zowel de brutowinst als de nettowinst'],a:1},
+ ok:'Goed: de reparatie is een bedrijfskost, dus alleen de nettowinst daalt. Je vindt een goedkopere monteur: €200.',nok:'Alleen de nettowinst: de reparatie is een bedrijfskost, geen inkoop. De reparatie kost €300.',f:(g,c)=>{g.wk.een.push(['reparatie koelkast',c?200:300])}},
+{id:'gas',d:4,t:'De gasprijs stijgt',x:'Gas wordt duurder. De kosten voor verpakking en gas stijgen van €0,50 naar €0,60 per wrap.',q:{type:'mc',p:'Wat gebeurt er met je variabele kosten per wrap?',o:MC3m,a:0},
+ ok:'Ze stijgen. Je stelt de bakplaat zuiniger af: de kosten worden €0,55 per wrap in plaats van €0,60.',nok:'Ze stijgen: elke wrap kost nu meer gas. Voortaan €0,60 per wrap.',f:(g,c)=>{g.varK=c?.55:.6}}
+];
+const EVbio={id:'bio',d:3,t:'Biologisch eten is populair',x:'Een artikel over biologisch eten gaat viraal. Meer klanten willen een biowrap.',q:{type:'mc',p:'De inkoopprijs van een biowrap stijgt en je verkoopprijs blijft gelijk. Wat gebeurt er met je brutowinstmarge?',o:MC3,a:1},
+ ok:'Ze daalt: er blijft per wrap minder brutowinst over van dezelfde verkoopprijs. Je zet de biowrap slim in de etalage: voortaan 30% meer biokopers.',nok:'Ze daalt: minder brutowinst van dezelfde verkoopprijs. Voortaan 20% meer biokopers.',f:(g,c)=>{g.bioT*=c?1.3:1.2}};
+const BOEK={omzet:[1,'Omzet'],bw:[3,'Brutowinst'],bk:[4,'Totaal bedrijfskosten'],nw:[5,'Nettowinst']};
+let G=null;
+function newGame(mode){const seedStr=(S.code||'')+mode+(S.code?'':Date.now());const R=rng(hash(seedStr));const N=mode==='vrij'?8:S.weeks;
+ const deck=EV.slice();for(let i=deck.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+ const evs=deck.slice(0,N);if(S.bio&&N>=6)evs[5]=EVbio;
+ G={mode,N,R,week:1,kas:2000,stand:'markt',prijs:7,bio:false,inkoop:600,h:1,bak:false,bakFree:0,school:false,huurExtra:0,inkoopExtra:0,btw:.09,varK:.5,conc:1,bioT:1,
+  evs,hist:[],st:{1:[0,0],2:[0,0],3:[0,0],4:[0,0],5:[0,0],6:[0,0]},phase:'intro',wk:null,boek:null,bioChecked:false}}
+const unl=k=>G.mode==='vrij'||(k==='h'&&G.week>=3)||(k==='stand'&&G.week>=4)||(k==='bio'&&S.bio&&G.week>=5);
+const ikp=()=>(G.bio?3.4:2.8)+(G.wk&&G.wk.oudePrijs?0:G.inkoopExtra);
+const cap=()=>{let c=(1+G.h)*350*(G.school?1.1:1)*(G.bak?1.15:1);if(G.wk.ziek&&G.h>=1)c-=350*(1-G.wk.ziek)*(G.school?1.1:1)*(G.bak?1.15:1);return Math.round(c)};
+function startWeek(){G.wk={mult:1,een:[],hint:'',ziek:0,ev:G.evs[G.week-1],noise:.95+G.R()*.1,answered:false,offer:null,free:false};G.phase=G.wk.ev?'event':'keuze'}
+function vGame(mode){if(!G||G.mode!==mode)newGame(mode);
+ if(mode==='vrij'&&!S.vrij&&!gameDone())return`<div class="card"><h2>Vrij spelen</h2><p>Vrij spelen gaat open als je het eindspel hebt uitgespeeld. Je docent kan het ook meteen openzetten met de klascode.</p><a class="btn y" style="text-decoration:none" href="#spel">Naar het eindspel</a></div>`;
+ const head=`<span class="tag">${mode==='vrij'?'Vrij spelen':'Eindspel'}</span><h2>${G.phase==='eind'?'Eindrapport':'Week '+Math.min(G.week,G.N)+' van '+G.N}</h2>
+ <div class="kpis"><div class="kpi"><small>Kas</small><b style="color:${G.kas<0?'var(--tom)':'inherit'}">${eur(G.kas)}</b></div><div class="kpi"><small>Standplaats</small><b>${STAND[G.stand].n}</b></div><div class="kpi"><small>Totale nettowinst</small><b>${eur(G.hist.reduce((a,h)=>a+h.nw,0))}</b></div>${mode==='spel'?`<div class="kpi"><small>Vakkennis</small><b>${kennis()}</b></div>`:''}</div>`;
+ if(G.phase==='intro')return head+`<div class="card pop"><div class="grid2"><div><h3>Jij bent de baas</h3><p>Je runt Wrap &amp; Roll ${G.N} weken lang. Je begint met <b>€2000</b> in kas.</p><ul><li>Elke week gebeurt er iets. Beantwoord eerst de vraag: wie goed nadenkt, krijgt een voordeel.</li><li>Daarna kies je je prijs en hoeveel wraps je inkoopt.${mode==='spel'?' Later komen er keuzes bij: personeel (week 3), standplaats (week 4)'+(S.bio?' en biologisch (week 5)':'')+'.':''}</li><li>Aan het eind van de week zie je je resultaat, net als een bron in het examen.</li></ul><p class="small muted">${mode==='spel'?'Je scoort op twee manieren: met je nettowinst én met je vakkennis.':'In vrij spelen zijn alle keuzes meteen beschikbaar en hoef je geen vragen te beantwoorden.'}</p><button class="btn y" id="go">Open de truck</button></div><div>${truckSVG}</div></div></div>`;
+ if(G.phase==='event')return head+vEvent();if(G.phase==='keuze')return head+vKeuze();if(G.phase==='result')return head+vResult();return head+vEind()}
+function kennis(){let g=0,n=0;Object.values(G.st).forEach(([a,b])=>{g+=a;n+=b});return n?Math.round(100*g/n)+'%':'–'}
+function vEvent(){const e=G.wk.ev,w=G.wk;const quiz=G.mode==='spel';
+ return`<div class="event pop"><span class="tag">Gebeurtenis</span><h3>${e.t}</h3><p>${e.x}</p>${quiz&&!w.answered?`<p><b>${e.q.p}</b></p>${e.q.type==='mc'?`<div class="opts">${e.q.o.map((o,j)=>`<button class="opt" data-e="${j}">${o}</button>`).join('')}</div>`:`<div class="row">${e.q.pre?'<b>'+e.q.pre+'</b>':''}<input id="eans" type="text" inputmode="decimal" style="max-width:150px" aria-label="Antwoord">${e.q.post?`<span>${e.q.post}</span>`:''}<button class="btn y" id="echk">Controleer</button></div>`}`:''}
+ <div id="efb">${w.answered?`<div class="fb ${quiz?(w.correct?'':'f'):'n'}">${quiz?(w.correct?e.ok:e.nok):e.nok}</div>`:''}</div>
+ ${w.answered||!quiz?(w.offer?`<div class="row" style="margin-top:14px"><button class="btn y" id="buy">${w.offer==='bak'?'Koop de bakplaat':'Doe de cursus'}</button><button class="btn ghost" style="color:#fff" id="skip">Nee, bedankt</button></div>`:`<div style="margin-top:14px"><button class="btn y" id="toK">Verder naar je keuzes</button></div>`):''}</div>`}
+function answerEvent(c){const w=G.wk;w.answered=true;w.correct=c;if(G.mode==='spel'){const s=G.st[w.ev.d];s[1]++;if(c)s[0]++}w.ev.f(G,c);
+ if(w.offer==='bak'&&G.bak)w.offer=null;if(w.offer==='school'&&G.school)w.offer=null;route()}
+function vKeuze(){const w=G.wk,st=STAND[G.stand],bioOn=unl('bio');
+ const mo=[6,7,8].map(p=>`<tr><td>gewone wrap voor ${eur2(p)}</td><td class="r">${Math.round(vraagF(G.stand,p,false)*G.conc/10)*10} klanten</td></tr>`).join('')+(bioOn?[7,8,9].map(p=>`<tr><td>biowrap voor ${eur2(p)}</td><td class="r">${Math.round(vraagF(G.stand,p,true)*G.conc*G.bioT/10)*10} klanten</td></tr>`).join(''):'');
+ return`<div class="pop">${w.hint?`<div class="hint">${w.hint}</div>`:''}<div class="grid2" style="align-items:start"><div class="choices">
+ <div class="choice"><label for="gp">Verkoopprijs per wrap (excl. btw)</label><div class="row"><b>€</b><input id="gp" type="number" min="4" max="12" step="0.1" value="${G.prijs.toFixed(2)}" style="max-width:120px"></div><p class="small muted" id="gpi"></p></div>
+ <div class="choice"><label for="gi">Inkoop deze week</label><div class="row"><input id="gi" type="number" min="0" max="2000" step="10" value="${G.inkoop}" style="max-width:120px"><span>wraps</span></div><p class="small muted" id="gik"></p></div>
+ ${bioOn?`<div class="choice"><label>Ingrediënten</label><div class="seg" id="gb"><button data-v="0" class="${G.bio?'':'on'}">gewoon</button><button data-v="1" class="${G.bio?'on':''}">biologisch</button></div></div>`:''}
+ ${unl('h')?`<div class="choice"><label>Hulpkrachten (€400 per week per persoon)</label><div class="seg" id="gh">${[0,1,2].map(h=>`<button data-v="${h}" class="${G.h===h?'on':''}">${h}</button>`).join('')}</div></div>`:''}
+ ${unl('stand')?`<div class="choice"><label>Standplaats</label><div class="seg" id="gs">${Object.entries(STAND).map(([k,v])=>`<button data-v="${k}" class="${G.stand===k?'on':''}">${v.n} (€${v.huur+G.huurExtra})</button>`).join('')}</div></div>`:''}
+ </div><div class="card"><h3>Bron: marktonderzoek ${st.n}</h3><p class="small muted">Verwacht aantal klanten per week bij een gewone week, zonder gebeurtenissen.</p><div class="scroll"><table class="bron">${mo}</table></div>
+ <p class="small" id="gcap"></p><p class="small muted">Huur standplaats: ${eur(st.huur+G.huurExtra)} per week · verzekering €50 · afschrijving truck €100${G.bak?' · afschrijving bakplaat €25':''} · verpakking en gas ${eur2(G.varK)} per wrap.</p></div></div>
+ <div id="bioq"></div><div class="nav2"><span></span><button class="btn y" id="open">Open de truck voor week ${G.week}</button></div></div>`}
+function bindKeuze(){const up=()=>{const p=parseNum($('#gp').value)||0;$('#gpi').innerHTML=`Op het menubord: ${eur2(p*(1+G.btw))} inclusief ${Math.round(G.btw*100)}% btw`;
+  const i=parseInt($('#gi').value)||0;$('#gik').textContent=`Inkoopprijs ${eur2(ikp())} per wrap · totaal ${eur(i*ikp())}`;$('#gcap').innerHTML=`Met ${1+G.h} ${G.h?'werkenden':'werkende'} kun je deze week maximaal <b>${cap()} wraps</b> maken.`};
+ $('#gp').oninput=up;$('#gi').oninput=up;
+ const seg=(id,f)=>document.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{f(b.dataset.v);G.prijs=parseNum($('#gp').value)||G.prijs;G.inkoop=parseInt($('#gi').value)||0;route()});
+ if($('#gb'))seg('gb',v=>{G.bio=v==='1'});if($('#gh'))seg('gh',v=>{G.h=+v});if($('#gs'))seg('gs',v=>{G.stand=v});up();
+ $('#open').onclick=()=>{const p=parseNum($('#gp').value),i=parseInt($('#gi').value);if(!(p>=4&&p<=12)){alertBox('Kies een prijs tussen €4 en €12.');return}if(!(i>=0&&i<=2000)){alertBox('Kies een inkoop tussen 0 en 2000 wraps.');return}
+  G.prijs=r2(p);G.inkoop=i;
+  if(G.bio&&!G.bioChecked&&G.mode==='spel'){bioVraag();return}runWeek()}}
+function alertBox(t){$('#bioq').innerHTML=`<div class="fb f">${t}</div>`}
+function bioVraag(){const bw=r2(G.prijs-ikp());$('#bioq').innerHTML=`<div class="card pop" style="margin-top:14px"><h3>Eerst even rekenen</h3><p>Je kiest voor het eerst biologische ingrediënten (inkoopprijs ${eur2(ikp())} per wrap). <b>Bereken</b> je brutowinst per wrap bij een verkoopprijs van ${eur2(G.prijs)}.</p><div class="row"><b>€</b><input id="bans" type="text" inputmode="decimal" style="max-width:140px" aria-label="Brutowinst per wrap"><button class="btn" id="bchk">Controleer</button></div><div id="bfb"></div></div>`;
+ $('#bchk').onclick=()=>{const v=parseNum($('#bans').value);if(isNaN(v))return;const c=Math.abs(v-bw)<=.005;G.st[3][1]++;if(c)G.st[3][0]++;G.bioChecked=true;
+  $('#bfb').innerHTML=`<div class="fb ${c?'':'f'}"><b>${c?'Goed!':'Niet goed.'}</b> ${eur2(G.prijs)} − ${eur2(ikp())} = ${eur2(bw)}. Bij een gewone wrap voor dezelfde prijs was dat ${eur2(G.prijs-2.8-G.inkoopExtra)}.</div><button class="btn y" id="bgo" style="margin-top:10px">Open de truck</button>`;$('#bgo').onclick=runWeek;$('#bchk').disabled=true}}
+function runWeek(){const w=G.wk,p=G.prijs,ik=ikp();let vraag=Math.round(vraagF(G.stand,p,G.bio)*(G.bio?G.bioT:1)*G.conc*w.mult*w.noise);const c=cap();
+ const afzet=Math.min(vraag,G.inkoop,c);const om=r2(afzet*p),iw=r2(afzet*ik),bw=r2(om-iw);
+ const k=[['Huur standplaats',STAND[G.stand].huur+G.huurExtra],['Verzekering',50],['Afschrijving truck',100]];
+ if(G.bak&&G.week>G.bakFree)k.push(['Afschrijving bakplaat',25]);if(G.h)k.push(['Loon hulpkrachten',400*G.h]);k.push(['Verpakking en gas',r2(afzet*G.varK)]);
+ if(G.inkoop>afzet)k.push(['Weggegooide ingrediënten',r2((G.inkoop-afzet)*ik)]);w.een.forEach(e=>k.push(e));
+ const bk=r2(k.reduce((a,x)=>a+x[1],0)),nw=r2(bw-bk);G.kas=r2(G.kas+nw);
+ const mis=vraag-afzet,why=mis>0?(afzet===G.inkoop?'je ingrediënten waren op':'je kon niet sneller werken'):'';
+ G.hist.push({week:G.week,ev:w.ev?w.ev.t:'',stand:STAND[G.stand].n,p,bio:G.bio,vraag,afzet,om,iw,bw,k,bk,nw,mis,why,kas:G.kas});
+ G.boek=(G.mode==='spel'&&G.week%2===0)?{f:['omzet','bw','bk','nw'][Math.floor(G.R()*4)],done:false}:null;G.phase='result';route();window.scrollTo({top:0})}
+function vResult(){const h=G.hist[G.hist.length-1],b=G.boek;const val={omzet:h.om,bw:h.bw,bk:h.bk,nw:h.nw};
+ const cell=f=>b&&b.f===f&&!b.done?`<input id="bk" type="text" inputmode="decimal" style="max-width:120px" aria-label="${BOEK[f][1]}">`:eur(val[f]);
+ return`<div class="grid2 pop" style="align-items:start"><div class="card"><h3>Resultaat week ${h.week}</h3><p class="muted small">${h.stand} · ${h.bio?'biowraps':'gewone wraps'} voor ${eur2(h.p)} (excl. btw)</p>
+ <div class="scroll"><table class="bron"><caption>Bron: resultaat Wrap &amp; Roll, week ${h.week}</caption>
+ <tr><td>Afzet</td><td class="r">${h.afzet} wraps</td></tr><tr><td>Omzet</td><td class="r">${cell('omzet')}</td></tr><tr><td>Inkoopwaarde van de verkopen</td><td class="r">${eur(h.iw)}</td></tr><tr class="sum"><td>Brutowinst</td><td class="r">${cell('bw')}</td></tr>
+ ${h.k.map(x=>`<tr><td>${x[0]}</td><td class="r">${eur(x[1])}</td></tr>`).join('')}<tr class="sum"><td>Totaal bedrijfskosten</td><td class="r">${cell('bk')}</td></tr><tr class="sum"><td>Nettowinst</td><td class="r">${cell('nw')}</td></tr></table></div>
+ ${b&&!b.done?`<div class="hint">Boekhoudvraag: <b>bereken</b> zelf het lege vakje (${BOEK[b.f][1].toLowerCase()}). <button class="btn" id="bkc" style="margin-left:8px">Controleer</button></div>`:''}<div id="bkf">${b&&b.done?b.msg:''}</div></div>
+ <div><div class="kpis"><div class="kpi"><small>Klanten</small><b>${h.vraag}</b></div><div class="kpi"><small>Nettowinst</small><b style="color:${h.nw<0?'var(--tom)':'var(--ok)'}">${eur(h.nw)}</b></div></div>
+ ${h.mis>0?`<div class="hint">Je hebt ${h.mis} klanten moeten wegsturen, want ${h.why}.</div>`:''}${h.k.some(x=>x[0]==='Weggegooide ingrediënten')?'<div class="hint">Je hebt te veel ingekocht: de rest bederft en is weggegooid.</div>':''}
+ <div class="nav2"><span></span><button class="btn y" id="nextW" ${b&&!b.done?'disabled':''}>${G.week>=G.N?'Naar het eindrapport':'Naar week '+(G.week+1)}</button></div></div></div>`}
+function bindResult(){const b=G.boek;if(b&&!b.done)$('#bkc').onclick=()=>{const h=G.hist[G.hist.length-1],v=parseNum($('#bk').value),ans={omzet:h.om,bw:h.bw,bk:h.bk,nw:h.nw}[b.f];if(isNaN(v))return;
+  const c=Math.abs(v-ans)<=.5,s=G.st[BOEK[b.f][0]];s[1]++;if(c)s[0]++;b.done=true;
+  const uit={omzet:`${h.afzet} wraps × ${eur2(h.p)} per wrap = ${eur(h.om)}`,bw:`${eur(h.om)} − ${eur(h.iw)} = ${eur(h.bw)}`,bk:`${h.k.map(x=>eur(x[1])).join(' + ')} = ${eur(h.bk)}`,nw:`${eur(h.bw)} − ${eur(h.bk)} = ${eur(h.nw)}`}[b.f];
+  b.msg=`<div class="fb ${c?'':'f'}"><b>${c?'Goed!':'Niet goed.'}</b> ${uit}</div>`;route()};
+ $('#nextW').onclick=()=>{if(G.week>=G.N){G.phase='eind';G.week=G.N+1;if(G.mode==='spel')store.set('wr-done',true)}else{G.week++;startWeek()}route();window.scrollTo({top:0})}}
+const gameDone=()=>store.get('wr-done',false);
+function vEind(){const tot=r2(G.hist.reduce((a,h)=>a+h.nw,0)),worst=G.hist.reduce((a,h)=>h.nw<a.nw?h:a,G.hist[0]);let g=0,n=0;Object.values(G.st).forEach(([a,b])=>{g+=a;n+=b});const kp=n?g/n:0,goedN=tot>=1000*G.N,goedK=kp>=.7;
+ const titel=G.mode==='vrij'?'Vrij spelen afgerond':goedN&&goedK?'Ondernemer van het jaar':goedN?'Goede ondernemer, maar je vakkennis kan beter':goedK?'Slimme rekenaar, nu nog de winst':'Beginnend ondernemer';
+ const LD=['Afzet, omzet, marktaandeel','Btw','Brutowinst','Bedrijfskosten','Nettowinst','Arbeidsproductiviteit'];
+ return`<div class="pop"><div class="card"><span class="tag">${titel}</span><p class="big">${eur(tot)} nettowinst</p><p>in ${G.N} weken. Je kas is ${eur(G.kas)}.${G.mode==='spel'?` Vakkennis: <b>${Math.round(kp*100)}%</b>.`:''}</p>
+ ${G.mode==='spel'?`<div class="scroll"><table class="bron"><caption>Vakkennis per leerdoel</caption>${LD.map((l,i)=>{const[a,b]=G.st[i+1];return`<tr><td>${i+1}. ${l}</td><td class="r">${b?a+' van '+b:'–'}</td><td class="stars">${b?'★'.repeat(Math.round(3*a/b))+'☆'.repeat(3-Math.round(3*a/b)):''}</td></tr>`}).join('')}</table></div>`:''}
+ <div class="scroll"><table class="bron"><caption>Weekoverzicht</caption><tr><th>Week</th><th>Gebeurtenis</th><th class="r">Afzet</th><th class="r">Nettowinst</th></tr>${G.hist.map(h=>`<tr><td>${h.week}</td><td>${h.ev||'–'}</td><td class="r">${h.afzet}</td><td class="r">${eur(h.nw)}</td></tr>`).join('')}</table></div>
+ <h3>Terugblik</h3><p>Je laagste nettowinst had je in <b>week ${worst.week}</b> (${eur(worst.nw)}). Wat was daar de oorzaak? Kijk naar de gebeurtenis, je inkoop en je kosten. Wat zou je volgende keer anders doen?</p><textarea id="refl" aria-label="Terugblik"></textarea>
+ <div class="row" style="margin-top:12px"><button class="btn y" id="copy">Kopieer mijn resultaat</button><button class="btn ghost" id="again">Opnieuw spelen</button>${G.mode==='spel'?'<a class="btn ghost" style="text-decoration:none" href="#vrij">Vrij spelen</a>':''}<span id="cmsg" class="small"></span></div>
+ <p class="small muted">Je docent vraagt misschien om een screenshot van deze pagina.</p></div></div>`}
+function bindEind(){$('#again').onclick=()=>{newGame(G.mode);route()};$('#copy').onclick=async()=>{const tot=G.hist.reduce((a,h)=>a+h.nw,0);
+ const t=`Wrap & Roll ${G.mode==='vrij'?'(vrij spelen)':'eindspel'}${S.code?' · klascode '+S.code:''}\nTotale nettowinst: ${eur(tot)} in ${G.N} weken\n${G.mode==='spel'?'Vakkennis: '+kennis()+'\n':''}${G.hist.map(h=>`Week ${h.week}: ${eur(h.nw)}${h.ev?' ('+h.ev+')':''}`).join('\n')}\nTerugblik: ${$('#refl').value}`;
+ try{await navigator.clipboard.writeText(t);$('#cmsg').textContent='Gekopieerd!'}catch(e){$('#cmsg').textContent='Kopiëren lukt hier niet; maak een screenshot.'}}}
+function bindGame(){if(G.phase==='intro')$('#go').onclick=()=>{startWeek();route()};
+ if(G.phase==='event'){const e=G.wk.ev;if(G.mode!=='spel'&&!G.wk.answered){G.wk.answered=true;G.wk.correct=false;e.f(G,false);if(G.wk.offer==='bak'&&G.bak)G.wk.offer=null;if(G.wk.offer==='school'&&G.school)G.wk.offer=null;route();return}
+  document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>answerEvent(+b.dataset.e===e.q.a));
+  if($('#echk')){const go=()=>{const v=parseNum($('#eans').value);if(isNaN(v))return;answerEvent(Math.abs(v-e.q.a)<=.005)};$('#echk').onclick=go;$('#eans').onkeydown=k=>{if(k.key==='Enter')go()}}
+  if($('#buy'))$('#buy').onclick=()=>{if(G.wk.offer==='bak'){G.bak=true;G.bakFree=G.wk.free?G.week+1:0}else{G.school=true;G.wk.een.push(['Cursus snel werken',G.wk.free?100:200])}G.wk.offer=null;G.phase='keuze';route()};
+  if($('#skip'))$('#skip').onclick=()=>{G.wk.offer=null;G.phase='keuze';route()};if($('#toK'))$('#toK').onclick=()=>{G.phase='keuze';route()}}
+ if(G.phase==='keuze')bindKeuze();if(G.phase==='result')bindResult();if(G.phase==='eind')bindEind()}
+
+/* ---------- router ---------- */
+function route(){const h=(location.hash||'#start').slice(1);const app=$('#app');
+
+ let r=h;const m=h.match(/^level-([1-6])$/);
+ if(m){const n=+m[1];app.innerHTML=vLevel(n);bindLevel(n)}
+ else if(h==='spel'||h==='vrij'){app.innerHTML=vGame(h);if(!(h==='vrij'&&!S.vrij&&!gameDone()))bindGame()}
+
+ else{r='start';app.innerHTML=vStart();bindStart()}
+ renderNav(r)}
+window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0})});
+route();
+}
+</script>
+</body>
+</html>

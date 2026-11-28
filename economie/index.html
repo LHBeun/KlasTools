@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KlasTools – Economie</title>
+<style>
+/* VOICE: rustig en zakelijk; vakpagina voor collega's
+   IDEA: hetzelfde schoolbord als de startpagina, nu in de vakkleur van economie
+   PICTURE: per tool een grote kaart met een kleine illustratie en twee duidelijke knoppen
+   COLOUR and TYPE: mosterdgeel als vakkleur op antraciet; systeemlettertypes (offline)
+   LAYOUT: kop met kruimelpad, toolkaarten, daarna een vooruitblik */
+:root{color-scheme:light dark;--fh:ui-rounded,"SF Pro Rounded","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--fb:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+--bg:light-dark(#f3f1ec,#13171b);--card:light-dark(#fff,#1d2329);--ink:light-dark(#1c2127,#eef0f1);--soft:light-dark(#5b626c,#a8afb7);--line:light-dark(#e1ddd4,#313941);--mus:#f2b705;--mus2:light-dark(#fff1c2,#3a3220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+.head{background:var(--mus);color:#1c2127;padding:clamp(26px,4vw,52px) max(5vw,16px)}
+.in{max-width:1100px;margin:auto}.crumb{font-weight:700;font-size:15px}.crumb a{color:inherit}
+.head h1{font-size:clamp(36px,5vw,54px);font-weight:800;margin-top:8px}.head p{max-width:62ch;margin:0}
+main{padding:clamp(24px,4vw,48px) max(5vw,16px) 70px}
+.tool{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:26px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);align-items:center}
+@media(max-width:640px){.tool{grid-template-columns:minmax(0,1fr)}.tool svg{max-width:220px}}
+.tool svg{width:100%;height:auto}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.meta span{font-size:13.5px;font-weight:700;background:var(--mus2);padding:3px 11px;border-radius:999px;white-space:nowrap}
+.tool h2{font-size:30px}.tool p{margin:0 0 10px}.soft{color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:800 16px var(--fb);text-decoration:none;border-radius:14px;padding:12px 20px;min-height:48px;background:#1c2127;color:#fff}
+.btn.y{background:var(--mus);color:#1c2127}.btn:focus-visible{outline:3px solid #e04a3b;outline-offset:2px}
+.soon{margin-top:22px;border:2px dashed var(--line);border-radius:22px;padding:20px 24px}.soon h3{font-size:20px}
+footer{color:var(--soft);font-size:14px;text-align:center;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<div class="head"><div class="in"><div class="crumb"><a href="../">KlasTools</a> / Economie</div><h1>Economie</h1><p>Tools voor economie, gericht op het centraal examen en niet gebonden aan een lesmethode. Begrippen en formules komen uit de syllabus.</p></div></div>
+<main><div class="in">
+<article class="tool">
+ <svg viewBox="0 0 220 150" role="img" aria-label="Foodtruck"><ellipse cx="110" cy="138" rx="96" ry="7" fill="#0002"/><rect x="14" y="30" width="160" height="92" rx="14" fill="#f2b705"/><rect x="164" y="62" width="44" height="60" rx="10" fill="#f2b705"/><rect x="170" y="68" width="30" height="24" rx="5" fill="#bfe3f2"/><rect x="28" y="54" width="112" height="44" rx="7" fill="#2b2e38"/><path d="M22 48h128v12c0 4-7 4-7 0 0 4-7 4-7 0 0 4-7 4-7 0 0 4-7 4-7 0 0 4-7 4-7 0 0 4-7 4-7 0 0 4-7 4-7 0 0 4-7 4-7 0 0 4-7 4-7 0 0 4-7 4-7 0 0 4-7 4-7 0 0 4-7 4-7 0 0 4-7 4-7 0 0 4-7 4-7 0 0 4-7 4-7 0 0 4-7 4-7 0 0 4-7 4-7 0 0 4-7 4-7 0z" fill="#e04a3b"/><text x="86" y="44" text-anchor="middle" font-family="ui-rounded,Segoe UI,system-ui,sans-serif" font-weight="800" font-size="13" fill="#2b2e38">WRAP &amp; ROLL</text><g fill="#f3f1ea" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="9"><text x="36" y="76">Wrap</text><text x="132" y="76" text-anchor="end">€7,63</text><text x="36" y="90">Combimenu</text><text x="132" y="90" text-anchor="end">€10,90</text></g><circle cx="52" cy="124" r="14" fill="#2b2e38"/><circle cx="52" cy="124" r="6" fill="#c9c6bd"/><circle cx="172" cy="124" r="14" fill="#2b2e38"/><circle cx="172" cy="124" r="6" fill="#c9c6bd"/></svg>
+ <div><h2>Wrap &amp; Roll</h2>
+ <div class="meta"><span>mavo 4 (vmbo gl/tl)</span><span>examenstof EC/K/5A</span><span>± 3 lessen van 45 min</span><span>individueel of in tweetallen</span></div>
+ <p>Leerlingen worden eigenaar van een foodtruck. In zes levels leren ze omzet, btw, brutowinst, bedrijfskosten, nettowinst en arbeidsproductiviteit, steeds met uitleg, een uitgewerkt voorbeeld, redeneervragen en oefenvragen in examentaal. Daarna runnen ze de truck zes tot acht weken in een eindspel met gebeurtenissen.</p>
+ <p class="soft">Met klascode: de hele klas krijgt dezelfde gebeurtenissen, zodat je klassikaal kunt nabespreken.</p>
+ <div class="btns"><a class="btn y" href="wrap-en-roll.html">Speel de tool</a><a class="btn" href="wrap-en-roll-docent.html">🔒 Docentenhandleiding</a></div></div>
+</article>
+<div class="soon"><h3>Binnenkort</h3><p class="soft">Een webshopvariant met meer variabelen (verzendkosten, retouren, advertentiekosten, 21% btw) als differentiatie.</p></div>
+</div></main>
+<footer>KlasTools · gemaakt door L.H. Beun</footer>
+</body>
+</html>
