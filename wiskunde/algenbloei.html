@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De Algenbloei – wiskunde A</title>
+<style>
+/* VOICE: nuchter en nieuwsgierig, zoals een onderzoeker die met data een beslissing onderbouwt
+   IDEA: meetpunten van een plas; jouw model als lijn die je naar de punten trekt
+   PICTURE: grafieken met meetpunten, modelkeuze als knoppen, een GR-paneel altijd bij de hand
+   COLOUR and TYPE: diep inktblauw, algengroen accent; systeemlettertypes (offline)
+   LAYOUT: kopband, één kaart per stap; in het spel metingen links en model rechts */
+:root{color-scheme:light dark;--fh:ui-rounded,"SF Pro Rounded","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--fb:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+--bg:light-dark(#f6f4ef,#12161d);--card:light-dark(#fff,#1b212b);--ink:light-dark(#18202b,#eef1f4);--soft:light-dark(#5a6372,#a7b0bc);--line:light-dark(#e2ddd3,#2f3845);
+--ok:light-dark(#1f8a5b,#4fcf93);--ok2:light-dark(#dff4ea,#1c3329);--bad:#d9483b;--bad2:light-dark(#fbe3e0,#3b2220);--blue:#1b3a5c;--or:#3aa36b;--or2:light-dark(#dcf2e4,#1d3326);--sky:light-dark(#e3ecf6,#1c2633)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);line-height:1.1;text-wrap:balance;margin:0 0 .4em}h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+header{background:var(--blue);color:#fff;padding:10px max(4vw,14px);border-bottom:5px solid var(--or)}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1240px;margin:auto}
+.logo{font:700 23px var(--fh);color:#fff;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:9px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover{background:#ffffff22}nav a.on{background:#fff;color:var(--blue)}
+nav .lv{width:40px;justify-content:center;padding:0;background:#ffffff1a}nav .lv.done{background:var(--or);color:#fff}nav .lv.lock{opacity:.45}nav .lv.v6{outline:2px dashed #ffffff55;outline-offset:-2px}
+main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(4vw,14px) 80px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.btn{font:700 16px var(--fb);border:0;border-radius:12px;padding:12px 20px;min-height:46px;cursor:pointer;background:var(--blue);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.btn.o{background:var(--or);color:#fff}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.opt:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.muted{color:var(--soft)}.small{font-size:14px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:20px}
+.lvcard{display:block;text-decoration:none;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+.lvcard:hover{border-color:var(--or)}.lvcard b{font:700 19px var(--fh);display:block}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;font:700 17px var(--fh);margin-bottom:6px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--ok)}
+.steps{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0 18px}
+.steps button{width:30px;height:30px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--soft);font:700 12px var(--fb);cursor:pointer;padding:0}
+.steps button.cur{border-color:var(--ink);color:var(--ink)}.steps button.g{background:var(--ok2);border-color:var(--ok);color:var(--ok)}.steps button.f{background:var(--bad2);border-color:var(--bad);color:var(--bad)}
+.tag{display:inline-block;font-weight:700;font-size:13px;padding:3px 11px;border-radius:999px;background:var(--sky);margin-bottom:10px}.tag.ex{background:var(--or2)}
+.calc{background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:12px 16px;margin:12px 0;font-variant-numeric:tabular-nums}.calc div{padding:3px 0}
+.formula{font-weight:700;background:var(--sky);border-radius:10px;padding:9px 14px;margin:8px 0;display:inline-block}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.92em;line-height:1.25}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px 1px}.frac>span:last-child{padding:1px 4px 0}
+.bron{border-collapse:collapse;margin:10px 0;min-width:240px}.bron caption{text-align:left;font-weight:700;padding-bottom:6px}
+.bron td,.bron th{border:1px solid var(--line);padding:6px 12px;text-align:left}.bron .r{text-align:right;white-space:nowrap}.bron tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+.opts{display:grid;gap:8px;margin:14px 0}
+.opt{text-align:left;font:600 16px var(--fb);padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:46px}
+.opt:hover:not(:disabled){border-color:var(--or)}.opt.g{border-color:var(--ok);background:var(--ok2)}.opt.f{border-color:var(--bad);background:var(--bad2)}.opt:disabled{cursor:default}
+input[type=text],select,textarea{font:600 16px var(--fb);padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+textarea{width:100%;min-height:90px;resize:vertical}
+.fb{margin-top:14px;padding:12px 16px;border-radius:12px;border-left:6px solid var(--ok);background:var(--ok2)}.fb.f{border-color:var(--bad);background:var(--bad2)}.fb.n{border-color:var(--or);background:var(--or2)}
+.cv{font-size:15px;border-left:3px solid var(--soft);padding-left:12px;margin:8px 0}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.sl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 96px;gap:12px;align-items:center;margin:8px 0}.sl output{font-weight:700;text-align:right;white-space:nowrap}
+@media(max-width:560px){.sl{grid-template-columns:minmax(0,1fr) 86px}.sl input{grid-column:1/-1;grid-row:2}}
+input[type=range]{width:100%;accent-color:var(--or);height:30px}
+.gr{width:100%;height:auto;display:block;max-width:560px}.gr text{font:12px var(--fb);fill:currentColor}
+.big{font:700 clamp(30px,4vw,44px) var(--fh);white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0 18px}
+.kpi{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px}.kpi small{display:block;color:var(--soft);font-weight:700}.kpi b{font:700 22px var(--fh);white-space:nowrap}
+.kpi.bad b{color:var(--bad)}.kpi.ok b{color:var(--ok)}
+.event{background:var(--blue);color:#fff;border-radius:20px;padding:clamp(18px,3vw,30px)}
+.event .tag{background:var(--or);color:#fff}.event .opt{background:#ffffff12;color:#fff;border-color:#ffffff30}.event .opt.g{background:#1f8a5b66;border-color:#4fcf93}.event .opt.f{background:#d9483b66;border-color:#ff8a7d}.event .fb{color:var(--ink)}
+.choice{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}.choice label{font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{font:700 15px var(--fb);padding:9px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:42px}.seg button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.hint{background:var(--or2);border-radius:12px;padding:10px 14px;margin:8px 0;font-weight:600}
+.stars{color:var(--or);letter-spacing:2px;white-space:nowrap}.lock{font-size:13px;font-weight:700;color:var(--bad)}
+.raming{background:var(--sky);border-radius:14px;padding:12px 16px;margin-top:12px}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .3s ease}@keyframes pop{from{transform:translateY(6px);opacity:0}}}
+@media(max-width:600px){table{font-size:13px}}
+.event .btn:not(.o){background:#fff;color:var(--blue);border:2px solid #fff}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.sorts{display:grid;gap:8px;margin:12px 0}.sortrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:8px 12px}
+@media(max-width:620px){.sortrow{grid-template-columns:minmax(0,1fr)}}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;margin:10px 0}.chk{background:var(--bg);border-radius:10px;padding:8px 12px;font-weight:600;cursor:pointer}
+.seg button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.grbtn{position:fixed;right:18px;bottom:18px;z-index:50;font:800 16px var(--fh);background:var(--blue);color:#fff;border:3px solid var(--or);border-radius:14px;padding:12px 18px;cursor:pointer;box-shadow:0 8px 20px #0004}
+.grp{position:fixed;right:18px;bottom:80px;z-index:50;width:min(420px,calc(100vw - 36px));max-height:calc(100vh - 110px);overflow:auto;background:var(--card);border:2px solid var(--blue);border-radius:18px;padding:14px 16px;box-shadow:0 14px 40px #0005}
+.grp label{display:block;margin:6px 0}.grp .row label{display:inline-block}.grp input[type=text]{min-height:38px;padding:6px 8px;font-size:15px}.grp #y1,.grp #y2{width:calc(100% - 46px)}.grp .btn{min-height:38px;padding:6px 12px;font-size:14px;margin-top:6px}
+.grp .seg{margin:8px 0}
+</style>
+</head>
+<body>
+<header><div class="top"><a class="logo" href="#start">De Algenbloei</a><nav id="nav"></nav></div></header>
+<main id="app"></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const nf=(n,d)=>new Intl.NumberFormat('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
+const r2=n=>Math.round(n*100)/100;
+const p1=n=>(n<0?'−':'')+nf(Math.abs(n),1);
+const F=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parseNum(s){s=String(s).replace(/[€%\s]/g,'').replace('−','-');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return Number(s)}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const MC3=['stijgt','daalt','blijft gelijk'],MC3m=['stijgen','dalen','blijven gelijk'];
+const tbl=(cap,rows)=>`<div class="scroll"><table class="bron"><caption>${cap}</caption>${rows.map(r=>`<tr${r[2]?' class="sum"':''}><td>${r[0]}</td><td class="r">${r[1]}</td></tr>`).join('')}</table></div>`;
+const cv=items=>`<div class="cv"><b>Een juiste uitleg bevat:</b><br>${items.map(i=>'• '+i+' (1)').join('<br>')}</div>`;
+function graph(o){const W=340,H=240,L=46,R=14,T=14,B=38;const X=x=>L+(W-L-R)*(x-o.x[0])/(o.x[1]-o.x[0]),Y=y=>H-B-(H-T-B)*(y-o.y[0])/(o.y[1]-o.y[0]);
+ let s=`<svg class="gr" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria||'grafiek'}"><path d="M${L} ${T}V${H-B}H${W-R}" stroke="currentColor" opacity=".5" fill="none"/>`;
+ s+=`<text x="${W-R}" y="${H-8}" text-anchor="end">${o.xl}</text><text x="8" y="${T+4}">${o.yl}</text>`;
+ (o.ticks||[]).forEach(t=>{if(t.ax==='x')s+=`<text x="${X(t.v)}" y="${H-B+15}" text-anchor="middle" opacity=".75">${t.l}</text><path d="M${X(t.v)} ${H-B}v4" stroke="currentColor" opacity=".5"/>`;else s+=`<text x="${L-6}" y="${Y(t.v)+4}" text-anchor="end" opacity=".75">${t.l}</text><path d="M${L} ${Y(t.v)}h-4" stroke="currentColor" opacity=".5"/>`});
+ (o.lines||[]).forEach(l=>{const d=l.p.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('');s+=`<path d="${d}" stroke="${l.c}" stroke-width="${l.w||3}" fill="none" ${l.dash?'stroke-dasharray="5 5"':''} opacity="${l.op||1}"/>`;if(l.lab){const q=l.p[l.p.length-1];s+=`<text x="${Math.min(X(q[0])+4,W-30)}" y="${Math.max(Y(q[1])-6,T+10)}" fill="${l.c}" style="fill:${l.c};font-weight:700">${l.lab}</text>`}});
+ (o.pts||[]).forEach(q=>{s+=`<path d="M${X(q[0])} ${Y(q[1])}V${H-B}M${X(q[0])} ${Y(q[1])}H${L}" stroke="currentColor" stroke-dasharray="3 4" opacity=".45"/><circle cx="${X(q[0])}" cy="${Y(q[1])}" r="6" fill="#e8762c" stroke="#fff" stroke-width="2"/>`;if(q[2])s+=`<text x="${X(q[0])+9}" y="${Y(q[1])+16}" style="font-weight:700">${q[2]}</text>`});
+ return s+(o.extra?o.extra(X,Y):'')+'</svg>'}
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+
+/* ---------- wiskunde: formuleparser en GR-paneel (gedeeld) ---------- */
+function parseF(src){/* geeft functie f(x) of gooit een fout; ondersteunt + - * / ^ ( ) x, e, pi, sqrt, wortel, ln, log, sin, cos, abs, decimale komma, impliciete vermenigvuldiging */
+ const s=String(src).toLowerCase().replace(/\s+/g,'').replace(/,/g,'.').replace(/·|×/g,'*').replace(/−/g,'-').replace(/√/g,'sqrt').replace(/²/g,'^2').replace(/³/g,'^3');
+ const T=[];let i=0;while(i<s.length){const c=s[i];
+  if(/[0-9.]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;T.push({t:'n',v:parseFloat(s.slice(i,j))});i=j;continue}
+  if(/[a-z]/.test(c)){let j=i;while(j<s.length&&/[a-z]/.test(s[j]))j++;let w=s.slice(i,j);
+   /* splits "xx", "2x" al gedaan; herken functies en constanten */
+   while(w.length){const m=['sqrt','wortel','ln','log','sin','cos','abs','pi','e','x'].find(k=>w.startsWith(k));if(!m)throw new Error('onbekend: '+w);T.push(['pi','e','x'].includes(m)?{t:'v',v:m}:{t:'f',v:m});w=w.slice(m.length)}i=j;continue}
+  if('+-*/^()'.includes(c)){T.push({t:'o',v:c});i++;continue}throw new Error('onbekend teken: '+c)}
+ /* impliciete vermenigvuldiging */
+ const U=[];T.forEach((t,k)=>{const p=U[U.length-1];if(p&&(p.t==='n'||p.t==='v'||(p.t==='o'&&p.v===')'))&&(t.t==='n'||t.t==='v'||t.t==='f'||(t.t==='o'&&t.v==='(')))U.push({t:'o',v:'*'});U.push(t)});
+ let p=0;const peek=()=>U[p],eat=v=>{if(!U[p]||U[p].v!==v)throw new Error('verwacht '+v);p++};
+ const F={sqrt:Math.sqrt,wortel:Math.sqrt,ln:Math.log,log:Math.log10,sin:Math.sin,cos:Math.cos,abs:Math.abs};
+ function expr(){let n=term();while(peek()&&(peek().v==='+'||peek().v==='-')){const o=U[p++].v,m=term(),a=n;n=o==='+'?x=>a(x)+m(x):x=>a(x)-m(x)}return n}
+ function term(){let n=unary();while(peek()&&(peek().v==='*'||peek().v==='/')){const o=U[p++].v,m=unary(),a=n;n=o==='*'?x=>a(x)*m(x):x=>a(x)/m(x)}return n}
+ function unary(){if(peek()&&peek().v==='-'){p++;const m=unary();return x=>-m(x)}if(peek()&&peek().v==='+'){p++;return unary()}return power()}
+ function power(){const b=atom();if(peek()&&peek().v==='^'){p++;const e=unary();return x=>Math.pow(b(x),e(x))}return b}
+ function atom(){const t=U[p++];if(!t)throw new Error('formule onvolledig');if(t.t==='n'){const v=t.v;return()=>v}
+  if(t.t==='v'){if(t.v==='x')return x=>x;const v=t.v==='pi'?Math.PI:Math.E;return()=>v}
+  if(t.t==='f'){const f=F[t.v];const a=atom();return x=>f(a(x))}
+  if(t.v==='('){const n=expr();eat(')');return n}throw new Error('onverwacht: '+t.v)}
+ const f=expr();if(p<U.length)throw new Error('onverwacht einde');return f}
+const fmt=(v,d=2)=>isFinite(v)?nf(v,Math.abs(v)>=1000?0:d):'–';
+function solveAll(f,a,b,n=600){/* nulpunten van f op [a,b] via tekenwissels en bisectie */const r=[];let x0=a,y0=f(a);for(let k=1;k<=n;k++){const x1=a+(b-a)*k/n,y1=f(x1);if(isFinite(y0)&&isFinite(y1)&&y0*y1<=0&&Math.abs(y1-y0)<1e6){let lo=x0,hi=x1;for(let it=0;it<60;it++){const m=(lo+hi)/2;if(f(lo)*f(m)<=0)hi=m;else lo=m}const z=(lo+hi)/2;if(!r.length||Math.abs(z-r[r.length-1])>(b-a)/n)r.push(z)}x0=x1;y0=y1}return r}
+const binom=(n,k)=>{if(k<0||k>n)return 0;let c=1;for(let i=1;i<=k;i++)c=c*(n-k+i)/i;return c};
+const binompdf=(n,p,k)=>binom(n,k)*Math.pow(p,k)*Math.pow(1-p,n-k);
+const binomcdf=(n,p,k)=>{let s=0;for(let i=0;i<=Math.min(k,n);i++)s+=binompdf(n,p,i);return s};
+const erf=x=>{const t=1/(1+0.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return x>=0?y:-y};
+const normcdf=(a,b,mu,s)=>0.5*(erf((b-mu)/(s*Math.SQRT2))-erf((a-mu)/(s*Math.SQRT2)));
+function plotF(fs,win,opt={}){/* fs: [{f,c,lab,dash}], win: [xmin,xmax,ymin,ymax] */const[x0,x1,y0,y1]=win;const W=360,H=250,L=36,R=10,T=10,B=28;const X=x=>L+(W-L-R)*(x-x0)/(x1-x0),Y=y=>H-B-(H-T-B)*(y-y0)/(y1-y0);
+ let s=`<svg class="gr" viewBox="0 0 ${W} ${H}" role="img" aria-label="${opt.aria||'grafiek'}">`;
+ if(opt.grid!==false){const sx=niceStep(x1-x0),sy=niceStep(y1-y0);for(let gx=Math.ceil(x0/sx)*sx;gx<=x1+1e-9;gx+=sx)s+=`<path d="M${X(gx)} ${T}V${H-B}" stroke="currentColor" opacity=".08"/><text x="${X(gx)}" y="${H-B+14}" text-anchor="middle" opacity=".7" style="font-size:10px">${+gx.toFixed(6)}</text>`;for(let gy=Math.ceil(y0/sy)*sy;gy<=y1+1e-9;gy+=sy)s+=`<path d="M${L} ${Y(gy)}H${W-R}" stroke="currentColor" opacity=".08"/><text x="${L-4}" y="${Y(gy)+3}" text-anchor="end" opacity=".7" style="font-size:10px">${+gy.toFixed(6)}</text>`}
+ if(y0<0&&y1>0)s+=`<path d="M${L} ${Y(0)}H${W-R}" stroke="currentColor" opacity=".55"/>`;if(x0<0&&x1>0)s+=`<path d="M${X(0)} ${T}V${H-B}" stroke="currentColor" opacity=".55"/>`;
+ s+=`<path d="M${L} ${T}V${H-B}H${W-R}" stroke="currentColor" opacity=".4" fill="none"/>`;
+ (opt.asym||[]).forEach(a=>{s+=a.x!=null?`<path d="M${X(a.x)} ${T}V${H-B}" stroke="${a.c||'#888'}" stroke-dasharray="5 4"/>`:`<path d="M${L} ${Y(a.y)}H${W-R}" stroke="${a.c||'#888'}" stroke-dasharray="5 4"/>`});
+ fs.forEach(F=>{let d='',pen=false;const n=300;for(let k=0;k<=n;k++){const x=x0+(x1-x0)*k/n,y=F.f(x);if(!isFinite(y)||y<y0-(y1-y0)*2||y>y1+(y1-y0)*2){pen=false;continue}const yy=Math.max(y0-(y1-y0)*.2,Math.min(y1+(y1-y0)*.2,y));d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(yy).toFixed(1);pen=true}
+  s+=`<path d="${d}" stroke="${F.c}" stroke-width="${F.w||3}" fill="none" ${F.dash?'stroke-dasharray="6 5"':''} opacity="${F.op||1}" clip-path="url(#clp)"/>`});
+ (opt.pts||[]).forEach(q=>{s+=`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="${q[3]||4.5}" fill="${q[2]||'#e8762c'}" stroke="#fff" stroke-width="1.5"/>`});
+ return s.replace('<svg',`<svg`)+`<defs><clipPath id="clp"><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}"/></clipPath></defs></svg>`}
+function niceStep(r){const raw=r/8,m=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/m;return(f<1.5?1:f<3.5?2:f<7.5?5:10)*m}
+/* GR-paneel: zwevend, blijft bestaan tussen schermen */
+function initGR(){if(document.getElementById('grp'))return;document.body.insertAdjacentHTML('beforeend',`<button id="grbtn" class="grbtn" aria-expanded="false">GR</button><aside id="grp" class="grp" hidden><div class="row" style="justify-content:space-between"><b>GR-paneel</b><button class="btn ghost" id="grx" style="min-height:34px;padding:4px 10px">Sluiten</button></div>
+ <div class="seg" id="grtab"><button data-t="g" class="on">Grafiek</button><button data-t="b">Binomiaal</button><button data-t="n">Normaal</button></div>
+ <div id="grg"><label class="small">Y1 = <input id="y1" type="text" value="" placeholder="bijv. 120*1,15^x"></label><label class="small">Y2 = <input id="y2" type="text" value="" placeholder="bijv. 500"></label>
+ <div class="row small"><label>x van <input id="wx0" type="text" value="0" style="width:64px"></label><label>tot <input id="wx1" type="text" value="10" style="width:64px"></label><label>y van <input id="wy0" type="text" value="0" style="width:64px"></label><label>tot <input id="wy1" type="text" value="100" style="width:64px"></label></div>
+ <div class="row"><button class="btn" id="grplot">Plot</button><button class="btn ghost" id="grtab2">Tabel</button><button class="btn ghost" id="grint">Snijpunt Y1 = Y2</button><button class="btn ghost" id="grmax">Max/min Y1</button></div><div id="grout"></div></div>
+ <div id="grb" hidden><div class="row small"><label>n <input id="bn" type="text" value="10" style="width:60px"></label><label>p <input id="bp" type="text" value="0,5" style="width:70px"></label><label>k <input id="bk" type="text" value="3" style="width:60px"></label></div><div class="row"><button class="btn" id="bpdf">binompdf: P(X = k)</button><button class="btn ghost" id="bcdf">binomcdf: P(X ≤ k)</button></div><div id="bout" class="calc"></div></div>
+ <div id="grn" hidden><div class="row small"><label>μ <input id="nm" type="text" value="100" style="width:70px"></label><label>σ <input id="ns" type="text" value="15" style="width:70px"></label><label>van <input id="na" type="text" value="-1e99" style="width:80px"></label><label>tot <input id="nb" type="text" value="110" style="width:80px"></label></div><div class="row"><button class="btn" id="ncdf">normalcdf</button></div><div id="nout" class="calc"></div></div>
+ <p class="small muted">Zoals de grafische rekenmachine op het examen. Gebruik bij "Bereken exact" of "Toon algebraïsch aan" geen GR.</p></aside>`);
+ const g=id=>document.getElementById(id),num=id=>{try{return parseF(g(id).value.replace(/^-?1e99$/,m=>m[0]==='-'?'-1000000000':'1000000000'))(0)}catch(e){return NaN}};
+ const tg=()=>{const h=g('grp').hidden;g('grp').hidden=!h;g('grbtn').setAttribute('aria-expanded',h)};g('grbtn').onclick=tg;g('grx').onclick=tg;
+ document.querySelectorAll('#grtab [data-t]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#grtab [data-t]').forEach(x=>x.classList.toggle('on',x===b));g('grg').hidden=b.dataset.t!=='g';g('grb').hidden=b.dataset.t!=='b';g('grn').hidden=b.dataset.t!=='n'});
+ const fs=()=>{const r=[];['y1','y2'].forEach((id,i)=>{const v=g(id).value.trim();if(v)r.push({f:parseF(v),c:i?'#e8762c':'#2471a3'})});return r};
+ const win=()=>[num('wx0'),num('wx1'),num('wy0'),num('wy1')];
+ const err=e=>{g('grout').innerHTML=`<div class="fb f">Kan de formule niet lezen: ${esc(e.message)}</div>`};
+ g('grplot').onclick=()=>{try{g('grout').innerHTML=plotF(fs(),win(),{aria:'GR-grafiek'})}catch(e){err(e)}};
+ g('grtab2').onclick=()=>{try{const F=fs(),[a,b]=win(),st=niceStep(b-a);let h='<div class="scroll"><table class="bron"><tr><th>x</th>'+F.map((_,i)=>`<th class="r">Y${i+1}</th>`).join('')+'</tr>';for(let x=a;x<=b+1e-9;x+=st)h+=`<tr><td>${+x.toFixed(6)}</td>${F.map(f=>`<td class="r">${fmt(f.f(x),3)}</td>`).join('')}</tr>`;g('grout').innerHTML=h+'</table></div>'}catch(e){err(e)}};
+ g('grint').onclick=()=>{try{const F=fs();if(F.length<2){g('grout').innerHTML='<div class="fb n">Vul Y1 en Y2 in.</div>';return}const[a,b]=win();const z=solveAll(x=>F[0].f(x)-F[1].f(x),a,b);g('grout').innerHTML=plotF(F,win(),{pts:z.map(x=>[x,F[0].f(x)])})+`<div class="calc">${z.length?z.map(x=>`<div>snijpunt: x = <b>${fmt(x,4)}</b>, y = ${fmt(F[0].f(x),4)}</div>`).join(''):'<div>Geen snijpunt in dit venster.</div>'}</div>`}catch(e){err(e)}};
+ g('grmax').onclick=()=>{try{const F=fs(),[a,b]=win(),f=F[0].f;let mx=-Infinity,mn=Infinity,xmx=a,xmn=a;for(let k=0;k<=4000;k++){const x=a+(b-a)*k/4000,y=f(x);if(!isFinite(y))continue;if(y>mx){mx=y;xmx=x}if(y<mn){mn=y;xmn=x}}g('grout').innerHTML=plotF(F,win(),{pts:[[xmx,mx],[xmn,mn,'#2471a3']]})+`<div class="calc"><div>maximum in het venster: y = <b>${fmt(mx,4)}</b> bij x = ${fmt(xmx,4)}</div><div>minimum in het venster: y = <b>${fmt(mn,4)}</b> bij x = ${fmt(xmn,4)}</div><div class="small muted">Ligt het extreem op de rand van het venster, dan is het geen top.</div></div>`}catch(e){err(e)}};
+ g('bpdf').onclick=()=>{const n=Math.round(num('bn')),p=num('bp'),k=Math.round(num('bk'));g('bout').innerHTML=`P(X = ${k}) = <b>${fmt(binompdf(n,p,k),4)}</b>`};
+ g('bcdf').onclick=()=>{const n=Math.round(num('bn')),p=num('bp'),k=Math.round(num('bk'));g('bout').innerHTML=`P(X ≤ ${k}) = <b>${fmt(binomcdf(n,p,k),4)}</b>`};
+ g('ncdf').onclick=()=>{const a=num('na'),b=num('nb');const sh=v=>v<=-1e8?'−∞':v>=1e8?'∞':fmt(v,2);g('nout').innerHTML=`P(${sh(a)} < X < ${sh(b)}) = <b>${fmt(normcdf(a,b,num('nm'),num('ns')),4)}</b>`}}
+
+/* ================= De Algenbloei – groeimodellen (wiskunde A) ================= */
+const CFG={pre:'ab',games:[{h:'spel',lab:'De algenbloei'}],vStart:()=>vStart(),bindStart:()=>bindStart(),game:h=>({html:vGame(),bind:bindGame})};
+let S=Object.assign({code:'',drempel:false},store.get('ab-set',{}));
+function parseCode(c){const m=String(c).trim().toUpperCase().match(/^([A-Z0-9]{1,10})-G(D?)$/);if(!m)return null;return{code:m[0],drempel:!!m[2]}}
+const tab=(cap,head,rows)=>`<div class="scroll"><table class="bron"><caption>${cap}</caption><tr>${head.map(h=>`<th class="r">${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(v=>`<td class="r">${v}</td>`).join('')}</tr>`).join('')}</table></div>`;
+
+const L=[
+{n:1,titel:'Lineaire groei',doel:'Je kunt lineaire groei herkennen in een tabel en de formule N = b + a · t opstellen en gebruiken.',steps:[
+ {t:'uitleg',h:'Elke stap evenveel erbij',b:`<p>Bij <b>lineaire groei</b> komt er per tijdseenheid steeds <b>dezelfde hoeveelheid</b> bij (of af). De grafiek is een rechte lijn.</p><div class="formula">N = b + a · t</div><p><b>b</b> is de beginwaarde (de waarde bij t = 0) en <b>a</b> de toename per tijdseenheid: de <b>richtingscoëfficiënt</b>. Bij een afname is a negatief.</p>`},
+ {t:'uitleg',h:'Herkennen in een tabel',b:`<p>Bereken in een tabel met gelijke tijdstappen steeds het <b>verschil</b> tussen twee opeenvolgende waarden. Zijn de verschillen (ongeveer) gelijk, dan is er sprake van lineaire groei.</p><div class="formula">a = ${F('verschil in N','verschil in t')}</div>`},
+ {t:'voorbeeld',h:'Voorbeeld: een spaarpot',b:`${tab('Bron: inhoud van een spaarpot',['week','0','1','2','3'],[['bedrag (€)','35','47','59','71']])}<div class="calc"><div>verschillen: 47 − 35 = 12, 59 − 47 = 12, 71 − 59 = 12 → gelijk, dus lineair</div><div>a = 12 euro per week, b = 35 euro</div><div>formule: N = 35 + 12 · t</div><div>na 10 weken: N = 35 + 12 · 10 = 155 euro</div></div>`},
+ {t:'q',k:'r',q:{type:'mc',p:'In de formule N = 200 + 15 · t wordt de 15 vervangen door 25. Wat gebeurt er met de steilheid van de grafiek?',o:['die wordt groter','die wordt kleiner','die blijft gelijk'],a:0,fb:'De richtingscoëfficiënt is groter: de lijn loopt steiler.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'In de formule N = 200 + 15 · t wordt de 200 vervangen door 300. Wat gebeurt er met de steilheid van de grafiek?',o:['die wordt groter','die wordt kleiner','die blijft gelijk'],a:2,fb:'De beginwaarde verandert; de lijn schuift omhoog maar blijft even steil.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'In een tabel met gelijke tijdstappen zijn de verschillen tussen opeenvolgende waarden −8, −8, −8. Welk soort groei is dit?',o:['lineaire toename','lineaire afname','exponentiële afname'],a:1,fb:'Steeds evenveel eraf: een lineaire afname met a = −8.'}},
+ {t:'verken',w:'w1',h:'Lijn verschuiven',x:'Verander a en b, en kijk wat er met de lijn gebeurt.'},
+ {t:'q',k:'o',q:{type:'num',p:`${tab('Bron: aantal leden van een sportclub',['jaar','0','1','2','3'],[['leden','420','438','456','474']])}<b>Bereken</b> de toename per jaar.`,a:18,post:'leden per jaar',fb:`<div class="calc"><div>438 − 420 = 18, 456 − 438 = 18, 474 − 456 = 18</div></div>`}},
+ {t:'q',k:'o',q:{type:'num',p:'Voor dezelfde sportclub geldt N = 420 + 18 · t, met t in jaren.<br><b>Bereken</b> na hoeveel jaar de club voor het eerst meer dan 600 leden heeft.',a:11,post:'jaar',fb:`<div class="calc"><div>420 + 18 · t = 600 → 18 · t = 180 → t = 10</div><div>na 10 jaar zijn het precies 600 leden; "meer dan 600" geldt voor het eerst na 11 jaar</div></div>`}},
+ {t:'q',k:'o',q:{type:'num',p:'Een kaars is 24 cm lang en brandt 1,5 cm per uur korter.<br><b>Bereken</b> na hoeveel uur de kaars op is.',a:16,post:'uur',fb:`<div class="calc"><div>L = 24 − 1,5 · t = 0 → t = ${F('24 cm','1,5 cm per uur')} = 16 uur</div></div>`}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. Een lijn gaat door de punten (3, 50) en (8, 90). <b>Geef</b> de formule van deze lijn in de vorm N = b + a · t.',m:`<div class="calc"><div>a = ${F('90 − 50','8 − 3')} = ${F('40','5')} = 8</div><div>50 = b + 8 · 3 → b = 26</div><div>N = 26 + 8 · t</div></div>${cv(['a = 8 berekend','b = 26 berekend en de formule opgeschreven'])}`}}]},
+
+{n:2,titel:'Exponentiële groei',doel:'Je kunt exponentiële groei herkennen, de groeifactor bepalen en de formule N = b · gᵗ gebruiken.',steps:[
+ {t:'uitleg',h:'Elke stap met hetzelfde getal vermenigvuldigen',b:`<p>Bij <b>exponentiële groei</b> wordt de hoeveelheid per tijdseenheid steeds met <b>hetzelfde getal</b> vermenigvuldigd: de <b>groeifactor</b> g.</p><div class="formula">N = b · g<sup>t</sup></div><p>b is de beginwaarde. Is g groter dan 1, dan is er sprake van groei; ligt g tussen 0 en 1, dan van afname (verval).</p>`},
+ {t:'uitleg',h:'Groeifactor en percentage',b:`<p>Een toename van p% per tijdseenheid hoort bij de groeifactor</p><div class="formula">g = 1 + ${F('p','100')}</div><p>Een toename van 15% geeft g = 1,15. Een afname van 8% geeft g = 1 − 0,08 = 0,92.</p><p>In een tabel met gelijke tijdstappen herken je exponentiële groei aan gelijke <b>quotiënten</b>: deel steeds een waarde door de vorige.</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: een bacteriekweek',b:`${tab('Bron: aantal bacteriën (× 1000)',['uur','0','1','2','3'],[['aantal','40','52','67,6','87,9']])}<div class="calc"><div>quotiënten: ${F('52','40')} = 1,3, ${F('67,6','52')} = 1,3, ${F('87,9','67,6')} ≈ 1,3 → exponentieel</div><div>g = 1,3 per uur: een toename van 30% per uur</div><div>N = 40 · 1,3<sup>t</sup> (× 1000)</div><div>na 8 uur: N = 40 · 1,3<sup>8</sup> ≈ 326 (× 1000)</div></div>`},
+ {t:'q',k:'r',q:{type:'mc',p:'Bij N = 500 · 1,08ᵗ wordt de groeifactor 1,12. Wat gebeurt er met N na 10 tijdseenheden?',o:['die wordt groter','die wordt kleiner','die blijft gelijk'],a:0,fb:'Een grotere groeifactor: per stap komt er meer bij.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'Bij N = 500 · 0,9ᵗ wordt de groeifactor 0,8. Wat gebeurt er met de snelheid waarmee N afneemt?',o:['die wordt groter','die wordt kleiner','die blijft gelijk'],a:0,fb:'Bij g = 0,8 gaat er per stap 20% af in plaats van 10%.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'Een hoeveelheid groeit 5% per jaar. Na een paar jaar groeit ze per jaar …',o:['met steeds meer stuks','met steeds evenveel stuks','met steeds minder stuks'],a:0,fb:'5% van een grotere hoeveelheid is meer: de toename in stuks groeit mee. Dat is het verschil met lineaire groei.'}},
+ {t:'verken',w:'w2',h:'Lineair tegenover exponentieel',x:'Beide beginnen bij dezelfde waarde. Wie wint, en wanneer?'},
+ {t:'q',k:'o',q:{type:'num',p:'Een hoeveelheid neemt elk jaar met 6,5% af.<br><b>Geef</b> de groeifactor per jaar.',a:0.935,tol:.0005,post:'',fb:`<div class="calc"><div>g = 1 − ${F('6,5','100')} = 0,935</div></div>`}},
+ {t:'q',k:'o',q:{type:'num',p:'Een stad heeft 82 000 inwoners en groeit met 2,4% per jaar.<br><b>Bereken</b> het aantal inwoners na 15 jaar. Rond af op duizendtallen.',a:117000,tol:500,post:'inwoners',fb:`<div class="calc"><div>N = 82 000 · 1,024<sup>15</sup> ≈ 117 034 → ongeveer 117 000 inwoners</div></div>`}},
+ {t:'q',k:'o',q:{type:'sort',p:'Welk soort groei past bij de tabel? Alle tabellen hebben stappen van 1 jaar.',cats:['lineair','exponentieel','geen van beide'],items:[['30, 36, 43,2, 51,84',1],['30, 36, 42, 48',0],['30, 36, 40, 42',2],['200, 180, 160, 140',0],['200, 180, 162, 145,8',1]],fb:'Gelijke verschillen: lineair. Gelijke quotiënten: exponentieel.'}},
+ {t:'q',k:'o',q:{type:'num',p:`${tab('Bron: aantal volgers van een account',['maand','0','1','2'],[['volgers','2500','2900','3364']])}<b>Bereken</b> het groeipercentage per maand.`,a:16,post:'%',fb:`<div class="calc"><div>${F('2900','2500')} = 1,16 en ${F('3364','2900')} = 1,16</div><div>g = 1,16 → 16% per maand</div></div>`}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. <b>Toon aan</b> dat een toename van 10% per jaar, twee jaar achter elkaar, samen een toename van 21% is en niet van 20%.',m:`<div class="calc"><div>na twee jaar: 1,10 · 1,10 = 1,21</div><div>groeifactor 1,21 hoort bij een toename van 21%</div><div>de tweede 10% wordt berekend over een al grotere hoeveelheid</div></div>${cv(['1,10² = 1,21 berekend','conclusie: 21% (de tweede toename is over het grotere bedrag)'])}`}}]},
+
+{n:3,titel:'Verdubbelen, halveren en omrekenen',doel:'Je kunt verdubbelingstijd en halveringstijd berekenen en een groeifactor omrekenen naar een andere tijdseenheid.',steps:[
+ {t:'uitleg',h:'Verdubbelingstijd en halveringstijd',b:`<p>De <b>verdubbelingstijd</b> is de tijd waarin een exponentieel groeiende hoeveelheid twee keer zo groot wordt. Die is steeds even lang, ongeacht de beginwaarde.</p><p>Je berekent hem door de vergelijking g<sup>t</sup> = 2 op te lossen. Met de GR: plot Y1 = g<sup>x</sup> en Y2 = 2 en bepaal het snijpunt. Bij afname los je g<sup>t</sup> = 0,5 op: de <b>halveringstijd</b>.</p><p>Is de verdubbelingstijd T bekend, dan is de groeifactor per tijdseenheid g = 2<sup>1/T</sup>.</p>`},
+ {t:'uitleg',h:'Groeifactor omrekenen',b:`<p>Is de groeifactor per <b>dag</b> g, dan is die per week g<sup>7</sup>: zeven keer achter elkaar met g vermenigvuldigen.</p><p>Andersom: is de groeifactor per week G, dan is die per dag G<sup>1/7</sup>.</p><div class="formula">g<sub>dag</sub> = (g<sub>week</sub>)<sup>${F('1','7')}</sup></div>`},
+ {t:'voorbeeld',h:'Voorbeeld: verdubbelingstijd en omrekenen',b:`<p>Een hoeveelheid groeit met 9% per jaar.</p><div class="calc"><div>verdubbelingstijd: 1,09<sup>t</sup> = 2 → met de GR (snijpunt van Y1 = 1,09<sup>x</sup> en Y2 = 2): t ≈ 8,04 jaar</div><div>groeifactor per maand: 1,09<sup>1/12</sup> ≈ 1,0072 → ongeveer 0,72% per maand</div><div>groeifactor per 10 jaar: 1,09<sup>10</sup> ≈ 2,367 → een toename van ongeveer 137% per 10 jaar</div></div>`},
+ {t:'q',k:'r',q:{type:'mc',p:'Bij een exponentiële groei wordt de groeifactor groter. Wat gebeurt er met de verdubbelingstijd?',o:['die wordt langer','die wordt korter','die blijft gelijk'],a:1,fb:'Sneller groeien betekent sneller verdubbelen.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'Bij een exponentiële groei wordt de beginwaarde twee keer zo groot. Wat gebeurt er met de verdubbelingstijd?',o:['die wordt langer','die wordt korter','die blijft gelijk'],a:2,fb:'De verdubbelingstijd hangt alleen van de groeifactor af.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'De groeifactor per dag is 1,05. Is de groeifactor per week dan groter of kleiner dan 1 + 7 · 0,05 = 1,35?',o:['groter','kleiner','precies gelijk'],a:0,fb:'1,05⁷ ≈ 1,41: groter, omdat de groei ook over de groei wordt berekend.'}},
+ {t:'verken',w:'w3',h:'Verdubbelingstijd',x:'Kies een groeipercentage en kijk hoe lang verdubbelen duurt.'},
+ {t:'q',k:'o',q:{type:'num',p:'Een hoeveelheid groeit met 12% per jaar.<br><b>Bereken</b> de verdubbelingstijd. Rond af op één decimaal.',a:6.1,tol:.05,post:'jaar',fb:`<div class="calc"><div>1,12<sup>t</sup> = 2 → GR: t ≈ 6,12 → 6,1 jaar</div></div>`}},
+ {t:'q',k:'o',q:{type:'num',p:'Een geneesmiddel wordt in het lichaam afgebroken: er verdwijnt elk uur 8% van de hoeveelheid.<br><b>Bereken</b> de halveringstijd. Rond af op één decimaal.',a:8.3,tol:.05,post:'uur',fb:`<div class="calc"><div>0,92<sup>t</sup> = 0,5 → GR: t ≈ 8,31 → 8,3 uur</div></div>`}},
+ {t:'q',k:'o',q:{type:'num',p:'Een hoeveelheid neemt per week met 50% toe.<br><b>Bereken</b> het groeipercentage per dag. Rond af op één decimaal.',a:6.0,tol:.05,post:'%',fb:`<div class="calc"><div>g<sub>dag</sub> = 1,5<sup>1/7</sup> ≈ 1,0596 → ongeveer 6,0% per dag</div></div>`}},
+ {t:'q',k:'o',q:{type:'num',p:'De halveringstijd van een radioactieve stof is 30 jaar.<br><b>Bereken</b> de groeifactor per jaar. Rond af op vier decimalen.',a:0.9772,tol:.00005,post:'',fb:`<div class="calc"><div>g = 0,5<sup>1/30</sup> ≈ 0,9772</div></div>`}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. Een hoeveelheid verdubbelt elke 5 jaar. <b>Toon aan</b> dat de hoeveelheid in 15 jaar acht keer zo groot wordt, zonder de groeifactor per jaar te berekenen.',m:`<div class="calc"><div>15 jaar = 3 verdubbelingstijden</div><div>2 · 2 · 2 = 2<sup>3</sup> = 8</div></div>${cv(['15 jaar is drie keer de verdubbelingstijd','2³ = 8'])}`}}]},
+
+{n:4,titel:'Grenzen aan de groei',doel:'Je kunt uitleggen waarom exponentiële groei niet eindeloos doorgaat en werken met een gegeven formule voor logistische groei.',steps:[
+ {t:'uitleg',h:'Geen boom groeit tot in de hemel',b:`<p>In het echt kan exponentiële groei niet eindeloos doorgaan: de ruimte, het voedsel of het aantal mensen dat ziek kan worden is beperkt. De groei vertraagt dan en de hoeveelheid nadert een <b>grenswaarde</b>.</p><p>Zo'n groei heet <b>logistische groei</b>. De grafiek heeft een S-vorm: eerst bijna exponentieel, daarna steeds langzamer, en ten slotte vlak tegen de grenswaarde aan.</p>`},
+ {t:'uitleg',h:'Een formule voor logistische groei',b:`<p>Op een examen krijg je de formule voor logistische groei erbij, bijvoorbeeld:</p><div class="formula">N = ${F('G','1 + c · g<sup>−t</sup>')}</div><p>Hierin is G de grenswaarde en g de groeifactor aan het begin. Voor grote t wordt g<sup>−t</sup> bijna 0, en nadert N de waarde G.</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: een nieuwe app',b:`<p>Het aantal gebruikers van een nieuwe app (in duizenden) is N = ${F('500','1 + 99 · 1,8<sup>−t</sup>')}, met t in maanden.</p><div class="calc"><div>t = 0: N = ${F('500','1 + 99')} = 5 duizend gebruikers</div><div>grenswaarde: voor grote t wordt 1,8<sup>−t</sup> bijna 0, dus N nadert ${F('500','1')} = 500 duizend</div><div>N = 250 (de helft): GR, snijpunt met Y2 = 250 → t ≈ 7,8 maanden</div></div>`},
+ {t:'q',k:'r',q:{type:'mc',p:'In de formule N = 500 / (1 + 99 · 1,8⁻ᵗ) wordt 500 vervangen door 800. Wat gebeurt er met de grenswaarde?',o:['die wordt groter','die wordt kleiner','die blijft gelijk'],a:0,fb:'De grenswaarde is het getal in de teller.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'Bij logistische groei komt N dicht bij de grenswaarde. Wat gebeurt er met de toename per maand?',o:['die wordt groter','die wordt kleiner','die blijft gelijk'],a:1,fb:'De groei vertraagt: de grafiek wordt vlak.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'Iemand gebruikt de gegevens uit de eerste maanden van een logistische groei om met een exponentiële formule ver vooruit te voorspellen. Is de voorspelling dan te hoog of te laag?',o:['te hoog','te laag','precies goed'],a:0,fb:'Het exponentiële model groeit gewoon door; de werkelijkheid remt af.'}},
+ {t:'verken',w:'w4',h:'Exponentieel of logistisch?',x:'Verander de grenswaarde en zie waar de twee modellen uit elkaar gaan.'},
+ {t:'q',k:'o',q:{type:'num',p:'Voor de lengte L (in cm) van een zonnebloem geldt L = 300 / (1 + 49 · 1,2⁻ᵗ), met t in dagen.<br><b>Bereken</b> de lengte op t = 0.',a:6,post:'cm',fb:`<div class="calc"><div>L = ${F('300','1 + 49')} = ${F('300','50')} = 6 cm</div></div>`}},
+ {t:'q',k:'o',q:{type:'num',p:'Voor dezelfde zonnebloem: L = 300 / (1 + 49 · 1,2⁻ᵗ).<br><b>Bereken</b> na hoeveel dagen de zonnebloem 2 meter lang is. Rond af op hele dagen.',a:25,tol:.5,post:'dagen',fb:`<div class="calc"><div>Y1 = 300/(1 + 49 · 1,2^−x), Y2 = 200 → GR: x ≈ 25,1 → na ongeveer 25 dagen</div></div>`}},
+ {t:'q',k:'o',q:{type:'mc',p:'Welke grenswaarde hoort bij de formule N = 1200 / (1 + 23 · 1,5⁻ᵗ)?',o:['23','50','1200','1,5'],a:2,fb:'Voor grote t gaat 1,5⁻ᵗ naar 0: N nadert 1200.'}},
+ {t:'q',k:'o',q:{type:'self',p:'Het aantal zieken bij een griepgolf groeit eerst exponentieel. <b>Geef</b> twee redenen waarom de groei op den duur afneemt.',m:`Bijvoorbeeld: steeds meer mensen zijn al ziek geweest en dus immuun (minder mensen die nog besmet kunnen worden); mensen nemen maatregelen (thuisblijven, vaccinatie); het aantal mensen is begrensd. ${cv(['een juiste reden','een tweede juiste reden'])}`}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. <b>Toon aan</b> dat bij N = G / (1 + c · g⁻ᵗ) de beginwaarde gelijk is aan G / (1 + c).',m:`<div class="calc"><div>t = 0: g<sup>−0</sup> = g<sup>0</sup> = 1</div><div>N = ${F('G','1 + c · 1')} = ${F('G','1 + c')}</div></div>${cv(['g⁰ = 1 gebruikt','juiste uitwerking'])}`}}]},
+
+{n:5,titel:'Een model kiezen',doel:'Je kunt bij gegevens een passend groeimodel kiezen, de parameters bepalen en de beperkingen van een model benoemen.',steps:[
+ {t:'uitleg',h:'Welk model past?',b:`<ol><li>Bekijk de <b>verschillen</b>: zijn die gelijk? Dan lineair.</li><li>Bekijk de <b>quotiënten</b>: zijn die gelijk? Dan exponentieel.</li><li>Worden de toenames eerst groter en daarna kleiner (S-vorm)? Dan logistisch.</li></ol><p>Gegevens zijn bijna nooit precies: kies het model dat het best past en kijk of het ook <b>logisch</b> is in de situatie.</p>`},
+ {t:'uitleg',h:'Inter- en extrapoleren',b:`<p>Met een model een waarde berekenen <b>binnen</b> de gemeten periode heet <b>interpoleren</b>; <b>buiten</b> die periode heet het <b>extrapoleren</b>. Extrapoleren is riskant: je neemt aan dat het patroon doorgaat.</p>`},
+ {t:'voorbeeld',h:'Voorbeeld: twee modellen, één tabel',b:`${tab('Bron: oppervlakte van een olievlek (km²)',['uur','0','2','4','6'],[['km²','3,0','4,5','6,7','10,1']])}<div class="calc"><div>verschillen: 1,5, 2,2, 3,4 → niet gelijk, dus niet lineair</div><div>quotiënten: ${F('4,5','3,0')} = 1,5, ${F('6,7','4,5')} ≈ 1,49, ${F('10,1','6,7')} ≈ 1,51 → ongeveer gelijk: exponentieel</div><div>groeifactor per 2 uur ≈ 1,5 → per uur: 1,5<sup>1/2</sup> ≈ 1,22</div><div>model: A = 3,0 · 1,22<sup>t</sup></div></div>`},
+ {t:'q',k:'r',q:{type:'mc',p:'De verschillen in een tabel worden steeds groter en de quotiënten blijven gelijk. Welk model past?',o:['lineair','exponentieel','logistisch'],a:1,fb:'Gelijke quotiënten: exponentieel.'}},
+ {t:'q',k:'r',q:{type:'mc',p:'De toenames in een tabel worden eerst groter en daarna kleiner. Welk model past?',o:['lineair','exponentieel','logistisch'],a:2,fb:'Eerst versnellen, dan afremmen: een S-vorm.'}},
+ {t:'q',k:'o',q:{type:'mc',p:'Een model voor de lengte van een kind tussen 2 en 10 jaar is L = 85 + 6 · t, met t de leeftijd na 2 jaar. Iemand voorspelt hiermee de lengte op 40-jarige leeftijd. Wat is het probleem?',o:['extrapoleren: groeien stopt rond de volwassenheid','interpoleren: dat mag nooit','de formule is exponentieel','er is geen probleem'],a:0,fb:'Het patroon gaat na de groeiperiode niet door.'}},
+ {t:'q',k:'o',q:{type:'num',p:`${tab('Bron: aantal fietsen in een stalling',['dag','0','3','6'],[['fietsen','150','237','324']])}Het aantal groeit lineair. <b>Bereken</b> het aantal fietsen op dag 10.`,a:440,post:'fietsen',fb:`<div class="calc"><div>a = ${F('237 − 150','3')} = 29 per dag</div><div>N = 150 + 29 · 10 = 440 fietsen</div></div>`}},
+ {t:'q',k:'o',q:{type:'num',p:`${tab('Bron: waarde van een auto (euro)',['jaar','0','2','4'],[['waarde','28 000','20 230','14 616']])}De waarde neemt exponentieel af. <b>Bereken</b> het percentage waarmee de waarde per jaar afneemt. Rond af op een heel percentage.`,a:15,tol:.5,post:'%',fb:`<div class="calc"><div>groeifactor per 2 jaar: ${F('20 230','28 000')} ≈ 0,7225</div><div>per jaar: 0,7225<sup>1/2</sup> = 0,85 → afname van 15% per jaar</div></div>`}},
+ {t:'q',k:'o',q:{type:'self',p:'Een gemeente meet drie weken lang de bedekking van een vijver met kroos: 2%, 3%, 4,5%. Een raadslid zegt: "Over tien weken is de vijver voor 115% bedekt." <b>Leg uit</b> wat er mis is met deze redenering.',m:`Het raadslid extrapoleert een exponentieel model ver buiten de meetperiode. De bedekking kan niet boven 100% komen: er is een grenswaarde, dus de groei zal afremmen (logistisch). ${cv(['extrapoleren van een exponentieel model','bedekking is begrensd (max. 100%) / groei remt af'])}`}},
+ {t:'q',k:'o',ex:1,q:{type:'self',p:'Extra. Iemand stelt bij de tabel 10, 20, 40, 80 (stappen van 1 uur) zowel een lineair als een exponentieel model op door het eerste en laatste punt te gebruiken. <b>Onderzoek</b> welk model beter past bij t = 1 en t = 2.',m:`<div class="calc"><div>lineair: a = ${F('80 − 10','3')} ≈ 23,3 → N(1) ≈ 33,3, N(2) ≈ 56,7 (gemeten: 20 en 40)</div><div>exponentieel: g = (${F('80','10')})<sup>1/3</sup> = 2 → N(1) = 20, N(2) = 40</div><div>het exponentiële model past precies</div></div>${cv(['beide modellen opgesteld','vergelijking met de tabel en de conclusie'])}`}}]}
+];
+
+/* ---------- verken-widgets ---------- */
+const W={
+w1(el){el.innerHTML=slider('a','a (richtingscoëfficiënt)',-20,20,1,8)+slider('b','b (beginwaarde)',0,100,5,20)+'<div id="g"></div><div class="calc" id="out"></div>';
+ const up=()=>{const a=val('a'),b=val('b');setO('a',a);setO('b',b);$('#g').innerHTML=plotF([{f:x=>b+a*x,c:'#2471a3'}],[0,10,-100,250],{pts:[[0,b]]});$('#out').innerHTML=`<div>N = ${b} ${a<0?'−':'+'} ${Math.abs(a)} · t</div><div>na 10 stappen: N = ${b+a*10}</div>`};el.oninput=up;up()},
+w2(el){el.innerHTML=slider('b','beginwaarde (beide)',10,200,10,100)+slider('a','lineair: toename per stap',1,60,1,20)+slider('p','exponentieel: groeipercentage',1,40,1,10)+'<div id="g"></div><div class="calc" id="out"></div>';
+ const up=()=>{const b=val('b'),a=val('a'),p=val('p'),g=1+p/100;setO('b',b);setO('a',a);setO('p',p+'%');const fL=x=>b+a*x,fE=x=>b*g**x;const z=solveAll(x=>fE(x)-fL(x),0.01,40);const xm=Math.max(15,Math.min(40,(z[0]||20)*1.3));
+  $('#g').innerHTML=plotF([{f:fL,c:'#2471a3'},{f:fE,c:'#c0392b'}],[0,xm,0,Math.max(fL(xm),fE(Math.min(xm,z[0]?z[0]*1.3:xm)))*1.05]);
+  $('#out').innerHTML=`<div><span style="color:#2471a3">■</span> lineair: N = ${b} + ${a} · t · <span style="color:#c0392b">■</span> exponentieel: N = ${b} · ${nf(g,2)}<sup>t</sup></div><div>${z.length?`het exponentiële model haalt het lineaire in bij t ≈ <b>${nf(z[0],1)}</b>`:'binnen 40 stappen haalt het exponentiële model het lineaire niet in'}</div><div>na 30 stappen: lineair ${fmt(fL(30),0)}, exponentieel ${fmt(fE(30),0)}</div>`};el.oninput=up;up()},
+w3(el){el.innerHTML=slider('p','groeipercentage per jaar',1,50,1,9)+'<div id="g"></div><div class="calc" id="out"></div>';
+ const up=()=>{const p=val('p'),g=1+p/100,T=Math.log(2)/Math.log(g);setO('p',p+'%');const xm=Math.min(80,Math.ceil(T*3.2));
+  $('#g').innerHTML=plotF([{f:x=>g**x,c:'#c0392b'},{f:()=>2,c:'#888',dash:1},{f:()=>4,c:'#888',dash:1},{f:()=>8,c:'#888',dash:1}],[0,xm,0,9],{pts:[[T,2],[2*T,4],[3*T,8]]});
+  $('#out').innerHTML=`<div>g = ${nf(g,2)} → verdubbelingstijd: g<sup>t</sup> = 2 → t ≈ <b>${nf(T,2)} jaar</b></div><div>verdubbelen, verviervoudigen en verachtvoudigen duren steeds even lang: ${nf(T,1)}, ${nf(2*T,1)}, ${nf(3*T,1)} jaar</div><div class="small muted">Vuistregel ter controle: 70 gedeeld door het percentage ≈ ${nf(70/p,1)}</div>`};el.oninput=up;up()},
+w4(el){el.innerHTML=slider('G','grenswaarde G',50,300,10,150)+'<div id="g"></div><div class="calc" id="out"></div>';
+ const up=()=>{const G=val('G');setO('G',G);const c=G/5-1,fL=x=>G/(1+c*1.4**-x),fE=x=>5*1.4**x;
+  $('#g').innerHTML=plotF([{f:fE,c:'#c0392b'},{f:fL,c:'#2471a3'},{f:()=>G,c:'#888',dash:1}],[0,25,0,320]);
+  const k=[...Array(26).keys()].find(t=>Math.abs(fE(t)-fL(t))/fL(t)>0.1);$('#out').innerHTML=`<div><span style="color:#c0392b">■</span> exponentieel: N = 5 · 1,4<sup>t</sup> · <span style="color:#2471a3">■</span> logistisch: N = ${F(G,`1 + ${fmt(c,1)} · 1,4<sup>−t</sup>`)}</div><div>de modellen wijken vanaf t ≈ <b>${k}</b> meer dan 10% van elkaar af</div><div>hoe hoger de grenswaarde, hoe langer het exponentiële model bruikbaar is</div>`};el.oninput=up;up()}
+};
+
+/* ---------- startpagina ---------- */
+function vStart(){return`<div class="grid2 pop"><div><span class="tag">Wiskunde A · havo en vwo · groeimodellen</span><h1>De Algenbloei</h1><p>In de Lindenburgse plas groeien blauwalgen. Hoe snel? Wanneer moet het zwemwater dicht? In vijf levels leer je lineaire, exponentiële en logistische groei, verdubbelings- en halveringstijd, en het kiezen van een model. Daarna ben je de wiskundige van de gemeente: elke drie weken krijg je nieuwe metingen en moet je voorspellen.</p>
+ <div class="row"><a class="btn o" href="#level-1">Begin bij level 1</a><a class="btn ghost" href="#spel">Naar de algenbloei</a></div><p class="small muted" style="margin-top:12px">${progTxt()} De knop <b>GR</b> rechtsonder werkt als een grafische rekenmachine.</p></div>
+ <div>${plotF([{f:x=>80/(1+79*1.55**-x),c:'#1f8a5b'},{f:x=>1.55**x,c:'#c0392b',dash:1}],[0,15,0,100],{aria:'groeimodellen'})}</div></div>${levelCards()}
+ <div class="card" style="margin-top:20px"><h3>Klascode</h3><p class="small muted">Met een klascode krijgt de hele klas dezelfde metingen.</p><div class="row"><input id="code" type="text" placeholder="bijvoorbeeld 4HA-G" value="${esc(S.code)}" aria-label="Klascode" style="max-width:220px"><button class="btn" id="codeBtn">Gebruiken</button><span id="codeMsg" class="small"></span></div>
+ <p class="small muted">${S.code?`Actief: <b>${esc(S.code)}</b>`:'Geen klascode: elke keer andere metingen.'}</p></div>
+ <p class="small muted" style="margin-top:18px">De plas en de metingen zijn verzonnen. Docent? De <a href="algenbloei-docent.html">docentenhandleiding en de klascodemaker</a> staan op een aparte pagina (met wachtwoord). <a href="./">← Alle wiskundetools</a></p>`}
+function bindStart(){$('#codeBtn').onclick=()=>{const v=$('#code').value;if(!v.trim()){S={code:'',drempel:false};store.set('ab-set',S);G=null;route();return}const c=parseCode(v);if(!c){$('#codeMsg').textContent='Deze code klopt niet. Vraag je docent.';return}S=c;store.set('ab-set',S);G=null;route()}}
+
+/* ---------- het spel ---------- */
+const RQ=[
+ {p:'De bedekking ging in drie weken van 1,0% naar 3,6%. Wat is de groeifactor per drie weken, ongeveer?',o:['3,6','2,6','1,36','0,28'],a:0},
+ {p:'Welke formule hoort bij een exponentieel model met beginwaarde 1 en groeifactor 1,5 per week?',o:['B = 1 · 1,5ᵗ','B = 1 + 1,5 · t','B = 1,5 + t','B = 1 · 0,5ᵗ'],a:0},
+ {p:'Waarom kan de bedekking nooit boven 100% komen?',o:['de plas heeft een beperkte oppervlakte: er is een grenswaarde','omdat algen niet groeien in de winter','omdat de gemeente maatregelen neemt','omdat het model lineair is'],a:0},
+ {p:'Je voorspelt met een exponentieel model ver vooruit. Hoe heet dat?',o:['extrapoleren','interpoleren','afronden','differentiëren'],a:0}];
+let G=null;
+function newGame(){const seedStr=(S.code||'')+'alg'+(S.code?'':Date.now());const R=rng(hash(seedStr));const K=Math.round(70+R()*20),g=1.48+R()*0.16,c=K/1-1;
+ const real=t=>K/(1+c*g**-t);const data=[...Array(16).keys()].map(t=>Math.max(0.3,Math.round(real(t)*(1+(R()-.5)*0.08)*10)/10));
+ G={R,K,g,c,real,data,ronde:0,phase:'intro',model:'exp',par:{b:1,gf:1.5,a:1,G:100},log:[],sc:0,kq:[0,0],q:null}}
+const RONDES=[[3,6],[6,9],[9,12],[12,15]];
+const modelF=m=>{const P=G.par;return m==='lin'?t=>P.b+P.a*t:m==='exp'?t=>P.b*P.gf**t:t=>P.G/(1+(P.G/P.b-1)*P.gf**-t)};
+function vGame(){if(!G)newGame();const g=G;
+ const head=`<span class="tag">De wiskundige van de gemeente</span><h2>${g.phase==='intro'?'De Algenbloei':g.phase==='eind'?'Eindrapport':'Week '+RONDES[g.ronde][0]+': voorspel week '+RONDES[g.ronde][1]}</h2><div class="kpis"><div class="kpi"><small>Voorspelpunten</small><b>${nf(g.sc,1)}</b></div><div class="kpi"><small>Vakkennis</small><b>${g.kq[1]?Math.round(100*g.kq[0]/g.kq[1])+'%':'–'}</b></div></div>`;
+ if(g.phase==='intro')return head+`<div class="card pop"><p>In de Lindenburgse plas zijn blauwalgen ontdekt. De gemeente meet elke week welk percentage van de plas bedekt is. Bij meer dan <b>25%</b> moet de zwemplas dicht.</p><ul><li>Je krijgt vier keer nieuwe metingen: na week 3, 6, 9 en 12.</li><li>Elke keer kies je een <b>model</b> (lineair, exponentieel of logistisch), stel je de parameters in en voorspel je de bedekking drie weken later.</li><li>Hoe dichter je voorspelling bij de meting, hoe meer punten (maximaal 10 per ronde).</li><li>Elke ronde begint met een vraag over groeimodellen.</li></ul><button class="btn o" id="go">Bekijk de eerste metingen</button></div>`;
+ if(g.phase==='eind')return head+vEind();
+ const [nu,doel]=RONDES[g.ronde],pts=g.data.slice(0,nu+1).map((v,t)=>[t,v]);
+ if(g.phase==='vraag'){const q=RQ[g.ronde];return head+`<div class="event pop"><span class="tag">Vraag van de wethouder</span>${evQ({...q,o:q.o})}</div>`}
+ const f=modelF(g.model),P=g.par,pred=f(doel);
+ const sl=g.model==='lin'?slider('pb','beginwaarde b',0,10,.1,P.b)+slider('pa','toename per week a',0,10,.1,P.a):g.model==='exp'?slider('pb','beginwaarde b',0.1,5,.1,P.b)+slider('pg','groeifactor per week g',1,2.2,.01,P.gf):slider('pb','beginwaarde',0.1,5,.1,P.b)+slider('pg','groeifactor aan het begin',1,2.2,.01,P.gf)+slider('pG','grenswaarde G (%)',20,100,1,P.G);
+ return head+`<div class="grid2 pop" style="align-items:start"><div class="card"><h3>Metingen tot en met week ${nu}</h3>${tab('Bron: bedekking van de plas (%)',['week',...pts.map(p=>p[0])],[['%',...pts.map(p=>nf(p[1],1))]])}
+ <div id="mg">${plotF([{f,c:'#2471a3'}],[0,15,0,100],{pts:pts.map(p=>[p[0],p[1],'#1f8a5b']),asym:[{y:25,c:'#c0392b'},{x:doel,c:'#888'}]})}</div><p class="small muted">Groene punten: metingen. Blauw: jouw model. Rode stippellijn: 25%, grens voor de zwemplas.</p></div>
+ <div class="card"><h3>Jouw model</h3><div class="seg">${[['lin','lineair'],['exp','exponentieel'],['log','logistisch']].map(([k,n])=>`<button data-m="${k}" class="${g.model===k?'on':''}">${n}</button>`).join('')}</div><div id="sl">${sl}</div>
+ <div class="calc" id="mf"></div><button class="btn o" id="voor">Lever de voorspelling in</button>${g.log.length?`<h3 style="margin-top:16px">Eerdere rondes</h3>${g.log.map(l=>`<p class="small" style="margin:4px 0">Week ${l.doel}: voorspeld ${nf(l.pred,1)}%, gemeten ${nf(l.echt,1)}% (${l.model}) → ${nf(l.pt,1)} punten</p>`).join('')}`:''}</div></div>`}
+function mfText(){const P=G.par,[,doel]=RONDES[G.ronde],f=modelF(G.model);return`<div>${G.model==='lin'?`B = ${nf(P.b,1)} + ${nf(P.a,1)} · t`:G.model==='exp'?`B = ${nf(P.b,1)} · ${nf(P.gf,2)}<sup>t</sup>`:`B = ${F(nf(P.G,0),`1 + ${nf(P.G/P.b-1,1)} · ${nf(P.gf,2)}<sup>−t</sup>`)}`}</div><div>voorspelling week ${doel}: <b>${nf(f(doel),1)}%</b></div>`}
+function vEind(){const g=G;return`<div class="grid2 pop" style="align-items:start"><div class="card"><p class="big">${nf(g.sc,1)} / 40</p><p>voorspelpunten. Vakkennis: ${g.kq[0]} van ${g.kq[1]}.</p>${g.log.map(l=>`<p class="small" style="margin:4px 0">Week ${l.doel}: ${l.model}, voorspeld ${nf(l.pred,1)}%, gemeten ${nf(l.echt,1)}%</p>`).join('')}
+ <p>De werkelijke groei was <b>logistisch</b> met een grenswaarde van ongeveer ${g.K}%. In het begin past een exponentieel model goed; later remt de groei af.</p>
+ <h3>Terugblik</h3><p><b>Leg uit</b> in welke ronde je van model veranderde (of had moeten veranderen) en waarom.</p><textarea id="refl" aria-label="Terugblik"></textarea><div class="row" style="margin-top:12px"><button class="btn o" id="copy">Kopieer mijn resultaat</button><button class="btn ghost" id="again">Nieuwe plas</button><span id="cmsg" class="small"></span></div></div>
+ <div class="card"><h3>De hele zomer</h3>${plotF([{f:g.real,c:'#1f8a5b',dash:1}],[0,15,0,100],{pts:g.data.map((v,t)=>[t,v,'#1f8a5b'])})}</div></div>`}
+function bindGame(){const g=G;
+ if(g.phase==='intro'){$('#go').onclick=()=>{g.phase='vraag';route()};return}
+ if(g.phase==='eind'){$('#again').onclick=()=>{newGame();route()};$('#copy').onclick=()=>copyTxt(`De Algenbloei${S.code?' · klascode '+S.code:''}\nVoorspelpunten: ${nf(g.sc,1)} van 40\n${g.log.map(l=>`Week ${l.doel}: ${l.model}, voorspeld ${nf(l.pred,1)}%, gemeten ${nf(l.echt,1)}%`).join('\n')}\nTerugblik: ${$('#refl').value}`);return}
+ if(g.phase==='vraag'){bindEvQ(RQ[g.ronde],ok=>{g.kq[1]++;if(ok)g.kq[0]++;g.phase='model';g.lastOk=ok;route()});return}
+ const up=()=>{const P=g.par;if($('#pb'))P.b=val('pb');if($('#pa'))P.a=val('pa');if($('#pg'))P.gf=val('pg');if($('#pG'))P.G=val('pG');
+  ['pb','pa','pg','pG'].forEach(id=>{if($('#'+id))setO(id,nf(val(id),id==='pg'?2:1))});const[nu,doel]=RONDES[g.ronde];
+  $('#mg').innerHTML=plotF([{f:modelF(g.model),c:'#2471a3'}],[0,15,0,100],{pts:g.data.slice(0,nu+1).map((v,t)=>[t,v,'#1f8a5b']),asym:[{y:25,c:'#c0392b'},{x:doel,c:'#888'}]});$('#mf').innerHTML=mfText()};
+ $('#sl').oninput=up;up();
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{g.model=b.dataset.m;route()});
+ $('#voor').onclick=()=>{const[,doel]=RONDES[g.ronde],pred=modelF(g.model)(doel),echt=g.data[doel],err=Math.abs(pred-echt)/Math.max(echt,1);const pt=Math.max(0,10-20*err);
+  g.sc+=pt;g.log.push({doel,pred,echt,pt,model:{lin:'lineair',exp:'exponentieel',log:'logistisch'}[g.model]});g.ronde++;g.phase=g.ronde>=RONDES.length?'eind':'vraag';route();window.scrollTo({top:0})}}
+initGR();
+
+
+/* ---------- level-engine (gedeeld door alle KlasTools) ---------- */
+const slider=(id,l,min,max,st,v)=>`<div class="sl"><label for="${id}">${l}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${st}" value="${v}"><output id="${id}o"></output></div>`;
+const val=id=>+document.getElementById(id).value;const setO=(id,t)=>{document.getElementById(id+'o').textContent=t};
+let P=store.get(CFG.pre+'-prog',{});const saveP=()=>store.set(CFG.pre+'-prog',P);
+function lvScore(n){const lv=L[n-1],p=P[n]||{};let t=0,s=0,done=0,tot=0;lv.steps.forEach((st,i)=>{if(st.t==='q'){tot++;if(p[i]!=null)done++;if(st.k==='o'){t++;s+=(p[i]?.s||0)}}});return{t,s,done,tot}}
+const locked=n=>S.drempel&&n>1&&(()=>{const x=lvScore(n-1);return x.s<x.t*2/3})();
+function renderNav(route){$('#nav').innerHTML=[`<a href="#start" class="${route==='start'?'on':''}">Start</a>`,...L.map(l=>{const x=lvScore(l.n);return`<a href="#level-${l.n}" class="lv ${route==='level-'+l.n?'on':''} ${x.done===x.tot?'done':''} ${locked(l.n)?'lock':''}" aria-label="Level ${l.n}" title="${l.titel}">${l.n}</a>`}),...CFG.games.map(g=>`<a href="#${g.h}" class="${route===g.h?'on':''}">${g.lab}</a>`)].join('')}
+let cur={lv:1,i:0};
+const levelCards=()=>`<div class="levels">${L.map(l=>{const x=lvScore(l.n);return`<a class="lvcard" href="#level-${l.n}"><span class="num">${l.n}</span><b>${l.titel}</b><span class="small muted">${l.doel}</span>${locked(l.n)?'<div class="lock">Eerst level '+(l.n-1)+' afronden</div>':''}<div class="bar"><i style="width:${x.tot?100*x.done/x.tot:0}%"></i></div></a>`}).join('')}</div>`;
+const progTxt=()=>{const tot=L.reduce((a,l)=>a+lvScore(l.n).done,0),all=L.reduce((a,l)=>a+lvScore(l.n).tot,0);return`Je hebt ${tot} van de ${all} vragen gemaakt. Je voortgang blijft alleen op deze laptop bewaard.`};
+function vLevel(n){const lv=L[n-1];if(locked(n))return`<div class="card"><h2>Level ${n} is nog op slot</h2><p>Je docent heeft een drempel ingesteld: maak eerst minstens twee derde van de oefenvragen van level ${n-1} goed.</p><a class="btn o" href="#level-${n-1}">Naar level ${n-1}</a></div>`;
+ if(cur.lv!==n)cur={lv:n,i:0};const p=P[n]||{},N=lv.steps.length;
+ const dots=lv.steps.map((st,i)=>{const r=p[i];const c=st.t==='q'&&r?(r.s>=1?'g':r.s>0?'':'f'):'';return`<button data-go="${i}" class="${i===cur.i?'cur':''} ${c}" aria-label="Stap ${i+1}">${i+1}</button>`}).join('')+`<button data-go="${N}" class="${cur.i===N?'cur':''}" aria-label="Afronding">✓</button>`;
+ return`<div class="pop"><span class="tag">Level ${n}</span><h2>${lv.titel}</h2><p class="muted" style="margin:0"><b>Leerdoel:</b> ${lv.doel}</p><div class="steps">${dots}</div><div class="card">${cur.i<N?vStep(lv,cur.i):vDone(n)}</div>
+ <div class="nav2"><button class="btn ghost" id="prev" ${cur.i===0?'disabled':''}>Vorige</button>${cur.i<N?'<button class="btn o" id="next">Volgende</button>':(n<L.length?`<a class="btn o" href="#level-${n+1}">Naar level ${n+1}</a>`:`<a class="btn o" href="#${CFG.games[0].h}">Naar het spel</a>`)}</div></div>`}
+const lab={uitleg:'Uitleg',voorbeeld:'Voorbeeld',verken:'Verkennen',r:'Redeneervraag',o:'Oefenvraag'};
+function vStep(lv,i){const st=lv.steps[i];if(st.t==='uitleg'||st.t==='voorbeeld')return`<span class="tag">${lab[st.t]}</span><h3>${st.h}</h3>${st.b}`;
+ if(st.t==='verken')return`<span class="tag">Verkennen</span><h3>${st.h||'Probeer het uit'}</h3><p class="muted">${st.x||'Verander de instellingen en controleer je antwoorden op de redeneervragen.'}</p><div id="widget"></div>`;
+ const q=st.q;return`<span class="tag ${st.ex?'ex':''}">${lab[st.k]}${st.ex?' · extra':''}</span><div>${q.p}</div><div>${vQ(q)}</div><div id="fb"></div>`}
+function vQ(q){if(q.type==='mc')return`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-o="${j}">${o}</button>`).join('')}</div>`;
+ if(q.type==='num')return`<div class="row" style="margin-top:12px">${q.pre?`<b>${q.pre}</b>`:''}<input id="ans" type="text" inputmode="decimal" style="max-width:160px" aria-label="Antwoord">${q.post?`<span class="muted">${q.post}</span>`:''}<button class="btn" id="chk">Controleer</button></div>`;
+ if(q.type==='gap')return`<p style="line-height:2.6">${q.txt.replace(/\{(\d)\}/g,(m,d)=>`<b>(${+d+1})</b> <select data-g="${d}" aria-label="Keuze ${+d+1}"><option value="">kies…</option>${q.g[d].o.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select>`)}</p><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='sort')return`<div class="sorts">${q.items.map((it,j)=>`<div class="sortrow"><span>${it[0]}</span><select data-s="${j}" aria-label="Indeling ${j+1}"><option value="">kies…</option>${q.cats.map((c,k)=>`<option value="${k}">${c}</option>`).join('')}</select></div>`).join('')}</div><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='order')return`<div style="display:grid;gap:8px;margin:12px 0"><div class="row"><span class="formula" style="margin:0">${q.start}</span></div>${q.a.map((_,j)=>`<div class="row"><b>→</b><select data-r="${j}" aria-label="Plek ${j+1}"><option value="">kies…</option>${q.i.map((it,k)=>`<option value="${k}">${it}</option>`).join('')}</select></div>`).join('')}<div class="row"><b>→</b><span class="formula" style="margin:0">${q.end}</span></div></div><button class="btn" id="chk">Controleer</button>`;
+ if(q.type==='self')return`<textarea id="ans" placeholder="Schrijf hier je antwoord" aria-label="Jouw antwoord"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="show">Bekijk het nakijkmodel</button></div>`}
+function vDone(n){const x=lvScore(n),ok=x.s>=x.t*2/3;return`<span class="tag">Afronding</span><h3>Level ${n} klaar?</h3><p class="big">${nf(x.s,x.s%1?1:0)} van ${x.t}</p><p>oefenvragen goed.</p><div class="fb ${ok?'':'n'}">${ok?'Goed gedaan! Ga door naar het volgende level.':`Advies: maak eerst minstens ${Math.ceil(x.t*2/3)} van de ${x.t} oefenvragen goed. Kijk nog eens naar de uitleg en de voorbeelden.`}</div><p class="small muted" style="margin-top:14px">Je kunt elke vraag opnieuw maken door op het nummer te klikken.</p>`}
+function rec(n,i,s){(P[n]=P[n]||{})[i]={s};saveP();renderNav('level-'+n);const b=document.querySelector(`.steps [data-go="${i}"]`);if(b){b.classList.remove('g','f');if(s>=1)b.classList.add('g');else if(s<=0)b.classList.add('f')}}
+function fb(ok,html,cls){$('#fb').innerHTML=`<div class="fb ${cls||(ok?'':'f')} pop"><b>${ok?'Goed!':'Niet goed.'}</b> ${html||''}</div>`}
+function bindLevel(n){const lv=L[n-1];if(!lv||locked(n))return;document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{cur.i=+b.dataset.go;route()});
+ const pv=$('#prev');if(pv)pv.onclick=()=>{cur.i--;route()};const nx=$('#next');if(nx)nx.onclick=()=>{cur.i++;route();window.scrollTo({top:0})};
+ if(cur.i>=lv.steps.length)return;const st=lv.steps[cur.i];if(st.t==='verken'){W[st.w]($('#widget'));return}if(st.t!=='q')return;const q=st.q,i=cur.i;
+ if(q.type==='mc')document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.o===q.a;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.o===q.a)x.classList.add('g')});if(!ok)b.classList.add('f');fb(ok,q.fb);rec(n,i,ok?1:0)});
+ if(q.type==='num'){const go=()=>{const v=parseNum($('#ans').value);if(isNaN(v)){$('#fb').innerHTML='<div class="fb n">Vul een getal in.</div>';return}const ok=Math.abs(v-q.a)<=(q.tol??.005);$('#chk').disabled=true;$('#ans').disabled=true;fb(ok,(ok?'':`Het juiste antwoord is <b>${q.pre||''}${nf(q.a,Number.isInteger(q.a)?0:String(q.a).split('.')[1].length)}</b>${q.post?' '+q.post:''}.`)+q.fb);rec(n,i,ok?1:0)};$('#chk').onclick=go;$('#ans').onkeydown=e=>{if(e.key==='Enter')go()}}
+ if(q.type==='gap')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-g]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Kies bij elk vakje een woord.</div>';return}let g=0;sel.forEach(s=>{const ok=+s.value===q.g[+s.dataset.g].a;if(ok)g++;s.style.borderColor=ok?'var(--ok)':'var(--bad)';s.disabled=true});const ok=g===sel.length;$('#chk').disabled=true;fb(ok,q.fb);rec(n,i,ok?1:0)};
+ if(q.type==='sort')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-s]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Deel elk onderdeel in.</div>';return}let g=0;sel.forEach(s=>{const ok=+s.value===q.items[+s.dataset.s][1];if(ok)g++;s.style.borderColor=ok?'var(--ok)':'var(--bad)';s.disabled=true});const ok=g===sel.length,sc=ok?1:g>=sel.length-1&&sel.length>3?.5:0;$('#chk').disabled=true;fb(ok,(ok?'':`${g} van de ${sel.length} goed. `)+q.fb,ok?'':sc?'n':'f');rec(n,i,sc)};
+ if(q.type==='order')$('#chk').onclick=()=>{const sel=[...document.querySelectorAll('[data-r]')];if(sel.some(s=>s.value==='')){$('#fb').innerHTML='<div class="fb n">Kies voor elke plek een schakel.</div>';return}const ok=sel.every((s,j)=>+s.value===q.a[j]);sel.forEach((s,j)=>{s.disabled=true;s.style.borderColor=+s.value===q.a[j]?'var(--ok)':'var(--bad)'});$('#chk').disabled=true;fb(ok,q.fb);rec(n,i,ok?1:0)};
+ if(q.type==='self')$('#show').onclick=()=>{$('#show').disabled=true;$('#fb').innerHTML=`<div class="fb n pop"><b>Nakijkmodel</b><div>${q.m}</div><p style="margin:10px 0 6px"><b>Vergelijk met jouw antwoord. Hoeveel punten zou je jezelf geven?</b></p><div class="row"><button class="btn" data-sc="1">Alles goed</button><button class="btn ghost" data-sc=".5">Deels goed</button><button class="btn ghost" data-sc="0">Niet goed</button></div></div>`;
+  document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{rec(n,i,+b.dataset.sc);document.querySelectorAll('[data-sc]').forEach(x=>x.disabled=true);b.classList.remove('ghost');b.classList.add('o')})}}
+/* gebeurtenisvraag (spel) */
+function evQ(q){return`<p><b>${q.p}</b></p>${q.type==='num'?`<div class="row"><input id="eans" type="text" inputmode="decimal" style="max-width:150px" aria-label="Antwoord"><span>${q.post||''}</span><button class="btn o" id="echk">Controleer</button></div>`:`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-e="${j}">${o}</button>`).join('')}</div>`}`}
+function bindEvQ(q,done){document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>done(+b.dataset.e===q.a));if($('#echk'))$('#echk').onclick=()=>{const v=parseNum($('#eans').value);if(isNaN(v))return;done(Math.abs(v-q.a)<=(q.tol||.005))}}
+async function copyTxt(t){try{await navigator.clipboard.writeText(t);$('#cmsg').textContent='Gekopieerd!'}catch(e){$('#cmsg').textContent='Kopiëren lukt hier niet; maak een screenshot.'}}
+/* ---------- router ---------- */
+function route(){const h=(location.hash||'#start').slice(1),app=$('#app');let r=h;const m=h.match(/^level-(\d)$/);
+ if(m&&+m[1]>=1&&+m[1]<=L.length){const n=+m[1];app.innerHTML=vLevel(n);bindLevel(n)}
+ else if(CFG.games.some(g=>g.h===h)){const o=CFG.game(h);app.innerHTML=o.html;o.bind&&o.bind()}
+ else{r='start';app.innerHTML=CFG.vStart();CFG.bindStart()}renderNav(r)}
+window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0})});
+
+route();
+}
+</script>
+</body>
+</html>

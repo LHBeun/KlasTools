@@ -15,6 +15,7 @@ Online: https://lhbeun.github.io/KlasTools/
 - `maatschappijleer/een-land-kiest.html`: Een land kiest, verkiezingen en staatsvormen in een fictief land (4 havo/vwo, domein C); handleiding `een-land-kiest-docent.html` (versleuteld)
 - `geschiedenis/de-tijdreiziger.html`: De Tijdreiziger, tijdvakken en kenmerkende aspecten (havo/vwo, onderbouwversie via klascode); handleiding `de-tijdreiziger-docent.html` (versleuteld)
 - `biologie/lichaam-in-balans.html`: Het Lichaam in Balans, regeling en homeostase (havo/vwo, onderbouwversie via klascode); handleiding `lichaam-in-balans-docent.html` (versleuteld)
+- `wiskunde/`: De Algenbloei (groeimodellen, wiskunde A), Functiedetective (functies, wiskunde B) en Durf of Stop (kansrekening, wiskunde A), elk met een GR-paneel en een versleutelde handleiding
 
 ## Docentmateriaal versleutelen
 De docentenhandleidingen staan versleuteld in de repo. De onversleutelde versies staan in `docent-bron/` (zelfde mappenstructuur). Die map staat in `.gitignore` en komt **nooit** in de repo; bewaar hem lokaal.
