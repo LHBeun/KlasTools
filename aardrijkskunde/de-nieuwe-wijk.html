@@ -131,7 +131,7 @@ const T={
  rs:{n:'Rijtjeshuizen (sociale huur)',k:'RS',c:'#d9735a',w:40,mix:{soc:1},geld:-1,verh:.65},
  am:{n:'Appartementen (middenhuur)',k:'AM',c:'#b75d8a',w:90,mix:{mid:1},geld:1,verh:.75},
  as:{n:'Appartementen (sociale huur)',k:'AS',c:'#c0475a',w:90,mix:{soc:1},geld:-1,verh:.75},
- hb:{n:'Hoogbouw (gemengd)',k:'HB',c:'#7d4a9e',w:200,mix:{soc:.3,mid:.3,koop:.4},geld:2,verh:.8},
+ hb:{n:'Hoogbouw (gemengd)',k:'HB',c:'#7d4a9e',w:200,mix:{soc:.3,mid:.3,koop:.4},geld:0,verh:.8},
  vz:{n:'Voorzieningen (school, winkels, zorg)',k:'VZ',c:'#3f7fc1',w:0,geld:-2,verh:.8},
  wk:{n:'Werken (kantoren, bedrijven)',k:'WK',c:'#5d6b7a',w:0,geld:2,verh:.9},
  pk:{n:'Park',k:'PK',c:'#5aa04a',w:0,geld:-1,verh:0},
@@ -147,25 +147,25 @@ const OPDR=[
  {t:'Wijk voor alle leeftijden',x:'De bevolking vergrijst, maar er zijn ook veel starters en gezinnen.',won:2900,soc:30,mid:25,groen:25,vz:true}];
 
 /* ---------- rekenmodel ---------- */
-function calc(grid,par){const p=Object.assign({koop:3,stGeld:-6,wkMax:99,vzPer:1000},par||{});let wkC=0,won=0,soc=0,mid=0,koop=0,geld=0,verh=0,area=0,wa=0,groen=0,vz=0,wk=0,st=null,veen=0,hbOud=0,heet=0;const cells=[];
- for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const k=grid[r][c];const tr=terrein(r,c);if(tr!=='uit')area++;if(!k){if(tr!=='uit')groen+=.6;continue}const t=T[k];
-  if(k==='st'){st=[r,c];geld+=p.stGeld}else if(k==='wk'){wkC++;if(wkC<=p.wkMax)geld+=t.geld}else geld+=k==='eg'||k==='hb'?(k==='eg'?p.koop:t.geld+(p.koop-3)*.4):t.geld;
+function calc(grid,par){const p=Object.assign({koop:3,stGeld:-6,wkMax:99,vzPer:1000},par||{});let wkC=0,won=0,soc=0,mid=0,koop=0,geld=0,verh=0,area=0,wa=0,groen=0,vz=0,wk=0,st=null,veen=0,hbOud=0,heet=0,hbN=0;const cells=[];
+ for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const k=grid[r][c];const tr=terrein(r,c);if(tr!=='uit')area++;if(!k){if(tr!=='uit')verh+=.6;continue}const t=T[k];
+  if(k==='st'){st=[r,c];geld+=p.stGeld}else if(k==='wk'){wkC++;geld+=wkC<=Math.min(p.wkMax,4)?t.geld:-1}else geld+=k==='eg'||k==='hb'?(k==='eg'?p.koop:t.geld+(p.koop-3)*.4):t.geld;
   if(tr==='veen'&&t.w+(k==='vz'||k==='wk'?1:0)>0){geld-=2;veen++}
   if(tr!=='uit'){verh+=t.verh;if(k==='pk')groen++;if(k==='wa'){groen++;wa++}}
   if(t.w){won+=t.w;soc+=t.w*(t.mix.soc||0);mid+=t.w*(t.mix.mid||0);koop+=t.w*(t.mix.koop||0);cells.push([r,c,t.w])}
-  if(k==='vz')vz++;if(k==='wk')wk++;if(k==='hb'&&c<=1)hbOud++;
+  if(k==='vz')vz++;if(k==='wk')wk++;if(k==='hb'&&c<=1)hbOud++;if(k==='hb')hbN++;
   if(k==='hb'||k==='am'||k==='as'||k==='wk'){let cool=false;for(let dr=-2;dr<=2;dr++)for(let dc=-2;dc<=2;dc++){const q=grid[r+dr]&&grid[r+dr][c+dc];if(q==='pk'||q==='wa')cool=true}if(!cool)heet++}}
  const ov=st?cells.reduce((a,[r,c,w])=>a+(Math.abs(r-st[0])+Math.abs(c-st[1])<=5?w:0),0):0;
  const weg=cells.reduce((a,[r,c,w])=>a+(r>=4?w:w*.6),0);
- return{won,soc,mid,koop,geld,verh,area,wa,groen,vz,wk:Math.min(wk,p.wkMax),wkVraag:wk,st,veen,hbOud,heet,ov,weg,
+ return{won,soc,mid,koop,geld,verh,area,wa,groen,vz,wk:Math.min(wk,p.wkMax),wkVraag:wk,st,veen,hbOud,heet,hbN,ov,weg,
   pSoc:won?100*soc/won:0,pMid:won?100*mid/won:0,pKoop:won?100*koop/won:0,pOnv:100*(1-verh/area),pWa:100*wa/area,pOv:won?100*ov/won:0,vzNodig:Math.ceil(won/p.vzPer)}}
 function meters(x,o,mod){mod=mod||{};const cl=v=>Math.max(0,Math.min(10,v));
  const woning=cl(10*x.won/o.won);
  const betaal=x.won?cl(10-.35*Math.max(0,o.soc-x.pSoc)-.35*Math.max(0,o.mid-x.pMid)-.15*Math.max(0,x.pSoc-o.soc-15)):0;
- const leef=x.won?cl(10-1.5*Math.max(0,x.vzNodig-x.vz)-.25*Math.max(0,o.groen-x.pOnv)-1.5*x.hbOud-.4*x.heet-(x.pSoc>55?2:0)+(mod.leef||0)):0;
+ const leef=x.won?cl(10-1.5*Math.max(0,x.vzNodig-x.vz)-.25*Math.max(0,o.groen-x.pOnv)-1.5*x.hbOud-1*Math.max(0,x.hbN-3)-.4*x.heet-(x.pSoc>55?2:0)+(mod.leef||0)):0;
  const ber=x.won?cl(2+(x.st?6*x.pOv/100:0)+2*x.weg/x.won+(o.st&&!x.st?-3:0)+(mod.ber||0)):0;
- const klim=cl(10-.4*Math.max(0,o.groen-x.pOnv)-.8*Math.max(0,8-x.pWa)-.8*x.veen-.3*x.heet+(mod.klim||0));
- const geld=cl(10+x.geld/2+(mod.geld||0));
+ const klim=cl(5+(x.pOnv-o.groen)/7-.8*Math.max(0,8-x.pWa)-.8*x.veen-.3*x.heet+(mod.klim||0));
+ const geld=cl(4+x.geld/2+(mod.geld||0));
  return[['Woningen',woning],['Betaalbaarheid',betaal],['Leefbaarheid',leef],['Bereikbaarheid',ber],['Klimaat',klim],['Grondexploitatie',geld]]}
 
 /* ---------- inhoud ---------- */
@@ -318,7 +318,7 @@ function vMap(){let s='<div class="map" role="grid" aria-label="Plankaart">';for
 function vGame(){if(!G)newGame();const g=G,o=g.o,x=calc(g.grid,g.par),ms=meters(x,o,g.mod);
  const head=`<span class="tag">Opdracht van de gemeente: ${o.t}</span><h2>${g.phase==='eind'?'Eindoordeel':g.phase==='intro'?'De Nieuwe Wijk':(g.fase>3?'Je ontwerp bijwerken':'Bouwfase '+g.fase+' van 3')}</h2>`;
  if(g.phase==='intro')return head+`<div class="card pop"><p>${o.x}</p><div class="hint">De gemeente vraagt: minstens <b>${nf(o.won,0)} woningen</b>, <b>${o.soc}% sociale huur</b> en <b>${o.mid}% middenhuur</b>, en minstens <b>${o.groen}% onverhard</b>${o.st?', met een <b>station</b>':''}${o.vz?', met <b>genoeg voorzieningen voor alle leeftijden</b>':''}. De grondexploitatie moet <b>sluitend</b> zijn.</div>
- <ul><li>Elk vakje op de kaart is 1 hectare (100 m × 100 m). Kies een bouwsteen en klik op een vakje.</li><li>De bovenste rij is <b>uiterwaard</b>: daar mag alleen park of water. Linksonder ligt <b>veen</b>: bouwen kan, maar het kost extra en de bodem daalt.</li><li>Links ligt de oude wijk, rechts het spoor (een station kan alleen in de rechterkolom), onder de weg.</li><li>Je bouwt in drie fasen. Na elke fase gebeurt er iets: beantwoord eerst de vraag. Daarna mag je je plan aanpassen.</li><li>Er is geen perfecte wijk. Je kunt niet alle actoren tevreden maken: kies en onderbouw.</li></ul><button class="btn o" id="go">Begin met fase 1</button></div>`;
+ <ul><li>Elk vakje op de kaart is 1 hectare (100 m × 100 m). Kies een bouwsteen en klik op een vakje.</li><li>De bovenste rij is <b>uiterwaard</b>: daar mag alleen park of water. Linksonder ligt <b>veen</b>: bouwen kan, maar het kost extra en de bodem daalt.</li><li>Links ligt de oude wijk, rechts het spoor (een station kan alleen in de rechterkolom), onder de weg.</li><li>Je bouwt in drie fasen. Na elke fase gebeurt er iets: beantwoord eerst de vraag. Daarna mag je je plan aanpassen.</li><li>Meer groen en water maakt de wijk klimaatbestendiger (klimaat 10 pas bij ruim boven het minimum), maar kost ruimte en geld. Hoogbouw levert veel woningen op een klein oppervlak, maar meer dan 3 vakken hoogbouw kost leefbaarheid. Bedrijven brengen geld op, maar er is maar vraag naar 4 vakken: meer staat leeg en kost geld. Een leeg vak is braakliggende grond: het telt maar half als onverhard.</li><li>Er is geen perfecte wijk. Je kunt niet alle actoren tevreden maken: kies en onderbouw.</li></ul><button class="btn o" id="go">Begin met fase 1</button></div>`;
  if(g.phase==='event'){const e=g.cur;return head+`<div class="event pop"><span class="tag">Nieuws na fase ${g.fase}</span><h3>${e.e.t}</h3><p>${e.e.x}</p>${e.answered?`<div class="fb ${e.ok?'':'f'}"><b>${e.ok?'Goed!':'Niet goed.'}</b> Het juiste antwoord is: ${e.e.q.o[e.e.q.a]}.</div><div class="fb n"><b>Gevolg voor jouw wijk:</b> ${e.res}</div><div style="margin-top:14px"><button class="btn o" id="toN">${g.fase>=3?'Naar het eindoordeel':'Naar fase '+(g.fase+1)}</button></div>`:evQ(e.e.q)}</div>`}
  if(g.phase==='eind')return head+vEind(x,ms);
  const kpis=`<div class="kpis">${ms.map(([n,v])=>`<div class="kpi ${v<4?'bad':v>=8?'ok':''}"><small>${n}</small><b>${nf(v,1)}</b></div>`).join('')}</div>`;
