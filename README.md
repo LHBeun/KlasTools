@@ -35,3 +35,4 @@ Het script versleutelt elk bestand in `docent-bron/` naar dezelfde plek in de re
 Gemaakt door L.H. Beun.
 - `economie/een-leven-lang.html`: Een Leven Lang (verzekeren, beleggen, belasting; havo/vwo bovenbouw); handleiding versleuteld
 - `geschiedenis/het-kantelpunt.html`: Het Kantelpunt (staatsvormen, totalitaire staten, propaganda; havo/vwo); handleiding versleuteld
+- `geschiedenis/schuivende-grenzen.html`: Schuivende Grenzen, historische kaart van Europa van 100 tot nu (havo/vwo bovenbouw); grenzen bewerkt naar historical-basemaps (GPL-3.0), talen naar Asher & Moseley via Glottography (CC BY 4.0)
